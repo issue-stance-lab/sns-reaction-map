@@ -89,9 +89,21 @@ class OpeningTests(unittest.TestCase):
         with self.assertRaises(opening.OpeningError):
             self.frag(cfg)
 
-    def test_short_answer_does_not_call_221_ordinary_session(self):
-        self.assertNotIn("通常国会", self.frag())
-        self.assertIn("第221回", self.frag())
+    def test_short_answer_cites_the_current_diet_session(self):
+        answer = soup_of(self.frag()).select_one(".ca-open__answer")
+        self.assertIn("第222回国会", answer.get_text())
+        self.assertEqual(
+            answer.a["href"],
+            "https://www.shugiin.go.jp/Internet/itdb_kenpou.nsf/html/kenpou/222.htm",
+        )
+
+    def test_opening_analysis_uses_each_issues_own_denominator(self):
+        analysis = soup_of(self.frag()).select_one(".ca-open__analysis").get_text()
+        for issue_id in ("constitutional-amendment-article9", "constitutional-amendment-emergency"):
+            issue = self.data["issues"][issue_id]
+            cautious = next(stance for stance in issue["stances"] if stance["label"] == "慎重・反対")
+            self.assertIn(f'{cautious["count"] / issue["count"]:.1%}', analysis)
+        self.assertNotIn("{", analysis)
 
     def test_opening_css_lives_in_redesign_folder(self):
         self.assertTrue((opening.ASSETS / "opening.css").is_file())

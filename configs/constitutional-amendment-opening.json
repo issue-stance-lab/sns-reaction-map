@@ -16,25 +16,28 @@
     "enforcement_confirmed_on": "2026-11-15",
     "_enforcement_confirmed_on": "施行後に e-Gov で施行後の条文（現行版の表示）を編集部が確かめた日を入れる。null の間、施行日を過ぎると「施行予定でした。施行後の条文は編集部で確かめていません」と出す。施行日より前の日付は入れられない（生成が止まる）。"
   },
-  "breadcrumb": "政策・国会 ／ 憲法改正論議",
-  "eyebrow": "決まり方と争点を先に確かめる",
   "title_lines": [
-    "憲法改正は",
-    "どう決まり、",
+    "憲法改正はどう決まり、",
     "何が争点か"
   ],
-  "title_accent_line": 2,
   "short_answer": [
-    "国会が発議し、国民投票で賛成が過半数になれば憲法は改正されます。",
-    "前の国会（第221回）では、憲法審査会で緊急事態条項や9条などを討議しました。"
+    "第222回国会の衆議院憲法審査会では、9条と自衛隊の位置づけを議論しています。",
+    "衆参それぞれ総議員の3分の2以上が賛成すると、国会が改正案を発議します。",
+    "国民投票は発議から60日以後180日以内です。賛成票が賛否の有効票の半分を超えると承認されます。"
   ],
   "short_answer_sources": [
+    "shugiin_222",
     "egov_constitution",
-    "shugiin_221"
+    "egov_referendum"
   ],
+  "analysis": {
+    "title": "SNS投稿を論点別に比べると",
+    "text": "「慎重・反対」は9条で{article_nine_cautious}、緊急事態条項で{emergency_cautious}でした。",
+    "note": "{updated_on_short}更新。収集した公開投稿の分類で、世論調査ではありません。"
+  },
   "status": {
     "label": "いまの段階",
-    "text": "憲法の改正はまだ決まっていません。国会での議論と政党の提案の段階です。",
+    "text": "国会での議論と政党の提案の段階です。国民投票の日程は決まっていません。",
     "checked_on_from": "checked_on",
     "checked_label": "{status_checked_on}確認"
   },
@@ -176,11 +179,13 @@
   "sources": {
     "egov_constitution": {
       "name": "日本国憲法（e-Gov）",
+      "short_name": "憲法96条",
       "url": "https://laws.e-gov.go.jp/law/321CONSTITUTION",
       "checked_on": "2026-10-12"
     },
     "egov_referendum": {
       "name": "国民投票法 第2条・第126条と改正履歴（e-Gov）",
+      "short_name": "国民投票法",
       "url": "https://laws.e-gov.go.jp/law/419AC1000000051",
       "checked_on": "2026-10-12"
     },
@@ -204,10 +209,11 @@
       "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE28DE.htm",
       "checked_on": "2026-10-12"
     },
-    "shugiin_221": {
-      "name": "衆議院憲法審査会 第221回国会の会議日誌",
-      "url": "https://www.shugiin.go.jp/Internet/itdb_kenpou.nsf/html/kenpou/221.htm",
-      "checked_on": "2026-10-12"
+    "shugiin_222": {
+      "name": "衆議院憲法審査会 第222回国会の会議日誌",
+      "short_name": "衆院の会議日誌",
+      "url": "https://www.shugiin.go.jp/Internet/itdb_kenpou.nsf/html/kenpou/222.htm",
+      "checked_on": "2026-11-28"
     },
     "shugiin_kenpou": {
       "name": "衆議院憲法審査会（開会予定）",
@@ -220,6 +226,5 @@
       "checked_on": "2026-10-12"
     }
   },
-  "sources_title": "制度の出典と確認日",
-  "_short_answer": "2文目は当初「直近の通常国会」と書いていたが、第221回国会は特別会（衆議院・参議院のページで確認）なので 2026-10-12 に直した。10月5日召集の第222回国会（臨時会）では、10月12日時点で衆参とも憲法審査会の開会予定が無い（背景の「いまの段階」に書く）。"
+  "sources_title": "制度の出典と確認日"
 }
