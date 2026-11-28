@@ -24,7 +24,7 @@
 出力: quality/prototypes/constitutional-amendment-reading/index.html
 （同じフォルダーに reading.css・reading.js・opening.css の写しを置く。正本は scripts/constitutional_redesign/）
 
-基準日（--as-of）の既定は公開JSONの updated_on。今日の日付・乱数は使わない。件数・割合は手で書かない。
+基準日（--as-of）の既定は制度確認日と公開JSONの更新日のうち遅い日。今日の日付・乱数は使わない。件数・割合は手で書かない。
 合計が公開JSONと合わなければ止まる。同じ入力なら出力は同じ。
 
     python3 scripts/constitutional_reading.py
@@ -708,7 +708,7 @@ def render_reading(d: dict) -> str:
 
 
 def default_as_of(d: dict) -> str:
-    return opening.default_as_of(d["public"])
+    return opening.default_as_of(d["ocfg"], d["public"])
 
 
 def render_page(d: dict, as_of: str) -> str:
@@ -750,7 +750,7 @@ def build(out_dir: Path = OUT_DIR, as_of: str | None = None, config: Path = CONF
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--config", type=Path, default=CONFIG)
-    ap.add_argument("--as-of", help="基準日 YYYY-MM-DD（既定は公開JSONの updated_on）")
+    ap.add_argument("--as-of", help="基準日 YYYY-MM-DD（既定は制度確認日と公開JSONの更新日のうち遅い日）")
     ap.add_argument("--out-dir", type=Path, default=OUT_DIR)
     args = ap.parse_args()
     try:
