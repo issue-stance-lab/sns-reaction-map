@@ -148,3 +148,16 @@ a { color: var(--ai); }
   .fop-count { padding: 18px 14px; }
   .fop-issue { grid-template-columns: 7.5em minmax(0, 1fr) 4em; gap: 8px; font-size: 13px; }
 }
+
+/* 冒頭で短答、一次資料、投稿分類を続けて読めるようにする。 */
+.opening-summary { margin: 12px 0 16px; max-width: 42rem; font-size: 1rem; line-height: 1.55; }
+.opening-summary__answer > p { margin: 0 0 4px; }
+.opening-summary .opening-summary__sources { display: flex; flex-wrap: wrap; gap: 3px 14px; margin: 7px 0 10px; font-size: .875rem; }
+.opening-summary__sources a { text-decoration: underline; text-underline-offset: .16em; }
+.opening-summary__analysis { background: rgba(122, 132, 151, .1); border-inline-start: 3px solid currentColor; padding: 8px 11px; }
+.opening-summary .opening-summary__analysis h2 { font: inherit; font-weight: 700; margin: 0 0 3px; }
+.opening-summary .opening-summary__analysis p { margin: 0; }
+.opening-summary .opening-summary__analysis .opening-summary__note { font-size: .8125rem; margin-top: 3px; }
+@media (max-width: 600px) {
+  .opening-summary { font-size: .9375rem; }
+}

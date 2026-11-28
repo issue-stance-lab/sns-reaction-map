@@ -28,6 +28,11 @@ import json
 import shutil
 from pathlib import Path
 
+try:
+    from .theme_opening_summary import render_summary
+except ImportError:  # Direct script execution.
+    from theme_opening_summary import render_summary
+
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -382,6 +387,7 @@ def render_fragment(data: dict, as_of: str | None = None) -> str:
             f'<section class="fop" aria-label="副首都の冒頭" data-as-of="{esc(as_of)}" data-law-phase="{law_phase}" data-comment-phase="{comment_phase}">',
             '<div class="fop-hero">',
             f'<div class="fop-hero__copy"><p class="fop-crumb">{crumb}</p>{render_title(config)}',
+            render_summary(config, public),
             f'<p class="fop-lead">{esc(config["lead"])}</p>{render_route(config, as_of)}</div>',
             render_map(config),
             "</div>",
