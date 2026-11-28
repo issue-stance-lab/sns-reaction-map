@@ -330,3 +330,10 @@
 - 衆院憲法審査会は11月26日に9条と自衛隊の位置づけを討議した。第222回国会の議案一覧と両院の審査会の経過を照合し、憲法改正の発議や国民投票期日の決定は確認されなかった。[衆院憲法審査会の11月26日の審査会経過](https://www.shugiin.go.jp/Internet/itdb_kenpou.nsf/html/kenpou/222-11-26.htm)・[衆議院の議案一覧](https://www.shugiin.go.jp/Internet/itdb_gian.nsf/html/gian/kaiji222.htm)
 - 参院憲法審査会は11月18日に国民投票をめぐる課題について参考人から意見を聴き、質疑した。[参院憲法審査会の第222回国会の活動経過](https://www.kenpoushinsa.sangiin.go.jp/keika/keika_222.html)
 - e-Gov法令API v2で、憲法の改正履歴は1947年5月3日の施行時の版1件で、国民投票法は10月31日施行版が現行であることを確認した。[日本国憲法の改正履歴](https://laws.e-gov.go.jp/api/2/law_revisions/321CONSTITUTION)・[国民投票法の現行版](https://laws.e-gov.go.jp/api/2/law_data/419AC1000000051)
+
+## 2026-11-29 確認
+
+確認日：2026-11-29
+
+- 衆院は11月26日の討議、参院は11月18日の参考人質疑が各審査会の最新の掲載記録。両院の審査会の経過と衆院の議案一覧で、発議や国民投票期日の決定は確認されなかった。[衆院の会議日誌](https://www.shugiin.go.jp/Internet/itdb_kenpou.nsf/html/kenpou/222.htm)・[参院の活動経過](https://www.kenpoushinsa.sangiin.go.jp/keika/keika_222.html)・[衆院の議案一覧](https://www.shugiin.go.jp/Internet/itdb_gian.nsf/html/gian/kaiji222.htm)
+- e-Gov法令API v2で、日本国憲法は1947年5月3日施行時の版、国民投票法は2026年10月31日施行の版が引き続き現行であることを確認した。[日本国憲法](https://laws.e-gov.go.jp/api/2/law_data/321CONSTITUTION)・[国民投票法](https://laws.e-gov.go.jp/api/2/law_data/419AC1000000051)
