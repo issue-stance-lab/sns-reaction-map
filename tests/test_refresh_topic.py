@@ -570,7 +570,7 @@ class MultiTopicPromotionTests(unittest.TestCase):
         return [
             {
                 "topic": "topic-a", "run_id": "run-1", "stage": stage_a,
-                "report": {"raw": 2, "new": 1, "opinions": 1, "next_collect_at": "2026-10-01"},
+                "report": {"date": "2026-09-20", "raw": 2, "new": 1, "opinions": 1, "next_collect_at": "2026-10-01"},
                 "adapter_targets": {Path("docs/topic-a.html"): stage_a / "page.html"}, "adapter": None,
             },
             {
@@ -592,11 +592,11 @@ class MultiTopicPromotionTests(unittest.TestCase):
 
             # 共有ファイルの再生成コマンドは、テーマ数(2件)に関わらず1セットだけ呼ばれる。
             # 増減したら「まとめてから1回」の前提が崩れていないか、ここで気づける。
-            self.assertEqual(mocked_run.call_count, 9)
+            self.assertEqual(mocked_run.call_count, 11)
 
             # 2テーマぶんのTHEMES.yamlの更新が、同じ1つの候補コピーへ両方とも反映されている。
             registry = parse_themes_yaml(combined_stage / "public-candidate" / "THEMES.yaml")
-            self.assertEqual(registry["topic-a"]["updated_at"], "2026-09-21")
+            self.assertEqual(registry["topic-a"]["updated_at"], "2026-09-20")
             self.assertEqual(registry["topic-b"]["updated_at"], "2026-09-21")
 
             # テーマ固有ファイル(正典・ページ)もそれぞれ束ねられている。
@@ -636,7 +636,7 @@ class MultiTopicPromotionTests(unittest.TestCase):
                 targets = prepare_public_candidate_bundle_multi(root, entries, "2026-09-21", stage)
                 manifest = prepare_multi_promotion_manifest(root, entries, "2026-09-21", stage, targets)
 
-            self.assertEqual(events, ["shared"] * 9 + ["layout"])
+            self.assertEqual(events, ["shared"] * 8 + ["layout"] + ["shared"] * 3)
             for relative in ("data/page-sources/bukatsu-chiiki.html",
                              "docs/bukatsu-chiiki-reaction-map.html",
                              "docs/bukatsu-chiiki-classroom.html"):

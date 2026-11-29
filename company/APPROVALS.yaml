@@ -1,5 +1,5 @@
 version: 1
-updated_at: "2026-11-26"
+updated_at: "2026-11-29"
 
 rules:
   required_for:
@@ -3241,3 +3241,24 @@ items:
       既存テーマの定期更新は検査後にマージ・pushできる決定を踏まえ、窓口から自転車公開後に生成AIの更新へ進む指示を受領した。
       届出確認済みへの切替と、時制のテストを別コミットにする扱いも確認済み。
       候補の指紋は 9cba8c617f5739f63a0f63b48f92ed5c811b2ab364fc8aef5d058e53c0285bb9。
+
+  - id: approval-20261129-bukatsu-elderly-multi-refresh
+    department: engineering-data
+    action: website_publication
+    summary: 部活動の地域移行と高齢者免許返納の定期更新を複数テーマ版で公開する
+    reason: 固定した候補48ファイルの独立監査が ready_for_ceo と判定されたため
+    risks:
+      - SNS投稿は公開サンプルであり、世論調査ではない
+    recommendation: approve
+    evidence:
+      - ".staging/refresh/multi/20261129_bukatsu-elderly/promotion-manifest.json"
+      - "/Volumes/M2-WorkSpace/Projects/副業/SNS反応まっぷ/調査/2026-11-29_部活動・免許返納_品質監査.md"
+    status: approved
+    requested_at: "2026-11-29"
+    decided_at: "2026-11-29"
+    decision_note: >-
+      承認者は大澤。2026-11-26に既存テーマの更新と公開を自律で行ってよいと委任した。
+      その委任に基づく窓口のクロードの承認指示を記録した。
+      対象は部活動の地域移行と高齢者免許返納の複数テーマ版。
+      manifest_sha256 は 651e802982e7a177f11130236495f506d4f7e0dd07421ca3f51b8c07d557883c。
+      補足：関連解説記事10本（部活動5・免許返納5）の集計連動再生成、注目枠のGROWTH.yaml同期

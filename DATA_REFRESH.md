@@ -369,6 +369,7 @@ python3 scripts/promote_multi_topics.py --date 2026-09-21 \
 ```
 
 品質監査・CEO承認は単独テーマ版と同じ扱い（できた`promotion-manifest.json`を確認する）。
+各更新回の収集日・本文確認結果は各回の `report.json` と本文確認記録から読む。`--date` は統合候補の日付を指定する。収集日が異なる回をまとめる場合も、各テーマのデータ更新日と収集期間は各回に合わせる。
 承認後、`--prepare`のときと同じ`--entry`・`--combined-stage`・`--date`を指定して`--apply`する。
 
 ```sh

@@ -6,7 +6,8 @@ import unittest
 from unittest.mock import patch
 from bs4 import BeautifulSoup
 from scripts import bukatsu_layout as layout
-from scripts.build_bukatsu_redesign import ROOT, REVIEW_INPUTS, RESOURCES
+from scripts.build_bukatsu_redesign import ROOT, RESOURCES
+from bukatsu_v1_fixture import restore_v1_inputs
 
 class LayoutTests(unittest.TestCase):
     def test_disabled_has_no_effect(self):
@@ -30,7 +31,9 @@ class LayoutTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)
             (root/"docs").mkdir()
-            source=layout.source_for_refresh(ROOT).read_text()
+            source_path=restore_v1_inputs(root)
+            source=source_path.read_text()
+            source_path.unlink()
             (root/layout.PAGE).write_text(source)
             for name in ("vote-store.js","vote-config.js"):
                 shutil.copy2(ROOT/"docs"/name,root/"docs"/name)
@@ -41,11 +44,7 @@ class LayoutTests(unittest.TestCase):
                 if path.startswith("images/") and (ROOT/"docs"/path).is_file():
                     target=root/"docs"/path;target.parent.mkdir(parents=True,exist_ok=True)
                     shutil.copy2(ROOT/"docs"/path,target)
-            for name in REVIEW_INPUTS:
-                target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                shutil.copy2(ROOT/name,target)
             shutil.copytree(RESOURCES,root/"scripts/bukatsu_redesign")
-            (root/"configs").mkdir()
             (root/layout.CONFIG).write_text('{"enabled":true}')
             targets=layout.finish(root)
             self.assertIn(layout.SOURCE,targets)

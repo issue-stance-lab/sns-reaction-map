@@ -1,35 +1,34 @@
 """Release candidate invariants independent of production writes."""
-import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import tempfile
 import unittest
-from unittest.mock import patch
 from bs4 import BeautifulSoup
-from scripts.build_bukatsu_redesign import build, finalize, fingerprint, ROOT, PAGE, PRINT_PAGE, RESOURCES
+from scripts.build_bukatsu_redesign import build, finalize, ROOT, PAGE, PRINT_PAGE, RESOURCES, REVIEW_INPUTS
+from bukatsu_v1_fixture import restore_v1_inputs
 
 class RedesignTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
-        cls.out = Path(cls.tmp.name)
-        from scripts.bukatsu_layout import source_for_refresh
-        cls.source_path = source_for_refresh(ROOT)
+        cls.addClassCleanup(cls.tmp.cleanup)
+        cls.fixture_root = Path(cls.tmp.name) / "repo"
+        cls.out = Path(cls.tmp.name) / "output"
+        cls.source_path = restore_v1_inputs(cls.fixture_root)
+        (cls.fixture_root / "docs").symlink_to(ROOT / "docs", target_is_directory=True)
+        shutil.copytree(RESOURCES, cls.fixture_root / "scripts/bukatsu_redesign")
         cls.source = cls.source_path.read_text()
-        cls.manifest = build(cls.source_path, cls.out)
+        cls.manifest = build(cls.source_path, cls.out, root=cls.fixture_root)
         cls.page = (cls.out / PAGE).read_text()
         cls.s = BeautifulSoup(cls.page, "html.parser")
-        build(cls.source_path, cls.out / "release", "release")
+        build(cls.source_path, cls.out / "release", "release", root=cls.fixture_root)
         cls.release = BeautifulSoup((cls.out / "release" / PAGE).read_text(), "html.parser")
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.tmp.cleanup()
 
     def test_rebuild_deterministic(self):
         first = (self.out / PAGE).read_bytes()
-        build(self.source_path, self.out)
+        build(self.source_path, self.out, root=self.fixture_root)
         self.assertEqual(first, (self.out / PAGE).read_bytes())
 
     def test_issue_and_reason_data_preserved(self):
@@ -175,21 +174,24 @@ class RedesignTests(unittest.TestCase):
             with tempfile.TemporaryDirectory() as temp:
                 stage=Path(temp);shutil.copytree(RESOURCES,stage/".build",ignore=shutil.ignore_patterns("__pycache__"))
                 (stage/"evidence").mkdir()
-                env=dict(os.environ,BUKATSU_BUILD_ROOT=str(stage),BUKATSU_REPO_ROOT=str(ROOT))
-                subprocess.run([sys.executable,str(stage/".build/build.py"),"--source-page",str(self.source_path)],check=True,env=env,cwd=ROOT,capture_output=True)
+                env=dict(os.environ,BUKATSU_BUILD_ROOT=str(stage),BUKATSU_REPO_ROOT=str(self.fixture_root))
+                subprocess.run([sys.executable,str(stage/".build/build.py"),"--source-page",str(self.source_path)],check=True,env=env,cwd=self.fixture_root,capture_output=True)
                 type(self)._raw=(stage/"index.html").read_text()
         return self._raw
 
     def test_changed_editorial_stops_without_overwrite(self):
         before=(self.out/PAGE).read_bytes()
-        with patch("scripts.build_bukatsu_redesign.fingerprint",return_value="changed"):
-            with self.assertRaisesRegex(ValueError,"参照本文"):
-                build(self.source_path,self.out)
+        review_input = self.fixture_root / REVIEW_INPUTS[0]
+        original = review_input.read_bytes()
+        self.addCleanup(review_input.write_bytes, original)
+        review_input.write_bytes(original + b"\n")
+        with self.assertRaisesRegex(ValueError,"参照本文"):
+            build(self.source_path, self.out, root=self.fixture_root)
         self.assertEqual(before,(self.out/PAGE).read_bytes())
 
     def test_never_writes_docs(self):
         with self.assertRaisesRegex(ValueError,"公開先docs"):
-            build(self.source_path,ROOT/"docs")
+            build(self.source_path, ROOT/"docs", root=self.fixture_root)
 
     def test_publication_validator_checks_rendered_counts(self):
         from scripts.verify_theme_page import _planet_data, verify_planet_breakdowns
@@ -209,11 +211,11 @@ class RedesignTests(unittest.TestCase):
 
     def test_independent_reason_count_provenance(self):
         from scripts.bukatsu_redesign_provenance import verify_counts
-        self.assertTrue(verify_counts(self.page,ROOT))
+        self.assertTrue(verify_counts(self.page,self.fixture_root))
         bad=BeautifulSoup(self.page,"html.parser")
         bad.select_one(".reason-choice b").string="999件"
         with self.assertRaisesRegex(ValueError,"理由の件数"):
-            verify_counts(str(bad),ROOT)
+            verify_counts(str(bad),self.fixture_root)
 
     def test_generated_scripts_parse(self):
         import subprocess
