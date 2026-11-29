@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,6 +68,7 @@ def main() -> int:
     mode.add_argument("--apply", action="store_true", help="準備済みmanifestをハッシュ確認のうえ公開へ反映する")
     parser.add_argument("--backup-dest", type=Path, help="--apply のとき必須。非公開正典の退避先")
     args = parser.parse_args()
+    date.fromisoformat(args.date)
 
     parsed = [_parse_entry(raw) for raw in args.entry]
     if len(parsed) < 2:
@@ -90,13 +92,21 @@ def main() -> int:
                     f"{topic}: report.json がありません。先に --resume で更新回を保存してください: {report_path}"
                 )
             report = json.loads(report_path.read_text(encoding="utf-8"))
+            if report.get("topic") != topic or report.get("run_id") != stage.name:
+                raise ValueError(f"{topic}: 保存済み更新回のテーマまたはrun-idが一致しません")
+            wave_date = report["date"]
+            if date.fromisoformat(wave_date) > date.fromisoformat(args.date):
+                raise ValueError(f"{topic}: 更新回の日付が公開候補の日付より後です")
             theme = themes[topic]
             pipeline = pipelines.get(topic, {})
             adapter_name = pipeline.get("adapter")
             if not adapter_name or theme.get("page_update_mode") != "adapter":
                 raise ValueError(f"{topic}: page adapterが無いため複数テーマ公開の対象にできません")
             adapter = rt.load_adapter(adapter_name)
-            adapter_targets = adapter.build(rt.ROOT, stage, args.date)
+            review_candidate = getattr(adapter, "review_candidate", None)
+            if review_candidate is not None:
+                review_candidate(rt.ROOT, stage, wave_date, report)
+            adapter_targets = adapter.build(rt.ROOT, stage, wave_date)
             entries.append(
                 {
                     "topic": topic,

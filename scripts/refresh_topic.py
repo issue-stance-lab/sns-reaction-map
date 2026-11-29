@@ -976,10 +976,10 @@ def _copy_candidate_tree(root: Path, stage: Path) -> Path:
     return candidate_root
 
 
-def preserve_other_theme_pages(root: Path, candidate_root: Path, themes: dict, topic: str, layout_targets: dict) -> None:
+def preserve_other_theme_pages(root: Path, candidate_root: Path, themes: dict, topics: set[str], layout_targets: dict) -> None:
     """他テーマのレイアウト再生成による表示変化を今回の公開対象に混ぜない。"""
     for other, theme in themes.items():
-        if other == topic:
+        if other in topics:
             continue
         paths = [Path(str(theme.get("html") or "")), Path("data/page-sources") / f"{other}.html"]
         for path in paths:
@@ -1079,7 +1079,7 @@ def prepare_public_candidate_bundle(
     # 消費税減税の新デザインも同じ位置で適用する
     from scripts.consumption_tax_layout import finish as finish_consumption_tax_layout
     layout_targets.update(finish_consumption_tax_layout(candidate_root))
-    preserve_other_theme_pages(root, candidate_root, themes, topic, layout_targets)
+    preserve_other_theme_pages(root, candidate_root, themes, {topic}, layout_targets)
     # 最終レイアウト後の見出しを使って注目枠とトップを作り、台帳も揃える。
     for command in ([sys.executable, "scripts/refresh_featured_slots.py"],
                     [sys.executable, "scripts/build_top_page.py"],
@@ -1263,8 +1263,8 @@ def prepare_public_candidate_bundle_multi(
         topic = entry["topic"]
         stage = entry["stage"]
         report = entry["report"]
+        wave_date = report.get("date", current_date)
         adapter_targets = entry["adapter_targets"]
-        adapter = entry.get("adapter")
         theme = themes[topic]
 
         canonical = Path(str(theme["sample_file"]))
@@ -1281,19 +1281,15 @@ def prepare_public_candidate_bundle_multi(
             shutil.copy2(source, destination)
             per_topic_targets[target] = destination
 
-        next_date = report.get("next_collect_at") or next_collection_date(root, topic, current_date, report)
-        fields = {"updated_at": current_date, "collect_delta": str(publication_new_count(report)), **publication_schedule_fields(next_date)}
+        next_date = report.get("next_collect_at") or next_collection_date(root, topic, wave_date, report)
+        fields = {"updated_at": wave_date, "collect_delta": str(publication_new_count(report)), **publication_schedule_fields(next_date)}
         if theme.get("sample_period_source") != "owner_confirmed":
             fields["sample_period"] = sample_period(read_rows(stage / "cumulative-candidate.json"))
         elif topic == "bike-blue-ticket":
-            fields["sample_period"] = owner_confirmed_sample_period(theme, current_date)
+            fields["sample_period"] = owner_confirmed_sample_period(theme, wave_date)
         registry = candidate_root / "THEMES.yaml"
         registry.write_text(_replace_theme_fields(registry.read_text(encoding="utf-8"), topic, fields), encoding="utf-8")
-        update_seo_date(candidate_root / "configs" / "theme-seo.json", topic, current_date)
-
-        finalize = getattr(adapter, "finalize", None)
-        if finalize is not None:
-            finalize(candidate_root, current_date)
+        update_seo_date(candidate_root / "configs" / "theme-seo.json", topic, wave_date)
 
     # ここまでで全テーマぶんのTHEMES.yaml・theme-seo.json・正典が候補コピーに揃った。
     # 以降の共有ファイル再生成は、テーマ数に関わらずここで1回だけ実行する。
@@ -1303,6 +1299,11 @@ def prepare_public_candidate_bundle_multi(
     ):
         run(command, label="prepare public candidate (multi)", root=candidate_root)
 
+    for entry in entries:
+        finalize = getattr(entry.get("adapter"), "finalize", None)
+        if finalize is not None:
+            finalize(candidate_root, entry["report"].get("date", current_date))
+
     commands = [
         [sys.executable, "scripts/sync_issue_counts.py"],  # 引数なし = 全テーマを対象にする
         [sys.executable, "scripts/seo/apply_theme_trust.py"],
@@ -1310,33 +1311,38 @@ def prepare_public_candidate_bundle_multi(
         [sys.executable, "scripts/sync_portal_stats.py"],
         [sys.executable, "scripts/seo/generate_seo_assets.py", "--site-url", SITE_URL],
         [sys.executable, "scripts/verify_sample_periods.py", "--generate"],
-        [sys.executable, "scripts/build_data_sheet.py"],
     ]
     for command in commands:
         run(command, label="prepare public candidate (multi)", root=candidate_root)
 
     from scripts.bukatsu_layout import finish
-    per_topic_targets.update(finish(candidate_root))
+    layout_targets = finish(candidate_root)
     from scripts.apply_theme_design import finish as finish_theme_design
-    per_topic_targets.update(finish_theme_design(candidate_root))
+    layout_targets.update(finish_theme_design(candidate_root))
     from scripts.koshitsu_layout import finish as finish_koshitsu_layout
-    per_topic_targets.update(finish_koshitsu_layout(candidate_root))
+    layout_targets.update(finish_koshitsu_layout(candidate_root))
     from scripts.fukushuto_layout import finish as finish_fukushuto_layout
-    per_topic_targets.update(finish_fukushuto_layout(candidate_root))
+    layout_targets.update(finish_fukushuto_layout(candidate_root))
     from scripts.ai_copyright_layout import finish as finish_ai_copyright_layout
-    per_topic_targets.update(finish_ai_copyright_layout(candidate_root))
+    layout_targets.update(finish_ai_copyright_layout(candidate_root))
     from scripts.constitutional_layout import finish as finish_constitutional_layout
-    per_topic_targets.update(finish_constitutional_layout(candidate_root))
+    layout_targets.update(finish_constitutional_layout(candidate_root))
     from scripts.bike_layout import finish as finish_bike_layout
-    per_topic_targets.update(finish_bike_layout(candidate_root))
+    layout_targets.update(finish_bike_layout(candidate_root))
     from scripts.elderly_layout import finish as finish_elderly_layout
-    per_topic_targets.update(finish_elderly_layout(candidate_root))
+    layout_targets.update(finish_elderly_layout(candidate_root))
     from scripts.nickname_layout import finish as finish_nickname_layout
-    per_topic_targets.update(finish_nickname_layout(candidate_root))
+    layout_targets.update(finish_nickname_layout(candidate_root))
     from scripts.henoko_layout import finish as finish_henoko_layout
-    per_topic_targets.update(finish_henoko_layout(candidate_root))
+    layout_targets.update(finish_henoko_layout(candidate_root))
     from scripts.consumption_tax_layout import finish as finish_consumption_tax_layout
-    per_topic_targets.update(finish_consumption_tax_layout(candidate_root))
+    layout_targets.update(finish_consumption_tax_layout(candidate_root))
+    preserve_other_theme_pages(root, candidate_root, themes, {entry["topic"] for entry in entries}, layout_targets)
+    per_topic_targets.update(layout_targets)
+    for command in ([sys.executable, "scripts/refresh_featured_slots.py"],
+                    [sys.executable, "scripts/build_top_page.py"],
+                    [sys.executable, "scripts/build_data_sheet.py"]):
+        run(command, label="prepare public candidate (multi)", root=candidate_root)
 
     # 課題77 案1のdocs/data・docs/llms.txtを含め、共有ファイルは全テーマ分を1回だけ固定する。
     shared_targets = [
@@ -1395,8 +1401,10 @@ def prepare_multi_promotion_manifest(
                 "run_id": entry["run_id"],
                 "report": {
                     "raw": entry["report"].get("raw"),
-                    "new": entry["report"].get("new"),
-                    "opinions": entry["report"].get("opinions"),
+                    "date": entry["report"].get("date", current_date),
+                    "new": publication_new_count(entry["report"]),
+                    "opinions": (entry["report"].get("opinions") if entry["report"].get("body_review")
+                                 else entry["report"].get("saved_wave_opinions", entry["report"].get("opinions"))),
                     "next_collect_at": entry["report"].get("next_collect_at"),
                 },
             }
