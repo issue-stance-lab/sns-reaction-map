@@ -16,7 +16,7 @@
 （2026-10-12 に一次資料を確かめ直したときに、背景台帳の確認日 2026-09-13 から切り替えた）。
 
 時制（2026-10-12、副首都 fukushuto_opening.phase_of と同じ型）: 国民投票法の改正（令和8年法律第73号）の施行を、
-基準日（--as-of、既定は公開JSONの updated_on）で3段階に切り替える。施行日を過ぎても生成は止めない。
+基準日（--as-of、既定は制度確認日と公開JSONの更新日のうち遅い日）で3段階に切り替える。施行日を過ぎても生成は止めない。
 - before（基準日が施行日より前）／ after_unconfirmed（施行日を過ぎ、law.enforcement_confirmed_on が null）／
   after_confirmed（施行後の条文を確かめた日を law.enforcement_confirmed_on に入れたとき）
 段階ごとの文は procedure.footnote_phase に書く。欠けていたら止める。
@@ -144,8 +144,8 @@ def law_values(config: dict) -> dict:
     }
 
 
-def default_as_of(public: dict) -> str:
-    return public["updated_on"]
+def default_as_of(config: dict, public: dict) -> str:
+    return max(iso(config["checked_on"], "checked_on"), iso(public["updated_on"], "updated_on"))
 
 
 def summarize(public: dict, planet: dict) -> dict:
@@ -181,14 +181,23 @@ def summarize(public: dict, planet: dict) -> dict:
     }
 
 
-def source_links(refs: list, sources: dict, cls: str = "ca-src") -> str:
+def source_links(refs: list, sources: dict, cls: str = "ca-src", *, short: bool = False) -> str:
     parts = []
     for ref in refs:
         if ref not in sources:
             raise OpeningError(f"出典 {ref} が sources にありません")
         s = sources[ref]
-        parts.append(f'<a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(s["name"])}</a>')
+        label = s.get("short_name", s["name"]) if short else s["name"]
+        parts.append(f'<a href="{esc(s["url"])}" target="_blank" rel="noopener">{esc(label)}</a>')
     return f'<p class="{cls}"><span>出典</span>{"".join(parts)}</p>'
+
+
+def cautious_share(issue: dict) -> str:
+    total = int(issue["count"])
+    if total == 0:
+        return "集計対象なし"
+    count = sum(int(s["count"]) for s in issue["stances"] if s["id"] == "constitutional-amendment-cautious")
+    return fmt_pct(count, total)
 
 
 def icon(name: str) -> str:
@@ -199,7 +208,7 @@ def icon(name: str) -> str:
 
 def render_fragment(config: dict, data: dict, background: dict, source_label: str, as_of: str | None = None) -> str:
     sources = config["sources"]
-    as_of = as_of or data["updated_on"]
+    as_of = as_of or default_as_of(config, data)
     law_phase = phase_of(config, as_of)
     checked_on = iso(config["checked_on"], "checked_on")
     if checked_on > as_of:
@@ -214,6 +223,7 @@ def render_fragment(config: dict, data: dict, background: dict, source_label: st
         "period_start": jp_date(data["period_start"]),
         "period_end": jp_date(data["period_end"], with_year=not period_same_year),
         "updated_on": jp_date(data["updated_on"]),
+        "updated_on_short": jp_date(data["updated_on"], with_year=False),
         "source_label": source_label,
     }
     out: list[str] = []
@@ -224,19 +234,25 @@ def render_fragment(config: dict, data: dict, background: dict, source_label: st
     w('<div class="ca-open__hero">')
     # 左: 題名と短答
     w('<div class="ca-open__lead">')
-    w(f'<p class="ca-open__crumb">{esc(config["breadcrumb"])}</p>')
-    w(f'<p class="ca-open__eyebrow">{esc(config["eyebrow"])}</p>')
-    lines = []
-    for idx, line in enumerate(config["title_lines"]):
-        cls = ' class="is-accent"' if idx == config.get("title_accent_line") else ""
-        lines.append(f"<span{cls}>{esc(line)}</span>")
-    w(f'<h1 id="ca-open-title">{"".join(lines)}</h1>')
+    title = "".join(f"<span>{esc(line)}</span>" for line in config["title_lines"])
+    w(f'<h1 id="ca-open-title">{title}</h1>')
     w('<div class="ca-open__answer">')
-    w('<p class="ca-open__answer-k">短い答え</p>')
     for p in config["short_answer"]:
         w(f"<p>{esc(fill(p, values))}</p>")
-    w(source_links(config.get("short_answer_sources", []), sources))
+    w(source_links(config["short_answer_sources"], sources, short=True))
     w("</div>")
+    analysis = config["analysis"]
+    issues = data["issues"]
+    analysis_values = {
+        **values,
+        "article_nine_cautious": cautious_share(issues["constitutional-amendment-article9"]),
+        "emergency_cautious": cautious_share(issues["constitutional-amendment-emergency"]),
+    }
+    w('<section class="ca-open__analysis" aria-labelledby="ca-open-analysis-title">')
+    w(f'<h2 id="ca-open-analysis-title">{esc(analysis["title"])}</h2>')
+    w(f'<p>{esc(fill(analysis["text"], analysis_values))}</p>')
+    w(f'<p class="ca-open__analysis-note">{esc(fill(analysis["note"], analysis_values))}</p>')
+    w('</section>')
     st = config["status"]
     if st.get("checked_on_from") != "checked_on":
         raise OpeningError("status.checked_on_from は checked_on（設定の確認日）のみ対応")
@@ -420,7 +436,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     ap.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
-    ap.add_argument("--as-of", help="基準日 YYYY-MM-DD（既定は公開JSONの updated_on。施行の段階を決める）")
+    ap.add_argument("--as-of", help="基準日 YYYY-MM-DD（既定は制度確認日と公開JSONの更新日のうち遅い日）")
     ap.add_argument("--check", action="store_true", help="書き込まず、出力と既存ファイルの差分の有無だけ返す")
     args = ap.parse_args()
     try:

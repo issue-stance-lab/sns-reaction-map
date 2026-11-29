@@ -45,7 +45,6 @@ from bs4 import BeautifulSoup, Comment
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = "constitutional-amendment-reaction-map.html"
-PUBLIC = "docs/data/themes/constitutional-amendment.json"
 ASSETS = Path("scripts/constitutional_redesign")
 MARKER = 'name="constitutional-layout"'
 LAYOUT_VERSION = "redesign-v1"
@@ -408,7 +407,7 @@ def _alias_script() -> str:
             "addEventListener('hashchange',()=>{resolve();openRow();});resolve();openRow();})();</script>")
 
 
-def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str:
+def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> tuple[str, str]:
     if MARKER in source:
         raise ValueError("新デザインのページは入力にできません。data/page-sources の元HTMLを渡してください。")
     src = BeautifulSoup(source, "html.parser")
@@ -524,7 +523,7 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str
     page += x_script + "\n" + _alias_script() + "\n"
     page += "<script>" + (assets / "visual-guide.js").read_text(encoding="utf-8") + "</script>\n"
     page += '<script src="share-x-btn.js"></script>\n</body>\n</html>\n'
-    return page
+    return page, as_of
 
 
 def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path = ROOT,
@@ -536,9 +535,7 @@ def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path
     if mode not in ("preview", "release"):
         raise ValueError(f"mode は preview か release です: {mode}")
     source = source_page.read_text(encoding="utf-8")
-    # 基準日は既定で公開JSONの更新日。同じデータなら同じページになる
-    as_of = as_of or json.loads((root / PUBLIC).read_text(encoding="utf-8"))["updated_on"]
-    page = compose(source, root, mode, as_of)
+    page, as_of = compose(source, root, mode, as_of)
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / PAGE
     temporary = target.with_suffix(".html.tmp")
@@ -561,7 +558,7 @@ def main() -> None:
     parser.add_argument("--source-page", type=Path, default=None, help="元HTML（既定は更新元。新デザイン公開後は data/page-sources）")
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--mode", choices=("preview", "release"), default="preview")
-    parser.add_argument("--as-of", help="冒頭・背景の基準日 YYYY-MM-DD（既定は公開JSONの更新日）")
+    parser.add_argument("--as-of", help="冒頭・背景の基準日 YYYY-MM-DD（既定は制度確認日と公開JSONの更新日のうち遅い日）")
     args = parser.parse_args()
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))

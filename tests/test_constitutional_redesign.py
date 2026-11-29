@@ -53,9 +53,11 @@ class OpeningTests(unittest.TestCase):
         with self.assertRaises(opening.OpeningError):
             self.frag(cfg)
 
-    def test_default_as_of_is_public_updated_on(self):
-        self.assertIn(f'data-as-of="{PUBLIC["updated_on"]}"', self.frag())
-        self.assertEqual(opening.default_as_of(PUBLIC), PUBLIC["updated_on"])
+    def test_default_as_of_uses_the_later_of_the_two_dates(self):
+        self.assertIn(f'data-as-of="{AS_OF}"', self.frag())
+        config = {**self.config, "checked_on": "2026-11-15"}
+        self.assertEqual(opening.default_as_of(config, PUBLIC), PUBLIC["updated_on"])
+        self.assertEqual(opening.default_as_of(self.config, {"updated_on": "2026-11-23"}), self.config["checked_on"])
 
     def test_law_phase_switches(self):
         law = self.config["law"]
@@ -89,9 +91,21 @@ class OpeningTests(unittest.TestCase):
         with self.assertRaises(opening.OpeningError):
             self.frag(cfg)
 
-    def test_short_answer_does_not_call_221_ordinary_session(self):
-        self.assertNotIn("通常国会", self.frag())
-        self.assertIn("第221回", self.frag())
+    def test_short_answer_cites_the_current_diet_session(self):
+        answer = soup_of(self.frag()).select_one(".ca-open__answer")
+        self.assertIn("第222回国会", answer.get_text())
+        self.assertEqual(
+            answer.a["href"],
+            "https://www.shugiin.go.jp/Internet/itdb_kenpou.nsf/html/kenpou/222.htm",
+        )
+
+    def test_opening_analysis_uses_each_issues_own_denominator(self):
+        analysis = soup_of(self.frag()).select_one(".ca-open__analysis").get_text()
+        for issue_id in ("constitutional-amendment-article9", "constitutional-amendment-emergency"):
+            issue = self.data["issues"][issue_id]
+            cautious = next(stance for stance in issue["stances"] if stance["label"] == "慎重・反対")
+            self.assertIn(f'{cautious["count"] / issue["count"]:.1%}', analysis)
+        self.assertNotIn("{", analysis)
 
     def test_opening_css_lives_in_redesign_folder(self):
         self.assertTrue((opening.ASSETS / "opening.css").is_file())
@@ -123,9 +137,9 @@ class ReadingPageTests(unittest.TestCase):
         again = self.reading.build(self.out / "b").read_text(encoding="utf-8")
         self.assertEqual(self.html, again)
 
-    def test_default_as_of_is_public_updated_on(self):
-        self.assertEqual(self.reading.default_as_of(self.d), PUBLIC["updated_on"])
-        self.assertIn(f'data-as-of="{PUBLIC["updated_on"]}"', self.html)
+    def test_default_as_of_uses_the_later_of_the_two_dates(self):
+        self.assertEqual(self.reading.default_as_of(self.d), AS_OF)
+        self.assertIn(f'data-as-of="{AS_OF}"', self.html)
 
     def test_does_not_write_docs(self):
         self.assertNotIn("docs", str(self.page_path.relative_to(self.out)))
@@ -343,7 +357,7 @@ class AllIssuesAndBackgroundTests(unittest.TestCase):
 
     def render_bg(self, d=None, as_of=None):
         d = d or self.d
-        return self.background.render(d, as_of or PUBLIC["updated_on"], self.reading.ordered_issues(d))
+        return self.background.render(d, as_of or self.reading.default_as_of(d), self.reading.ordered_issues(d))
 
     def test_all_issues_complete_with_voices_and_posts(self):
         labels = {i["id"]: i["label"] for i in PUBLIC["issues"]}
@@ -439,7 +453,7 @@ import shutil  # noqa: E402
 from scripts import build_constitutional_redesign as redesign  # noqa: E402
 from scripts import constitutional_layout as layout  # noqa: E402
 
-AS_OF = PUBLIC["updated_on"]
+AS_OF = max(json.loads(OPENING_CONFIG.read_text())["checked_on"], PUBLIC["updated_on"])
 INPUTS = (
     "THEMES.yaml",
     "docs/data/themes/constitutional-amendment.json",
@@ -482,7 +496,8 @@ class RedesignCandidateTests(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_same_input_same_output(self):
-        redesign.build(self.source_path, self.out / "again", "release", as_of=AS_OF)
+        manifest = redesign.build(self.source_path, self.out / "again", "release")
+        self.assertEqual(manifest["as_of"], AS_OF)
         self.assertEqual(self.release, (self.out / "again" / redesign.PAGE).read_text(encoding="utf-8"))
 
     def test_refuses_docs_and_new_page_input(self):
@@ -818,7 +833,8 @@ class LayoutTests(unittest.TestCase):
             (root / "THEMES.yaml").write_text(themes.replace(block, fixed), encoding="utf-8")
             self.assertEqual(set(layout.finish(root)), {layout.SOURCE, layout.PAGE})
             s = soup_of((root / layout.PAGE).read_text(encoding="utf-8"))
-            self.assertEqual(s.select_one("#ca-open")["data-law-phase"], opening.phase_of(json.loads(OPENING_CONFIG.read_text()), PUBLIC["updated_on"]))
+            self.assertEqual(s.select_one("#ca-open")["data-as-of"], AS_OF)
+            self.assertEqual(s.select_one("#ca-open")["data-law-phase"], opening.phase_of(json.loads(OPENING_CONFIG.read_text()), AS_OF))
         refresh = (ROOT / "scripts/refresh_topic.py").read_text(encoding="utf-8")
         self.assertEqual(refresh.count("finish_constitutional_layout(candidate_root)"), 2)
         self.assertEqual(refresh.count("materialize_constitutional(candidate_root)"), 1)
