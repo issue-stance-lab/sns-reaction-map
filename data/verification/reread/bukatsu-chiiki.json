@@ -4,14 +4,15 @@
   "snapshot_at": "2026-09-06T13:22:53.827514+00:00",
   "canonical_sha256": "fc0ed988847de9df5d926a565c1a55cd4869c074cdb7107d41bd7887a71d1d76",
   "sources": {
-    "data/bukatsu-chiiki_cost-receiver-reread.json": "a68c78e169216f3328cad9e40d50a2ce9731e3d0f74582a2697e2e0ecb40dddd",
-    "data/bukatsu-chiiki_teacher-reread.json": "bdef63c7ddd6c3259d83ed27a5d4fb20a7dfa047f9cc42da907417052de1826b",
-    "data/verification/bukatsu-chiiki-plan-child-subissues.json": "07e9560b794d1504420120fbe4213e419ed3b6decce57bfa854e4f0d2c1e304e",
+    "data/bukatsu-chiiki_cost-receiver-reread.json": "13a93d45708da5adeafc85831524565adc6b808bea4cb24faad8463e6e4d4488",
+    "data/bukatsu-chiiki_teacher-reread.json": "761d77279e693697d6cb31fa30b25b6fd80daf29190d5994dfe4e5515b27bfc8",
+    "data/verification/bukatsu-chiiki-plan-child-subissues.json": "329ad08c183612c19dd83509d53ddff3aa8b1b212a31fa94377a55d01c9f845f",
     "quality/reviews/2026-10-09-bukatsu-opinion126-review.json": "b3f5e8017a11fa2b6a1f9b7769a76ae9f0d5da4e61e5f42d56d8393bb5c39863",
     "quality/reviews/2026-10-18-bukatsu-chiiki-wave-reading.json": "91b3d1e7c65fba2219c9f32fd88514fe7844003bf4f4c1fb975fbaa2eb0e5d2a",
     "quality/reviews/2026-10-31-bukatsu-chiiki-wave-reading.json": "1e2a630c4ff18b9e534940fee123494d620a4131c0199d57772c6c8d1c16f716",
     "quality/reviews/2026-11-09-bukatsu-chiiki-wave-reading.json": "d0481102a1cef019c714f1d6790b6a0ecc7519287537aa32044a3578d13dd9c0",
-    "quality/reviews/2026-11-20-bukatsu-chiiki-wave-reading.json": "fe6782c7c4d68c729a62052f7e957c5ed5eae0cf00e59caeabc8d53315e8789d"
+    "quality/reviews/2026-11-20-bukatsu-chiiki-wave-reading.json": "fe6782c7c4d68c729a62052f7e957c5ed5eae0cf00e59caeabc8d53315e8789d",
+    "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9"
   },
   "source_date_labels": {
     "data/bukatsu-chiiki_cost-receiver-reread.json": "2026-08-25",
@@ -20,7 +21,8 @@
     "quality/reviews/2026-10-18-bukatsu-chiiki-wave-reading.json": "2026-10-18",
     "quality/reviews/2026-10-31-bukatsu-chiiki-wave-reading.json": "2026-10-31",
     "quality/reviews/2026-11-09-bukatsu-chiiki-wave-reading.json": "2026-11-09",
-    "quality/reviews/2026-11-20-bukatsu-chiiki-wave-reading.json": "2026-11-20"
+    "quality/reviews/2026-11-20-bukatsu-chiiki-wave-reading.json": "2026-11-20",
+    "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json": "2026-11-29"
   },
   "records": [
     {
@@ -1317,6 +1319,25 @@
       }
     },
     {
+      "baseline_text_sha256": "c91552bf1a69817b679b9ba3ce764594331e443bcd33d45235fa4a9f9c1ee744",
+      "is_opinion": true,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "087e4ca217c27757444d20813eb386c80d197552c249bb9a7936a3c36dd25221",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "c91552bf1a69817b679b9ba3ce764594331e443bcd33d45235fa4a9f9c1ee744",
+        "reason_sha256": "a84fc91c1f5188ab1592c12dd484f3fc8efda7588b02f56ed3d20cae4e4da947",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "plan-blame"
+      }
+    },
+    {
       "baseline_text_sha256": "b901b165bf1343c4048dc9f41bbfdf59993dd7594726b0f35a6c8cc580129d9b",
       "is_opinion": false,
       "main_issue": "制度・移行プロセス",
@@ -1754,6 +1775,25 @@
       }
     },
     {
+      "baseline_text_sha256": "e35ca1d360d3db69bc0c5c1ea0b76a67187f77dd9ca8317bb9108b35287a30e5",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "0b59abed4e500759d6963254ec689f216f8d2cd0e9e7c4ccb3953fb182a75998",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "e35ca1d360d3db69bc0c5c1ea0b76a67187f77dd9ca8317bb9108b35287a30e5",
+        "reason_sha256": "4c101bdc763762d02ab0460f797064a2d07f85833cb5e3d3104cc9f5e5129509",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "post_key": "0b680a5bd00469800186303bba3048e711addcd26bc6f719717c70f07f3534c2",
       "baseline_text_sha256": "af13071649f08e96d5d8f6227ec0238b5a1c3db8a991ab4c71d1fc1874b185e5",
       "main_issue": "教育的意義・機会",
@@ -1865,6 +1905,25 @@
         "source_file": "quality/reviews/2026-10-18-bukatsu-chiiki-wave-reading.json",
         "source_sha256": "91b3d1e7c65fba2219c9f32fd88514fe7844003bf4f4c1fb975fbaa2eb0e5d2a",
         "bucket": "child-loss"
+      }
+    },
+    {
+      "baseline_text_sha256": "31d7164ada73b40ff169e2fc241941f5c18781c9064fa485fe149ca7d5c5384f",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "0c382ab155793d88d5f0eee01f9529f4f0163be08cfb3098e2e5c9c88e303b77",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "31d7164ada73b40ff169e2fc241941f5c18781c9064fa485fe149ca7d5c5384f",
+        "reason_sha256": "91bbff3f123b08afe376964bb72393a794a41c86d4e921193f64e76037a84ebf",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "L"
       }
     },
     {
@@ -2133,6 +2192,25 @@
         "source_file": "quality/reviews/2026-10-08-bukatsu-teacher-catchup.json",
         "source_sha256": "36c4985dd87754ea01b2bf653b7b8834900f24edc90e77cc820d022fe4967e0e",
         "bucket": "G"
+      }
+    },
+    {
+      "baseline_text_sha256": "2b05a2c89e93711e588f4a521f0ba0b415234aaec0681f88662d1c0bce9397b1",
+      "is_opinion": true,
+      "main_issue": "教育的意義・機会",
+      "post_key": "0e0badfff7a603687f8eed0c6ba3093496fb02e474a100d66004d56f8db796d8",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "2b05a2c89e93711e588f4a521f0ba0b415234aaec0681f88662d1c0bce9397b1",
+        "reason_sha256": "61d451f9e40d8d03fa545f96e011cbe111d2bca42bf72bfbb2cdae5d3903f2b8",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "child-gain"
       }
     },
     {
@@ -2428,6 +2506,25 @@
       }
     },
     {
+      "baseline_text_sha256": "0d22c61a99de7a1809ff04c0c2ff5e054a3fe6bb19b4f3b8261d4274a570fa9a",
+      "is_opinion": true,
+      "main_issue": "教育的意義・機会",
+      "post_key": "106a09e38409d7dc8b617e736c1f0dc2244bdd889daffa9fa4c4241b64686099",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "0d22c61a99de7a1809ff04c0c2ff5e054a3fe6bb19b4f3b8261d4274a570fa9a",
+        "reason_sha256": "8748f6658bfc981c344ca8a31ba86c0456b1d5fd768a90120bab60e641198b29",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "child-loss"
+      }
+    },
+    {
       "post_key": "1078430ed65819db11de0ca3153af15a185cde4a8cb02cdf5c2fcc4f38f04553",
       "baseline_text_sha256": "8d0aed8f336b5e1de7016c977f3f78da72ac16ceda8787e6e9e28c2610733c9f",
       "main_issue": "制度・移行プロセス",
@@ -2549,6 +2646,25 @@
       }
     },
     {
+      "baseline_text_sha256": "7a7a7d2be894321d00cd21b9dca5f88d53ba7240b02c7ad9dc61402fa4acfcf8",
+      "is_opinion": true,
+      "main_issue": "費用・家庭負担",
+      "post_key": "117f3316d1699269ae663fd8eac2bbf3447bc03d2d8e575033f6915a404b7a78",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "7a7a7d2be894321d00cd21b9dca5f88d53ba7240b02c7ad9dc61402fa4acfcf8",
+        "reason_sha256": "a18f556f907cf305d889416c0cb5d2f2ffc87c81894e4917c9f8c82a5c0c07a2",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "P4"
+      }
+    },
+    {
       "post_key": "117ff9e3f438bc0d0750b75223cdcdcb4480ff3f4c12a5a4faba402820fe9778",
       "baseline_text_sha256": "35ef6e638ffc9d6ca1bece19d9335594c56c13edec618a39e77f6f26cde316cb",
       "main_issue": "費用・家庭負担",
@@ -2565,6 +2681,25 @@
         "source_file": "data/bukatsu-chiiki_cost-receiver-reread.json",
         "source_sha256": "47ff8c4f3dc52219b4b38da2d76876ae62d98e4922e26b632432eeac34634434",
         "bucket": "P3"
+      }
+    },
+    {
+      "baseline_text_sha256": "06d3ddd990bb5e15b0e7596a193d29b08b8edc3758060090e06405052ae9d0dc",
+      "is_opinion": false,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "118b2e0d8390ee6a17e5b0dc2962a707a9eabec0a0d6d5a82b64739494270100",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "06d3ddd990bb5e15b0e7596a193d29b08b8edc3758060090e06405052ae9d0dc",
+        "reason_sha256": "714f0428c1db44416d85912bcbfe055cb1d696806f81330e47c92e0288bb84f4",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
       }
     },
     {
@@ -3237,6 +3372,25 @@
       "review": null
     },
     {
+      "baseline_text_sha256": "561534b71f5df60e1424a9860f0ce7746a04b8f8cb31e908442bef1b35a5f1dc",
+      "is_opinion": true,
+      "main_issue": "受け皿・指導者",
+      "post_key": "15e006ff9b4ca78141e779d7a5a6131367466a6cb3c6663eec9e5b7db0d3f963",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "561534b71f5df60e1424a9860f0ce7746a04b8f8cb31e908442bef1b35a5f1dc",
+        "reason_sha256": "d3b1a9856fc5e4a0c3c403f7bb096b93da4ddbf9c8198f768b5716383832571c",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "R4"
+      }
+    },
+    {
       "baseline_text_sha256": "09eff08d2e24e80a62c5aeed7c710a0076997b1c3038ddd92c9b744a4fc01b96",
       "is_opinion": true,
       "main_issue": "地域格差",
@@ -3394,6 +3548,25 @@
       "main_issue": "制度・移行プロセス",
       "is_opinion": false,
       "review": null
+    },
+    {
+      "baseline_text_sha256": "1d224c89ecb6df0e8bfd72ae089ec5650dc1e8337e097831b9b073a130f759bc",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "16b77d6829e7844007445e3639c915b2919a4f17f47a94908896a9cb5174188c",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "1d224c89ecb6df0e8bfd72ae089ec5650dc1e8337e097831b9b073a130f759bc",
+        "reason_sha256": "848b1e812385975a1c85ed620ef97bf66a07c7e5ec3096a10b9b62b44f4072a2",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "J"
+      }
     },
     {
       "baseline_text_sha256": "b05df548a42b7b9aa8eaf61816cd6497414e6ce8f476fb044fcd672ae44090db",
@@ -3859,6 +4032,25 @@
       "main_issue": "制度・移行プロセス",
       "is_opinion": false,
       "review": null
+    },
+    {
+      "baseline_text_sha256": "ceea3c6f8f4c132d60081cdfbcdd36f3bbd2721ebbf49efe4425b1bdbbd7bc54",
+      "is_opinion": false,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "19f3958cfdc77a2a38b1dbf0624fe81596556fb3b423219a0bddf1bd4d359099",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "ceea3c6f8f4c132d60081cdfbcdd36f3bbd2721ebbf49efe4425b1bdbbd7bc54",
+        "reason_sha256": "77bece54976d0e61a2964171f80ea9893da369213cf101b688b23d981b10d6ef",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
     },
     {
       "post_key": "1a611b3f028a683fb24be8adfb2385df69ae3c21d63fb7ddba7cc50526b3d6fd",
@@ -4381,6 +4573,25 @@
       }
     },
     {
+      "baseline_text_sha256": "a462ee3ae57796ef098f70e3a367384d4dc59a576b522934c0bc672a21ea8142",
+      "is_opinion": false,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "1d0a834ba0cd90811406f8aab37d114cf4a1a424e6ac55718b6ad2336ad73038",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "a462ee3ae57796ef098f70e3a367384d4dc59a576b522934c0bc672a21ea8142",
+        "reason_sha256": "90c9a73d432d85bc6ead4da371714378465d10d5b9106c258e0f39ceddc5fafe",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "post_key": "1d1c5d4109b3554e5dae3e8e24049baa41ff562f88ce3d18aa1f8698a0f8e0ab",
       "baseline_text_sha256": "ec25256a882c9bbd60772f18625d7f20901c75c68800847333b20eccc5251531",
       "main_issue": "受け皿・指導者",
@@ -4575,6 +4786,25 @@
         "source_file": "quality/reviews/2026-09-15-bukatsu-headroom-catchup.json",
         "source_sha256": "542ac57d230bd04a38183eaec91f0d8239aa3465b8d218699d039315f5e55979",
         "bucket": "R4"
+      }
+    },
+    {
+      "baseline_text_sha256": "a6ab3c0935b5847c9d8159f789607e18a9559ac011b54ea7cb44c92434324ef6",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "1e80e86c7762d46aab8f3a5bbaadedc1dcf658ee7d194461cfbcc0c95791121d",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "a6ab3c0935b5847c9d8159f789607e18a9559ac011b54ea7cb44c92434324ef6",
+        "reason_sha256": "acf7dff988806045cbd3335c44aad364afb617d40852e2afe4fa713393352fae",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "B"
       }
     },
     {
@@ -5705,6 +5935,25 @@
       }
     },
     {
+      "baseline_text_sha256": "b349166f80669439be19fd1b1ccab542203e8a0a0554754ea01fc50d5a81c1b8",
+      "is_opinion": false,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "25f4deaad0a97ad311b0638f8ef9d43dc738f4ff4dbe9c63b83e50b912a0732a",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "b349166f80669439be19fd1b1ccab542203e8a0a0554754ea01fc50d5a81c1b8",
+        "reason_sha256": "bc049543ad04708da10ee80dfcaf02987e73a078caf5680c2a67abd5b1f0bf19",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "post_key": "25f864a84116beea50dbbdf47fa581c994a195cff6c7be05e584016e409c11ab",
       "baseline_text_sha256": "7c991735c106595e04a363882e54884ac6edd20c855d836be1fd7e3cfe89082e",
       "main_issue": "受け皿・指導者",
@@ -5857,6 +6106,25 @@
       }
     },
     {
+      "baseline_text_sha256": "d555dac561c2820e232fe8e169d0855add103cc3901fdcdd8f346cf687cd2817",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "26c7ed25e0b928a631f3a8ebb2086983c58b559f5146bc41a5933cacdee6c03a",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "d555dac561c2820e232fe8e169d0855add103cc3901fdcdd8f346cf687cd2817",
+        "reason_sha256": "f712e17f27d56521bd63a58d3c16b362da769d81a89e805934deea432b8360f7",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "L"
+      }
+    },
+    {
       "baseline_text_sha256": "3224223f017c4a03f246db3548273d2cab6581c0273396874f6c8992a6f6e348",
       "is_opinion": true,
       "main_issue": "教育的意義・機会",
@@ -5918,6 +6186,25 @@
         "source_file": "data/bukatsu-chiiki_cost-receiver-reread.json",
         "source_sha256": "47ff8c4f3dc52219b4b38da2d76876ae62d98e4922e26b632432eeac34634434",
         "bucket": "P5"
+      }
+    },
+    {
+      "baseline_text_sha256": "e6a34a188fa05e6e94762c4047bfc7532fd6e1d806d05ff371abe5c89f6c835c",
+      "is_opinion": true,
+      "main_issue": "教育的意義・機会",
+      "post_key": "277fb2419553d82863a0dbbe6a1c1c6b379d539cb0b378baafee5c9e56ffd1ea",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "e6a34a188fa05e6e94762c4047bfc7532fd6e1d806d05ff371abe5c89f6c835c",
+        "reason_sha256": "09d0fcd9a4c6bb4f4fafe9a8084296ce94e845eb3062ed2aa68013775f1b706d",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "child-value-doubt"
       }
     },
     {
@@ -6403,6 +6690,25 @@
       }
     },
     {
+      "baseline_text_sha256": "ad90f31dc4245527f414eabdfd17695fbe6eeeae1d282e42273064a49f94ba4e",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "2abbae5d666dbd8f93f113b036d44357dab00e24874d7cdd272be086c65dd69a",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "ad90f31dc4245527f414eabdfd17695fbe6eeeae1d282e42273064a49f94ba4e",
+        "reason_sha256": "4a19e64bba61289e565f9de2bf60ec328fa1f10a815b36309dd609bf921f8996",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "F"
+      }
+    },
+    {
       "post_key": "2afa201589eae501ece96cf497ee7e97f8b9b6647ca342c07e521f8d54e35946",
       "baseline_text_sha256": "5f1d16094d8e4ea160fdff6a40c790ff6807e85306a95f9e540d0c234bbc838e",
       "main_issue": "制度・移行プロセス",
@@ -6540,6 +6846,25 @@
         "source_file": "data/verification/bukatsu-chiiki-plan-child-subissues.json",
         "source_sha256": "d38ef8f8a2be9501b6ec2765e9ab5a3ef95e4c3c213b778e42dc3bdced5df957",
         "bucket": "child-loss"
+      }
+    },
+    {
+      "baseline_text_sha256": "5decea524e93ffa5f7d9e46a6605026cc6ec6a22dbff7d5e6ebad9cb139fb6e5",
+      "is_opinion": true,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "2b7989eb27c8346786a73e0b6af55d8b8a115682d89a651d7c08a7452aed0b69",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "5decea524e93ffa5f7d9e46a6605026cc6ec6a22dbff7d5e6ebad9cb139fb6e5",
+        "reason_sha256": "853f39c9f19feff94fc30fb1ae8e437dba8ea48cfa81e4993f0c3cac79e44335",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "other"
       }
     },
     {
@@ -7112,6 +7437,25 @@
       }
     },
     {
+      "baseline_text_sha256": "1d4a64a036a4aec1684f5d18c3fb15f3b7c153ba73c2692de2c55321f0b014c2",
+      "is_opinion": false,
+      "main_issue": "教員の働き方",
+      "post_key": "2ecebf393d885fd1df9518277db83e962ebc4a54297e5e432d0c5b02da8faf65",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "1d4a64a036a4aec1684f5d18c3fb15f3b7c153ba73c2692de2c55321f0b014c2",
+        "reason_sha256": "92ead833279df46d6ed144c470160aea4c114da1862dc20bf98a0bed0c5a580c",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "baseline_text_sha256": "cf855446c00218e6451ecf29778f8eaa19ee02b72aa296e4c256e400d23cc62d",
       "is_opinion": true,
       "main_issue": "費用・家庭負担",
@@ -7375,6 +7719,25 @@
         "source_file": "quality/reviews/2026-10-08-bukatsu-teacher-catchup.json",
         "source_sha256": "36c4985dd87754ea01b2bf653b7b8834900f24edc90e77cc820d022fe4967e0e",
         "bucket": "B"
+      }
+    },
+    {
+      "baseline_text_sha256": "60b6c0fc9fc854c108fde393d304163d08a88beb07d0b123e81361c2bb542831",
+      "is_opinion": true,
+      "main_issue": "受け皿・指導者",
+      "post_key": "309f4a08c60571d528905c0fad133d5306d5564df77315cc88d83e85b556874d",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "60b6c0fc9fc854c108fde393d304163d08a88beb07d0b123e81361c2bb542831",
+        "reason_sha256": "c7ec44571357d616de1a6a57e0405294c5f168345627a5e07d5bb62c9853d87d",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "R3"
       }
     },
     {
@@ -8094,6 +8457,25 @@
       }
     },
     {
+      "baseline_text_sha256": "da9e40d005269baf35d0247dd3ca2ce7f6a74df5b9fc4676c82c4f50a33da33d",
+      "is_opinion": true,
+      "main_issue": "受け皿・指導者",
+      "post_key": "351fe5418f903b5ec0910db30ecce9263d20923d76a2735a873a17c75fad8987",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "da9e40d005269baf35d0247dd3ca2ce7f6a74df5b9fc4676c82c4f50a33da33d",
+        "reason_sha256": "4104cb9b4d19028578c2258e8ddb41cc79520b160efb2ca6a0c7be859b872f38",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "R1"
+      }
+    },
+    {
       "post_key": "35743ff0ff1daeddb11a05cc2f6b29da5b5edf0b28c134c19ca5909dbb80ed96",
       "baseline_text_sha256": "2588605af5054fc5153e7e251df73caae7590d336e7d2871a045e68db0c27aa1",
       "main_issue": "費用・家庭負担",
@@ -8599,6 +8981,25 @@
       "review": null
     },
     {
+      "baseline_text_sha256": "32c50888adea1bda0c3aabbf87fa933c4731999082607f18fd4f2fe752184fa6",
+      "is_opinion": true,
+      "main_issue": "受け皿・指導者",
+      "post_key": "38ae20f8175fd870fb25550a5d1b624f7c2dbaf83156592b04338987949e882b",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "32c50888adea1bda0c3aabbf87fa933c4731999082607f18fd4f2fe752184fa6",
+        "reason_sha256": "07aedea8a0939bff7a423ea8aeb075d58561514c40043520635e42c0aa231272",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "R1"
+      }
+    },
+    {
       "post_key": "38b2092bdc96774960daac57efa0a96157f1f805b5355b251251d96437fff838",
       "baseline_text_sha256": "9375521622991d35fb5b638034d2df426253232059aa8e586052a980af97a2cf",
       "main_issue": "教員の働き方",
@@ -8928,6 +9329,25 @@
         "source_file": "data/bukatsu-chiiki_teacher-reread.json",
         "source_sha256": "e337003f6a0c20cfc23bcedd5856666de4a262a2d2a2ff7f34d4e537c4ddc6a8",
         "bucket": "C"
+      }
+    },
+    {
+      "baseline_text_sha256": "0512af2ad5291aed2b2a43a5580f038c308566467c97ce65094fc59e64fc30a3",
+      "is_opinion": false,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "3b7b75c76e2a7a03d8468997955bb9e48a835cc10af62506b7f43fdc5e0f257c",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "0512af2ad5291aed2b2a43a5580f038c308566467c97ce65094fc59e64fc30a3",
+        "reason_sha256": "d3018a7b44bcdfb08b040d6ae768c1c85ecabb8ca51eefc0e5999197f7a7ef01",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
       }
     },
     {
@@ -9586,6 +10006,25 @@
       }
     },
     {
+      "baseline_text_sha256": "a191aae8405d1aa2ac16abd9d56944d8cf40a49c8f72574f767c4bf665de1b38",
+      "is_opinion": true,
+      "main_issue": "教育的意義・機会",
+      "post_key": "3f96db5cd570a41aaea06741a777aa263e5955028edbefb6928d445a429f462a",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "a191aae8405d1aa2ac16abd9d56944d8cf40a49c8f72574f767c4bf665de1b38",
+        "reason_sha256": "8912840fe0ce0f72f8c247f1b37c0f33f7934ea094b1d2ed2e0a5f8355df2bc5",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "other"
+      }
+    },
+    {
       "post_key": "3fe164a35111138fc431e08e65cc426c0d46b28180386013eeeabba63da961a7",
       "baseline_text_sha256": "6ba9fd7653536d4b6467c0f90b3295cbfb94b8b599bbd3e86ac1974f0a03b181",
       "main_issue": "制度・移行プロセス",
@@ -9686,6 +10125,25 @@
       "main_issue": "制度・移行プロセス",
       "is_opinion": false,
       "review": null
+    },
+    {
+      "baseline_text_sha256": "82738d31e7e81b1e8f979e47b067668e5e73b9e66c26ee51e4b3859e84ba0cfd",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "406d0c53c631dae674df1941d1c490b7399309bf78ec696a9f5e5343fe09b646",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "82738d31e7e81b1e8f979e47b067668e5e73b9e66c26ee51e4b3859e84ba0cfd",
+        "reason_sha256": "7abf69ff7b22d986d4d13163ebee952fb5af319996ffbbce43d1b9fc804f6934",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "G"
+      }
     },
     {
       "post_key": "40712317cb056f379ff80a6097dbf99c4f701ebb079d673f270475059dd0e579",
@@ -9882,6 +10340,44 @@
         "source_file": "data/bukatsu-chiiki_cost-receiver-reread.json",
         "source_sha256": "47ff8c4f3dc52219b4b38da2d76876ae62d98e4922e26b632432eeac34634434",
         "bucket": "R5"
+      }
+    },
+    {
+      "baseline_text_sha256": "f7e0fe4c3731a86cee8d8a2c543b66df6c4a2125108d128e25433b8685b01a01",
+      "is_opinion": true,
+      "main_issue": "教育的意義・機会",
+      "post_key": "4177ff818ee69040fbdde8d492d654f906c6fdbf0a90e0dcdb5bdb7e6785561f",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "f7e0fe4c3731a86cee8d8a2c543b66df6c4a2125108d128e25433b8685b01a01",
+        "reason_sha256": "8c89a311ff5206b45093c9fbe1cf3a676d0f485494db6f6a8de1118a23d0d61d",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "child-loss"
+      }
+    },
+    {
+      "baseline_text_sha256": "2d0d27c57efb62247124c219decac1543ec5ef7a73a8311563aca3b2b110d26a",
+      "is_opinion": true,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "419c23bfc39ad612b5bce7be36807b18ba5cdb458fc9f66274e44af8ca60126e",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "2d0d27c57efb62247124c219decac1543ec5ef7a73a8311563aca3b2b110d26a",
+        "reason_sha256": "4edfbf83ec2032c06a5dc1246f3bfb339bf7a0e97c1e6f85cc11a7dfbeff7282",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "plan-blame"
       }
     },
     {
@@ -10523,6 +11019,25 @@
       }
     },
     {
+      "baseline_text_sha256": "023276fd9343749de89b4e4cf7febfaefbe1b4356fc6b26f71cd6ca044fccdee",
+      "is_opinion": true,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "4628d9e635147f7ac901958f0cd46848b62fde9eba1da565956407fba2c5ffc0",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "023276fd9343749de89b4e4cf7febfaefbe1b4356fc6b26f71cd6ca044fccdee",
+        "reason_sha256": "e05b92d40490fd9080e71f5d2d626ca79186f3dc99067a25ff150b88171af871",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "other"
+      }
+    },
+    {
       "baseline_text_sha256": "16f91f3dd0634cbd4e7ba4af9d3bee487aba87b944e53033a746f869f17574ce",
       "is_opinion": true,
       "main_issue": "教員の働き方",
@@ -10898,6 +11413,25 @@
       "review": null
     },
     {
+      "baseline_text_sha256": "21a9c01cad74c371b14905aba58a31eeaaa400d4f3e8d982f41348f6a1ff9b11",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "4856c5c40a80dea863079382a0f86d8f399dd64a65966cc17f269f65d0e9ab47",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "21a9c01cad74c371b14905aba58a31eeaaa400d4f3e8d982f41348f6a1ff9b11",
+        "reason_sha256": "3f7abf23fb22ea7c41913a7522d9dbcb83407c1b86f013860ecb24888e9b8f16",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "F"
+      }
+    },
+    {
       "post_key": "485839662d706cfeec959bfb37c0839a33f8fba0ed76c732216ea5787e54e55f",
       "baseline_text_sha256": "69cc1067f75c623aed64ad30bce1488b0890912408dd686dacbc352e8955d113",
       "main_issue": "教員の働き方",
@@ -11099,6 +11633,25 @@
         "source_file": "data/bukatsu-chiiki_teacher-reread.json",
         "source_sha256": "e337003f6a0c20cfc23bcedd5856666de4a262a2d2a2ff7f34d4e537c4ddc6a8",
         "bucket": "H"
+      }
+    },
+    {
+      "baseline_text_sha256": "87eba8efbf12c28e275807b53b36b5f6c642eba9996df1c5231a27e5a8a0de2b",
+      "is_opinion": true,
+      "main_issue": "受け皿・指導者",
+      "post_key": "49472ab0a16ba53beb848c079dd63b34e2f3a5c39ed7af13445a7a2b28be5453",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "87eba8efbf12c28e275807b53b36b5f6c642eba9996df1c5231a27e5a8a0de2b",
+        "reason_sha256": "3bc2f4aae208654f5510f3ffc54859b2d153da15ce2174d5e14639afa1f9ae7d",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "R6"
       }
     },
     {
@@ -11427,6 +11980,25 @@
       }
     },
     {
+      "baseline_text_sha256": "015c470405c535f842887c6bdb69a45e717b7f5f57dc5c08bf57b1cf3fc3a903",
+      "is_opinion": false,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "4b3cc9114a9e053c7631b75990ed129199bf82e51b3723ae6ae2dd16b03ab17e",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "015c470405c535f842887c6bdb69a45e717b7f5f57dc5c08bf57b1cf3fc3a903",
+        "reason_sha256": "45dc31548213021933805aa27690fef9a28cac7af9cb6290825c41b039e3baa8",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "baseline_text_sha256": "ebc23616101440d903e1aac1017d12d5d7b36956e81cf94e84eafb3c3c3e6c0d",
       "is_opinion": true,
       "main_issue": "費用・家庭負担",
@@ -11481,6 +12053,25 @@
         "source_file": "data/verification/bukatsu-chiiki-plan-child-subissues.json",
         "source_sha256": "d38ef8f8a2be9501b6ec2765e9ab5a3ef95e4c3c213b778e42dc3bdced5df957",
         "bucket": "child-value-doubt"
+      }
+    },
+    {
+      "baseline_text_sha256": "3c2e1bb9e52ec146de775048062c2aa12c9c5c0a3e5bd53d0ad3ca908696a409",
+      "is_opinion": true,
+      "main_issue": "費用・家庭負担",
+      "post_key": "4b9565c79baa9899c9f8506689538e206c5238c06b5a692a39977140ee6f5a46",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "3c2e1bb9e52ec146de775048062c2aa12c9c5c0a3e5bd53d0ad3ca908696a409",
+        "reason_sha256": "41451ede46c4399ab8c7b0689c131aa8d66b8ac6079dc14762a89cc23187f89a",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "P2"
       }
     },
     {
@@ -11633,6 +12224,25 @@
         "source_file": "quality/reviews/2026-10-10-bukatsu-chiiki-catchup.json",
         "source_sha256": "7695dfb2b8c673a48190bec9fd6658d58cc6c4e179cf5b18aed472b735b4ba0b",
         "bucket": "P4"
+      }
+    },
+    {
+      "baseline_text_sha256": "dca0431426f1a1baec2c256f012f3ee0d9190e248ffdf9f452326e35f2b11b68",
+      "is_opinion": false,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "4cb0a1a19b6b777a616400f12278c1fe67420ff1f5a4a98ccf8f319817832c02",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "dca0431426f1a1baec2c256f012f3ee0d9190e248ffdf9f452326e35f2b11b68",
+        "reason_sha256": "1fb000595a8ef03ec607cbe9fb73d28e4dc63b1ae07f24cc8ef9de28f07a83d5",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
       }
     },
     {
@@ -12770,6 +13380,25 @@
       }
     },
     {
+      "baseline_text_sha256": "05bef997907d1df964c96a48bbbc4f991c9f6c2f5111f45bda5eb09ba2778b9c",
+      "is_opinion": false,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "53dd70bfd61a9ccb3705737c05a9f0eaddd2ede23851e245cfae2630f23b69cd",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "05bef997907d1df964c96a48bbbc4f991c9f6c2f5111f45bda5eb09ba2778b9c",
+        "reason_sha256": "bd4aa226d165c8cdeec33ddcfef9a06e59e96913e0ab35d223d3718cfb421242",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "post_key": "53faf2ac5ffbed83cf2bf0addf2697c63d11f6e9803133b936d7ecb4e920ed6f",
       "baseline_text_sha256": "d837cc71914fad6b0e317df5db19c77f6c518e1a46f8a77141615261bf8380d1",
       "main_issue": "制度・移行プロセス",
@@ -13248,6 +13877,25 @@
         "reason_sha256": "78761ee6dbb149ad7dc1d457dbfee600e77fa977920720a40cb20ac1427e4afa",
         "source_file": "quality/reviews/2026-09-15-bukatsu-headroom-catchup.json",
         "source_sha256": "542ac57d230bd04a38183eaec91f0d8239aa3465b8d218699d039315f5e55979",
+        "bucket": "R2"
+      }
+    },
+    {
+      "baseline_text_sha256": "d4894e60766108c4479990a87f64e09601c47fa62d88cbe604b7ef83a6e2a509",
+      "is_opinion": true,
+      "main_issue": "受け皿・指導者",
+      "post_key": "5693a531453e6cac460c2effe484a4369c4352853d715fd4c1d19d49d5d83205",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "d4894e60766108c4479990a87f64e09601c47fa62d88cbe604b7ef83a6e2a509",
+        "reason_sha256": "a2d0c950f01aeb2fd6aeb3864179eac7eeb328c634bf752c5178810a3466c3b5",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
         "bucket": "R2"
       }
     },
@@ -14187,6 +14835,25 @@
       }
     },
     {
+      "baseline_text_sha256": "cd64067c883c7d881b724c7f820ee2f4989cd74b1019f3a62844aaf8d8fa5838",
+      "is_opinion": true,
+      "main_issue": "その他",
+      "post_key": "5cbf4cf9fbe552a7892f6f5266347318bf03fa2af77799dbddf3d4a966dabec7",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "cd64067c883c7d881b724c7f820ee2f4989cd74b1019f3a62844aaf8d8fa5838",
+        "reason_sha256": "915d3e127b53c8d36f28d97be50ceee9befa0dfe3aad9f6aa52a1cc2f4beff37",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "opinion"
+      }
+    },
+    {
       "post_key": "5d1f48b83a3a0ec11741c6a58a0f8933ac78313e6afe8de7d1a7d917033f6dc2",
       "baseline_text_sha256": "5ca9b8dfa81e1e9cafe6aee681007cedf2b81c5544a7bfc95d1c1c2d4dbcac0e",
       "main_issue": "制度・移行プロセス",
@@ -14958,6 +15625,25 @@
       }
     },
     {
+      "baseline_text_sha256": "eeea5547a6acc260d53a77c9da9e53f3f5ece228fed7fc65c80a627fb0849c90",
+      "is_opinion": true,
+      "main_issue": "費用・家庭負担",
+      "post_key": "6175fc685b69b75a048dd76ef140dc5e379c957e6b4b256ff58e53c403800c82",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "eeea5547a6acc260d53a77c9da9e53f3f5ece228fed7fc65c80a627fb0849c90",
+        "reason_sha256": "2a4a46964dadaacc290122a2ae8004bc4b84bfe3feae58326396444f17e83bbc",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "P4"
+      }
+    },
+    {
       "baseline_text_sha256": "4bf14122bc7e301032e546087210a8b19cc36130f7fafce09193719a2eb7325f",
       "is_opinion": true,
       "main_issue": "受け皿・指導者",
@@ -15466,6 +16152,25 @@
       }
     },
     {
+      "baseline_text_sha256": "e7500de10c000f961180fbb980eb64bad707cd0a4d0665268e5165f5158caffd",
+      "is_opinion": false,
+      "main_issue": "教員の働き方",
+      "post_key": "642ab947e31bb68d9c3605bf4c73a08ae22289865155d58a1113f15daf884f4b",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "e7500de10c000f961180fbb980eb64bad707cd0a4d0665268e5165f5158caffd",
+        "reason_sha256": "2902d13fd76b68c001e71d5ffb7224d215e373cfc9a7870074d974ff4ff08595",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "post_key": "642e477d0f748ade4a066043166c1f3316fa3e55a5d9a67c99a11cfce68a874f",
       "baseline_text_sha256": "bbbee554c66e37011f83d9ce06022a136f611770761a2eccd95226f34ea9cfae",
       "main_issue": "受け皿・指導者",
@@ -15795,6 +16500,25 @@
         "source_file": "quality/reviews/2026-09-12-bukatsu-missing-independent-38.json",
         "source_sha256": "0fd919a92d47a7e283a5a68b5fd717f103b388f6f9d89140c7f31ef2703194ac",
         "bucket": "confirmed"
+      }
+    },
+    {
+      "baseline_text_sha256": "86a88028e9e9d55ee4c9fbf545c91b0b87b1c397d056bb380e189bde8abd063f",
+      "is_opinion": false,
+      "main_issue": "受け皿・指導者",
+      "post_key": "65ec35c3726b639f3040d725f92842fdf7810bf7e5b684e7a2d138cdad8fc9b5",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "86a88028e9e9d55ee4c9fbf545c91b0b87b1c397d056bb380e189bde8abd063f",
+        "reason_sha256": "58af41003f43b8e5bb26ac529904d1e6e95cbddfe35b0f23f2af8261f5ecced8",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
       }
     },
     {
@@ -16498,6 +17222,25 @@
       }
     },
     {
+      "baseline_text_sha256": "0b90ec8052951898fc8584e9f9984d96c197803be09a63a5f1cf5fc17f4f7929",
+      "is_opinion": true,
+      "main_issue": "費用・家庭負担",
+      "post_key": "6a237205d85e5438f6faf2e507d250e739a9d660ae7720e40e48a1e6f7acd351",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "0b90ec8052951898fc8584e9f9984d96c197803be09a63a5f1cf5fc17f4f7929",
+        "reason_sha256": "b6a59136113f9debe57d1c527edd2574ef5ada74e37ca52084a9555aa98d7391",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "P3"
+      }
+    },
+    {
       "baseline_text_sha256": "d6d160de51d47eafe2a7e7217723f8126e2a5df032622534d5b3be86d10b565b",
       "is_opinion": false,
       "main_issue": "教員の働き方",
@@ -16579,6 +17322,25 @@
       "main_issue": "制度・移行プロセス",
       "is_opinion": false,
       "review": null
+    },
+    {
+      "baseline_text_sha256": "bbae35ffc21082e49a610a81d0130384f1923d6d7b3b09049eee4beb6effa1e6",
+      "is_opinion": true,
+      "main_issue": "費用・家庭負担",
+      "post_key": "6adf2ab930083bc7ec27f564763a153648a9ea79f07fd7c5330498d5d6f6f795",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "bbae35ffc21082e49a610a81d0130384f1923d6d7b3b09049eee4beb6effa1e6",
+        "reason_sha256": "f09ada85d92c696a1ccbcd1088a6dc55982752682c7b5221c34bedc8b25d0c85",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "P4"
+      }
     },
     {
       "post_key": "6aebaaa5299953af5710893ea49afb2f64b1f71d5dd3e3c70114e9de76703daa",
@@ -16676,6 +17438,25 @@
       }
     },
     {
+      "baseline_text_sha256": "613bed3ca7fd25add21182f72c0e4ad5db4d6e38c1186eaa426f608b94b2a356",
+      "is_opinion": true,
+      "main_issue": "その他",
+      "post_key": "6b413f781fe23cad0ff32636593b34fa85a26f1bebf78b8e64a72614dbc70fee",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "613bed3ca7fd25add21182f72c0e4ad5db4d6e38c1186eaa426f608b94b2a356",
+        "reason_sha256": "86fe1deff2ab079568d54f04be5711e8bad3da665e93826f7fb4b8bfa3d9a8f1",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "opinion"
+      }
+    },
+    {
       "baseline_text_sha256": "79da04036313d96f1ca6e88eb82621c7b432ddaa456dd18482a8c000d44e336d",
       "is_opinion": true,
       "main_issue": "教員の働き方",
@@ -16730,6 +17511,25 @@
         "source_file": "quality/reviews/2026-11-20-bukatsu-chiiki-wave-reading.json",
         "source_sha256": "fe6782c7c4d68c729a62052f7e957c5ed5eae0cf00e59caeabc8d53315e8789d",
         "bucket": "non-opinion"
+      }
+    },
+    {
+      "baseline_text_sha256": "b9103227f6ce6389d050dbf8e3d6632c0333eafa5a30cc93d4a42fb6106bbf0e",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "6bacd74b89fab461fe91c3ace6026e480c0f2f663a5e38b875ac6ccacf2273ac",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "b9103227f6ce6389d050dbf8e3d6632c0333eafa5a30cc93d4a42fb6106bbf0e",
+        "reason_sha256": "b07c94e5ad9072394b5827f7a520ad94995fc36595a8d60de6f24d18768f91f9",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "G"
       }
     },
     {
@@ -16833,6 +17633,25 @@
       "main_issue": "教育的意義・機会",
       "is_opinion": false,
       "review": null
+    },
+    {
+      "baseline_text_sha256": "4a1874982437900a3dec59eea1491d81a2c2723e458a9169859d5c5e6ef18cfc",
+      "is_opinion": false,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "6c51d4c8d5561411ed6f70a2ef2c1aea1e4785975e64f7dc1b7841ca423c8a55",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "4a1874982437900a3dec59eea1491d81a2c2723e458a9169859d5c5e6ef18cfc",
+        "reason_sha256": "decec41d38a7cfb54a4194ff7a8e047c7289fad1387ab2fe1d37fbbe2207bbce",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
     },
     {
       "post_key": "6c5fe7e398f2ed760c4faa794bd2deab18eee842d3a74b1dbb724332cb6c812c",
@@ -17385,6 +18204,25 @@
         "source_file": "data/verification/bukatsu-chiiki-plan-child-subissues.json",
         "source_sha256": "d38ef8f8a2be9501b6ec2765e9ab5a3ef95e4c3c213b778e42dc3bdced5df957",
         "bucket": "plan-undecided"
+      }
+    },
+    {
+      "baseline_text_sha256": "88c40da4091550486b87f683e4bb63c7183565704bc9f3ff98c526f396e9b644",
+      "is_opinion": true,
+      "main_issue": "受け皿・指導者",
+      "post_key": "70270248b819a214990bdc56fefc07e592243804048354523aeedff9e1a50514",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "88c40da4091550486b87f683e4bb63c7183565704bc9f3ff98c526f396e9b644",
+        "reason_sha256": "0bd59d4e0efb9d734eb4a7c4c49ae543688553ee450fad219e0cc004059e7c10",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "R2"
       }
     },
     {
@@ -18275,6 +19113,25 @@
       }
     },
     {
+      "baseline_text_sha256": "65d9c45781e041208f3d233bc51f2c8e290f140722e4f37b16e92f57284fceb5",
+      "is_opinion": true,
+      "main_issue": "その他",
+      "post_key": "754362fe54259a054cc4b015388f44b83469a7c093fcba42d731f20c7727dc37",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "65d9c45781e041208f3d233bc51f2c8e290f140722e4f37b16e92f57284fceb5",
+        "reason_sha256": "92baba6f1641d1e7f3822a5461f0fa361fd495bbd1d0fd26df62d97f12dac567",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "opinion"
+      }
+    },
+    {
       "baseline_text_sha256": "ad03febcad1287befdd98bad4ec93a2929816b3770594881f4e3e781ea4019dc",
       "is_opinion": true,
       "main_issue": "制度・移行プロセス",
@@ -18771,6 +19628,25 @@
       "review": null
     },
     {
+      "baseline_text_sha256": "23f2a2ae2ad6b7d53297b9b6d9e228b0006ffb46341642430c1a1c4ce67a8203",
+      "is_opinion": true,
+      "main_issue": "教育的意義・機会",
+      "post_key": "78b569308ccbdcf956dd7fe7ce7ace22d0bb1ebde890c97bed7d39e59877685a",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "23f2a2ae2ad6b7d53297b9b6d9e228b0006ffb46341642430c1a1c4ce67a8203",
+        "reason_sha256": "26f0a644341f90c233d0d4f28ee696d873cba3053cc8b3d7192a438d49a9b8a1",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "other"
+      }
+    },
+    {
       "baseline_text_sha256": "fd9adff5002a78b2380cccbe891a689f39d331e20aeb95476f4f0b6e2dcec0e6",
       "is_opinion": true,
       "main_issue": "受け皿・指導者",
@@ -19165,6 +20041,25 @@
       }
     },
     {
+      "baseline_text_sha256": "1acee6f54fe6cf2c6de5cc9398cf6c8f48e6db43b4e93c0a19f8f206edf5a06f",
+      "is_opinion": false,
+      "main_issue": "受け皿・指導者",
+      "post_key": "7a7c4e2b42c4259ac4a91df480f546628ab5dd939ffbcf6fd6af9b99b9b4e39e",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "1acee6f54fe6cf2c6de5cc9398cf6c8f48e6db43b4e93c0a19f8f206edf5a06f",
+        "reason_sha256": "b38d553e3ef52998fc64288562639f6114b90c19a9e7d737dcfbf51f904fd8f4",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "baseline_text_sha256": "e93f349fa36d63366e41c8fb7a44062cef2514fb2858ec0588db19772d31fadf",
       "is_opinion": true,
       "main_issue": "教員の働き方",
@@ -19414,6 +20309,25 @@
       }
     },
     {
+      "baseline_text_sha256": "f0c81aae6435d91e55c89c6e8ad2afd03447834c296e5a820482524509091468",
+      "is_opinion": false,
+      "main_issue": "教員の働き方",
+      "post_key": "7c68351bacc28919b827a5fabf3ad05cc5d1ec1907f8b9f212330b3e173c8722",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "f0c81aae6435d91e55c89c6e8ad2afd03447834c296e5a820482524509091468",
+        "reason_sha256": "0bbf2dc1bbf8a6a0396c380182ed44d02bc96bc159b5002138f11bb517ec3199",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "post_key": "7c775568c0b089b7367976e76dcb53dc3ada46ecd82353b180281b3bbd2bd994",
       "baseline_text_sha256": "56ec7f2fb7056b0a9c749d5153384271f7fb5925012d1a072ecb515e356715b6",
       "main_issue": "受け皿・指導者",
@@ -19563,6 +20477,25 @@
         "source_file": "data/bukatsu-chiiki_teacher-reread.json",
         "source_sha256": "e337003f6a0c20cfc23bcedd5856666de4a262a2d2a2ff7f34d4e537c4ddc6a8",
         "bucket": "G"
+      }
+    },
+    {
+      "baseline_text_sha256": "cf76f6fc74d72881ad6d52eda2c656913f4b9f7420cb366ccd119c483c32146a",
+      "is_opinion": true,
+      "main_issue": "費用・家庭負担",
+      "post_key": "7d43d872711499dc3efacedac681478277c871ab371d38a29a402b57ea7e9bc0",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "cf76f6fc74d72881ad6d52eda2c656913f4b9f7420cb366ccd119c483c32146a",
+        "reason_sha256": "836e12d1805507c0878967b433a34bc6c058814bad299495e887726a7d9ef5f6",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "P4"
       }
     },
     {
@@ -19839,6 +20772,25 @@
       }
     },
     {
+      "baseline_text_sha256": "50d78a372fd4d1d56ac0d2720051c406f425c4d3f1d29c94c4e6c025eabf9d96",
+      "is_opinion": true,
+      "main_issue": "受け皿・指導者",
+      "post_key": "7ea502140f9123740670b77f35f3628a728f6ebf1717f32e3c4809cd74b4652f",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "50d78a372fd4d1d56ac0d2720051c406f425c4d3f1d29c94c4e6c025eabf9d96",
+        "reason_sha256": "c5b89733e0cb864ce691862e92a92e5160f3ff56a8a18f19bcd691564aa5b449",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "R5"
+      }
+    },
+    {
       "baseline_text_sha256": "8860b5ab5a01df9c30f4d8b0362c72a347afca5645cbf481ddd1cce1b68c3dcd",
       "is_opinion": true,
       "main_issue": "費用・家庭負担",
@@ -19975,6 +20927,25 @@
         "reason_sha256": "bb9dec6ecd98641897c53ac19974baf4f02da1b05c9d0d4a1dba3a47738a23c5",
         "source_file": "quality/reviews/2026-11-20-bukatsu-chiiki-wave-reading.json",
         "source_sha256": "fe6782c7c4d68c729a62052f7e957c5ed5eae0cf00e59caeabc8d53315e8789d",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "baseline_text_sha256": "fcbfb4a03e698c388270888a85ce4ed4b2f04ae8d7ff4a9d44fe68bd5c69a4d8",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "7f755c00811157dd5a3bf6900bec587d743ede3049b7da0ca1e1679c666f1ca4",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "fcbfb4a03e698c388270888a85ce4ed4b2f04ae8d7ff4a9d44fe68bd5c69a4d8",
+        "reason_sha256": "aa0a7a520eac49d7dae6b430f1911b3f5f076bcaae0ee0db276a638cd8eaccb9",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
         "bucket": "non-opinion"
       }
     },
@@ -20339,6 +21310,25 @@
         "source_file": "quality/reviews/2026-10-10-bukatsu-chiiki-catchup.json",
         "source_sha256": "7695dfb2b8c673a48190bec9fd6658d58cc6c4e179cf5b18aed472b735b4ba0b",
         "bucket": "plan-blame"
+      }
+    },
+    {
+      "baseline_text_sha256": "1eec3a58becab6b6871910225aab6276a1820862909eadd47066945fd67c2b97",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "821387505185632d1e199065d0e2f04175dd1b1e8e05f4349dab8504214511a3",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "1eec3a58becab6b6871910225aab6276a1820862909eadd47066945fd67c2b97",
+        "reason_sha256": "269cb79b17538936cb264612f1b252fea90a986d2b7e52d5a55d4128d9b12e19",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
       }
     },
     {
@@ -21217,6 +22207,25 @@
         "source_file": "data/verification/bukatsu-chiiki-plan-child-subissues.json",
         "source_sha256": "d38ef8f8a2be9501b6ec2765e9ab5a3ef95e4c3c213b778e42dc3bdced5df957",
         "bucket": "other"
+      }
+    },
+    {
+      "baseline_text_sha256": "247d0c5fd10edc84023e80d5c40836b5eac6329d32a9429207437581a26683e6",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "870ce3ea0228c027f2334a71614f284fef0f3aeb1725b2518cde1fe379c00718",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "247d0c5fd10edc84023e80d5c40836b5eac6329d32a9429207437581a26683e6",
+        "reason_sha256": "0f9213d2827a493f15f7a275f46e08b355eabebe97a25fea29cbdbf538053f6c",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "F"
       }
     },
     {
@@ -22468,6 +23477,25 @@
       "review": null
     },
     {
+      "baseline_text_sha256": "28cae40ee92a3b25001045e8fc8959068d01c0ed71d52ab147a1f18963c4348e",
+      "is_opinion": true,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "8ff5a92ad32a31f4fcefd23135c5452acadddf1e0eae12993788841946e1db0e",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "28cae40ee92a3b25001045e8fc8959068d01c0ed71d52ab147a1f18963c4348e",
+        "reason_sha256": "189255d485dd927cd7332a8008ec1dccdc576bd689fa5b966822e477370e6bf4",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "other"
+      }
+    },
+    {
       "baseline_text_sha256": "319f79de3988d5bc67bd563ce40c21ad4912430e941b8813f1a724bf2a187e46",
       "is_opinion": true,
       "main_issue": "制度・移行プロセス",
@@ -22693,6 +23721,25 @@
         "source_file": "quality/reviews/2026-10-10-bukatsu-chiiki-catchup.json",
         "source_sha256": "7695dfb2b8c673a48190bec9fd6658d58cc6c4e179cf5b18aed472b735b4ba0b",
         "bucket": "P2"
+      }
+    },
+    {
+      "baseline_text_sha256": "4c6cc639ce9dd1125b008391f62a15ee89bacbf001e28948a139ef8ba95e2d42",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "913a4bde748f95ec05036778ce4c93edbef9b0daa1b4f0ba28f078c04dcf2161",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "4c6cc639ce9dd1125b008391f62a15ee89bacbf001e28948a139ef8ba95e2d42",
+        "reason_sha256": "b4bebe03d6141e760713649e4ae9ac3ad7f377cab880a11c80b635c6069ee824",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "L"
       }
     },
     {
@@ -23040,6 +24087,44 @@
       "main_issue": "制度・移行プロセス",
       "is_opinion": false,
       "review": null
+    },
+    {
+      "baseline_text_sha256": "22482887152a87a7a610ee6869d7a5f504e7e5ccac74198df96508beba1e7ceb",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "9272927fb86a5e0d662d9e234f248fc51fce910e4cd99bdd9771d071488e3420",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "22482887152a87a7a610ee6869d7a5f504e7e5ccac74198df96508beba1e7ceb",
+        "reason_sha256": "3c01b51fb015ba5ee0f50736561e6397e81f0fa8c51b55ff2b068ce60a1cdbc1",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "J"
+      }
+    },
+    {
+      "baseline_text_sha256": "0dabaa19eaa38e92e2050f0b4b6d6d1c00d41f8bdc861655b0a44534efebc919",
+      "is_opinion": true,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "927d946ad4b48ddef1cc50768f50a5a020a117e6c76b9255b89e486b5669bb46",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "0dabaa19eaa38e92e2050f0b4b6d6d1c00d41f8bdc861655b0a44534efebc919",
+        "reason_sha256": "d7ab85c908f55082137c25c4cad38d00a7e15e3c5ed2fe37af5c3eea86e76895",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "other"
+      }
     },
     {
       "post_key": "929184cb5801312b71916494f82092c29abe078320fb7f373115508c56217a79",
@@ -23970,6 +25055,25 @@
       }
     },
     {
+      "baseline_text_sha256": "45e0eb7d0030b5e414ecf509f6dba4cd20bcfc204c38fa69647a997fb1b2ab85",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "98282d1fb31140ff3a60f57e215c237c5449c69ddd717b1b7d3fb0cc7cebc918",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "45e0eb7d0030b5e414ecf509f6dba4cd20bcfc204c38fa69647a997fb1b2ab85",
+        "reason_sha256": "ec7368e098c9e3a52e3be919db47414334515374def3f1ea0b3b817d266b2cbc",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "B"
+      }
+    },
+    {
       "post_key": "984c8f905936bc83c0b7e21946d337c1a9033b6cd8f935c8e7aee7c0d4f50fa9",
       "baseline_text_sha256": "85f0106c4d0aec22de80078bfc2a73c4a605aea9159e3b0a3740db6a38edb5c7",
       "main_issue": "制度・移行プロセス",
@@ -24243,6 +25347,25 @@
       }
     },
     {
+      "baseline_text_sha256": "2e670bea1e4ef92130fcb18ab46eebc1dc06c9d364b03b5932b5cb2e8165fc16",
+      "is_opinion": false,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "9aa7b3d9b6dc6c60d9dbf764b233d6286b97b790c39745c583df6d12be2ef421",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "2e670bea1e4ef92130fcb18ab46eebc1dc06c9d364b03b5932b5cb2e8165fc16",
+        "reason_sha256": "97b7c2afce709829028297d828979fcee6a68fc7275878d10231eaf273eb6a0d",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "baseline_text_sha256": "426d82595350f27e617ab9d083018cac900050e78b7dda9debc0eab0ce636897",
       "is_opinion": true,
       "main_issue": "費用・家庭負担",
@@ -24342,6 +25465,25 @@
         "source_file": "quality/reviews/2026-10-31-bukatsu-chiiki-wave-reading.json",
         "source_sha256": "1e2a630c4ff18b9e534940fee123494d620a4131c0199d57772c6c8d1c16f716",
         "bucket": "child-value-doubt"
+      }
+    },
+    {
+      "baseline_text_sha256": "45e0eb7d0030b5e414ecf509f6dba4cd20bcfc204c38fa69647a997fb1b2ab85",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "9b22b66324caa6cdb766d89eb580b7b0c39ff86d62d48869dad0e6b6d5137257",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "45e0eb7d0030b5e414ecf509f6dba4cd20bcfc204c38fa69647a997fb1b2ab85",
+        "reason_sha256": "ee521440f44764ead710fe53390054b2ecd0f1b489eb07663a3b8aea9e758e91",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "B"
       }
     },
     {
@@ -24850,6 +25992,44 @@
         "source_file": "data/bukatsu-chiiki_teacher-reread.json",
         "source_sha256": "e337003f6a0c20cfc23bcedd5856666de4a262a2d2a2ff7f34d4e537c4ddc6a8",
         "bucket": "B"
+      }
+    },
+    {
+      "baseline_text_sha256": "d42281b1432e49fe679e674dad4f8ca3427c71edf02577aef0e6e3c0c8a1a544",
+      "is_opinion": false,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "9d37ca4e600ab51cbe93978caf4ff13511f6562674abd8fe854615c6c4afd3f3",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "d42281b1432e49fe679e674dad4f8ca3427c71edf02577aef0e6e3c0c8a1a544",
+        "reason_sha256": "59b908ab3f53f1a8dbf75725cdb31b44d29c846725a2e1e8177f68e3e6f22cbf",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "baseline_text_sha256": "b8b9d08589f6f11bfdd379c96bf7202a6a7764847533ad5df20596f2d59cdafb",
+      "is_opinion": true,
+      "main_issue": "受け皿・指導者",
+      "post_key": "9d3ec9ae376f9400d79b5e5b1fe2964d74c4e8ce47284d7ffb4cd8ad8a8e5966",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "b8b9d08589f6f11bfdd379c96bf7202a6a7764847533ad5df20596f2d59cdafb",
+        "reason_sha256": "cbb02d0c6847f32740482bc187228c203a6357f704d228b340c4b0bf9039265f",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "R2"
       }
     },
     {
@@ -25486,6 +26666,25 @@
         "source_file": "quality/reviews/2026-10-18-bukatsu-chiiki-wave-reading.json",
         "source_sha256": "91b3d1e7c65fba2219c9f32fd88514fe7844003bf4f4c1fb975fbaa2eb0e5d2a",
         "bucket": "L"
+      }
+    },
+    {
+      "baseline_text_sha256": "8ab0593e3bdbe4fa1d31ef91e83fd34758a4d811733a6698f870243b19a70e9c",
+      "is_opinion": true,
+      "main_issue": "受け皿・指導者",
+      "post_key": "a12b03f2ad54a68b38555210dd35c2da1bfeac0acf599d60ff5987ca317590d5",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "8ab0593e3bdbe4fa1d31ef91e83fd34758a4d811733a6698f870243b19a70e9c",
+        "reason_sha256": "8e2b41a406803b6594fca5eade273fe3454f7a2b9dbbdf306cc19793be749a5b",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "R6"
       }
     },
     {
@@ -26569,6 +27768,25 @@
       }
     },
     {
+      "baseline_text_sha256": "9a6b74bffc436c2cab6887755144636ca1c4eb02941e52e23e538c04d13b123a",
+      "is_opinion": true,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "a6b9d402db41ad1c63980cc2362cb0437b12739861ddc8990ae9457e7126e8eb",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "9a6b74bffc436c2cab6887755144636ca1c4eb02941e52e23e538c04d13b123a",
+        "reason_sha256": "55213c303e2139d80082101ad5a61af903c4985ada4c081647e1a94eaf8dc2de",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "plan-local"
+      }
+    },
+    {
       "baseline_text_sha256": "8f5bc25dca5439192553607b5c76461fe5a71aa9189f12b672b89b05eb15d3e8",
       "is_opinion": true,
       "main_issue": "費用・家庭負担",
@@ -27184,6 +28402,25 @@
       }
     },
     {
+      "baseline_text_sha256": "b1b37f8918b7ba648322ea052a756a85da064e54f26bea4f6e088fb8aafd9c98",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "aaec02d41de81c21c135339bc1a414bc3c9f6f2e3f99859839d6d60093460288",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "b1b37f8918b7ba648322ea052a756a85da064e54f26bea4f6e088fb8aafd9c98",
+        "reason_sha256": "b50489c7f41a69ba3d55844a40e0dcf0e810a59832f58843cf07cb3ea0a0d5c9",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "L"
+      }
+    },
+    {
       "baseline_text_sha256": "5f5e8a7dc013ba60dbdcf5bef950a7508097a9afd8ab5691b3deb06759247490",
       "is_opinion": false,
       "main_issue": "受け皿・指導者",
@@ -27786,6 +29023,25 @@
         "source_file": "data/verification/bukatsu-chiiki-plan-child-subissues.json",
         "source_sha256": "d38ef8f8a2be9501b6ec2765e9ab5a3ef95e4c3c213b778e42dc3bdced5df957",
         "bucket": "other"
+      }
+    },
+    {
+      "baseline_text_sha256": "93e2c5bee43bf071ea7953e871c3ec5252cfddc603df91eeca42a8b800124848",
+      "is_opinion": true,
+      "main_issue": "費用・家庭負担",
+      "post_key": "ae13366104899b97716fd7d07769d2d204055cd7cbfcbb00a929d3ce15125ad7",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "93e2c5bee43bf071ea7953e871c3ec5252cfddc603df91eeca42a8b800124848",
+        "reason_sha256": "4276d058fb37d048dcba168a23043d09fdf7de7bca128eec9472e3dd2ee69be3",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "P4"
       }
     },
     {
@@ -28437,6 +29693,25 @@
       }
     },
     {
+      "baseline_text_sha256": "8b936cbac3cb4260482c138ac8a8428883e3da67feb82b76212ef7b2dfe2a309",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "b12845a1688a2463f6e4a61fcc46e1368bb3158886bd15c62da96c30d15410a2",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "8b936cbac3cb4260482c138ac8a8428883e3da67feb82b76212ef7b2dfe2a309",
+        "reason_sha256": "3d51815d0dff42f49b8995f50de714c4b769eb87d64257ab681e2a0581e4cf84",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "post_key": "b129f5d4e9200974ead0763f8507664eab376b5c1b69b96b74c7bc05d327beb5",
       "baseline_text_sha256": "162d37f415eb1c35c1af334a219ec783efc1d9e8b37e8f6285467f43121ec4df",
       "main_issue": "地域格差",
@@ -29063,6 +30338,25 @@
         "source_file": "quality/reviews/2026-11-09-bukatsu-chiiki-wave-reading.json",
         "source_sha256": "d0481102a1cef019c714f1d6790b6a0ecc7519287537aa32044a3578d13dd9c0",
         "bucket": "G"
+      }
+    },
+    {
+      "baseline_text_sha256": "4b0aa9378a5dc21a48b6a3c562054282da3f02c6678cfaa0676192cdea5fb229",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "b4bfb2c39ef1041272076047b259e361d558c134f676a4ad571b274b00cfb706",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "4b0aa9378a5dc21a48b6a3c562054282da3f02c6678cfaa0676192cdea5fb229",
+        "reason_sha256": "dc5d7fd97b5fb75ca51a54aa5fc8dc9e24832e60c06b7c0302b12c8ca99a363f",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "H"
       }
     },
     {
@@ -29747,6 +31041,25 @@
       }
     },
     {
+      "baseline_text_sha256": "f1e61106a44962a3faef200b6050a560604a8c6e45e3ddbd01f077ad7650b9c3",
+      "is_opinion": true,
+      "main_issue": "費用・家庭負担",
+      "post_key": "b90379a3b9ac12fd676152448c4ca2d376266e32a0746535c3d9f012ec68d659",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "f1e61106a44962a3faef200b6050a560604a8c6e45e3ddbd01f077ad7650b9c3",
+        "reason_sha256": "06cddf54fb201d9e58ce4e6a0fb21281e07cfe800ac85c58c84af6a32f8ccbe8",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "P4"
+      }
+    },
+    {
       "post_key": "b95875b89031e44b7a4be11a94d1162e5158c9040d490f7cff1baa815e11f895",
       "baseline_text_sha256": "314667963b27575003a7c75e34acb9ceff78b5a511063bffe8ab02a9dc848d6e",
       "main_issue": "制度・移行プロセス",
@@ -29960,6 +31273,25 @@
         "source_file": "quality/reviews/2026-09-15-bukatsu-headroom-catchup.json",
         "source_sha256": "542ac57d230bd04a38183eaec91f0d8239aa3465b8d218699d039315f5e55979",
         "bucket": "P4"
+      }
+    },
+    {
+      "baseline_text_sha256": "669afc7096e58e820828b903b08c766d40e5f5b9fd548bcc0feaa8b9b380ff96",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "ba52eac932ddc97889b0e7cfec77d393ec6605df04ed296aa36b46fe208f93ae",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "669afc7096e58e820828b903b08c766d40e5f5b9fd548bcc0feaa8b9b380ff96",
+        "reason_sha256": "a768e0135bc312ad737888b15aeb4b2d6a44cf5f9293a7e0ef829869aaaf20db",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
       }
     },
     {
@@ -31064,6 +32396,25 @@
       "review": null
     },
     {
+      "baseline_text_sha256": "97016987cffc61e44f841d9c48308a21c43939879039eb110abf894f7756b8c4",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "c1e60e124d0d7ff1fae1571bc624f46125e5e4f66f5944b9fe7ad6a7812a284c",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "97016987cffc61e44f841d9c48308a21c43939879039eb110abf894f7756b8c4",
+        "reason_sha256": "e068b1116a729d833643576dd5774b4367a6a0098b1756cc4a1570aca1cb045d",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "J"
+      }
+    },
+    {
       "post_key": "c1e71a1760f9c86f6e52e17b241bd5e40de50a2d675ac677ac8a9fd639a021b3",
       "baseline_text_sha256": "b199d0c06510ec83fbd74a56a3a07b3592900f580ea41dd031c1032084300af7",
       "main_issue": "教員の働き方",
@@ -31693,6 +33044,25 @@
       }
     },
     {
+      "baseline_text_sha256": "da75abc39948fb0db9d32941939a812ffd424045bbb69f8b015b08678f698191",
+      "is_opinion": true,
+      "main_issue": "その他",
+      "post_key": "c542820c8ce7f39ff5cdac8ebdbb6569f6dd31f0583f6f5934c1a7bd6174b823",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "da75abc39948fb0db9d32941939a812ffd424045bbb69f8b015b08678f698191",
+        "reason_sha256": "6a0bf142597c2172267a78d88985a8be00f5729fa2e570cbb6049d902298cc5f",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "opinion"
+      }
+    },
+    {
       "post_key": "c550dcdfd0f16493b996a63a5663e1e9cc53b5519f4711d1c0e38320253c9026",
       "baseline_text_sha256": "8b0e4b38e5361973da3bc0fd5c9c726e413edbd0d4c906d4537f0de727eb4963",
       "main_issue": "教育的意義・機会",
@@ -31887,6 +33257,25 @@
         "source_file": "data/verification/bukatsu-chiiki-plan-child-subissues.json",
         "source_sha256": "d38ef8f8a2be9501b6ec2765e9ab5a3ef95e4c3c213b778e42dc3bdced5df957",
         "bucket": "plan-undecided"
+      }
+    },
+    {
+      "baseline_text_sha256": "b34a6faa81c783524cf6ff283052335a3282f02cdb6d0dcfdcbe1c6686d3791f",
+      "is_opinion": true,
+      "main_issue": "地域格差",
+      "post_key": "c62e1f112413d401334c31a2f5666f58588a6acdfda10dd080f13c11b0d2c825",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "b34a6faa81c783524cf6ff283052335a3282f02cdb6d0dcfdcbe1c6686d3791f",
+        "reason_sha256": "61f4562e4f16360d44e1111efaafcab536e13465016ca2cddd5ac6e252e8fffd",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "opinion"
       }
     },
     {
@@ -33252,6 +34641,25 @@
       }
     },
     {
+      "baseline_text_sha256": "ea519ad28fc2102b8275fe39a1acfcd65c7c6645140aa2c047eaf9b58cda7ea4",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "cff3d3528c0a43188b79a913776e3e37efdcd80f42b24de93621d36f66997099",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "ea519ad28fc2102b8275fe39a1acfcd65c7c6645140aa2c047eaf9b58cda7ea4",
+        "reason_sha256": "d37b889e3526c2f95e3b15471dec4b0443b08668e1d526a2e9b2f7fcd5333cc9",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "baseline_text_sha256": "0e40e97d1b077d48481015fd88ddb5df02107154ef8b48d2733388d4d3d71652",
       "is_opinion": true,
       "main_issue": "教育的意義・機会",
@@ -33409,6 +34817,25 @@
       "main_issue": "制度・移行プロセス",
       "is_opinion": false,
       "review": null
+    },
+    {
+      "baseline_text_sha256": "b95e6a3e2cdbd04f8de6d825b0e027f9c56c4b09f1aef57f606a1b664ccb602d",
+      "is_opinion": true,
+      "main_issue": "受け皿・指導者",
+      "post_key": "d10f74ecc3262ee42961f32057f754fde26a9b914603bbc530e949dfe09a8185",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "b95e6a3e2cdbd04f8de6d825b0e027f9c56c4b09f1aef57f606a1b664ccb602d",
+        "reason_sha256": "097e1f5b428eaf0c2dd327760e05be43e6a1505876e5b0865d786e4a52ed50bb",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "R3"
+      }
     },
     {
       "baseline_text_sha256": "f3b72523287c39177eb6bf8a9ebd0acb77d5d5eccaef33722c70d49252d7be0d",
@@ -33781,6 +35208,44 @@
       }
     },
     {
+      "baseline_text_sha256": "36828147b6efd6ec56de03b3602c9fc63cb2d721ddf507293fd9edc0f8443eda",
+      "is_opinion": true,
+      "main_issue": "教育的意義・機会",
+      "post_key": "d367fd607ac4142af06b94f78c7a6ca80969ea3eb70bf0b2e7d65d91fb9eaadc",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "36828147b6efd6ec56de03b3602c9fc63cb2d721ddf507293fd9edc0f8443eda",
+        "reason_sha256": "a64e2aee24edc6f53c9811409144e7a41b830180a17da3c5e1b1c812f44d3de0",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "child-loss"
+      }
+    },
+    {
+      "baseline_text_sha256": "abb4b7db66da27c6ee1ae6efaae8fb3fdc5fec495b3f258bdd6350aeb5b8d8dc",
+      "is_opinion": true,
+      "main_issue": "教育的意義・機会",
+      "post_key": "d38d32c71f6eca68c5694bb8c161f8d3b6521409f1e77ed9d3c051f472e0733e",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "abb4b7db66da27c6ee1ae6efaae8fb3fdc5fec495b3f258bdd6350aeb5b8d8dc",
+        "reason_sha256": "4851349d7949bef287991b513fcb273b5269afe1a9de561019bfaf8f2ffa7cf7",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "child-loss"
+      }
+    },
+    {
       "baseline_text_sha256": "94bf21c4f5389853d3a8a53d89024d54fdff0c3e20f1d79ba84acd8769f27af1",
       "is_opinion": true,
       "main_issue": "受け皿・指導者",
@@ -33892,6 +35357,25 @@
         "source_file": "quality/reviews/2026-10-18-bukatsu-chiiki-wave-reading.json",
         "source_sha256": "91b3d1e7c65fba2219c9f32fd88514fe7844003bf4f4c1fb975fbaa2eb0e5d2a",
         "bucket": "L"
+      }
+    },
+    {
+      "baseline_text_sha256": "28d52bb63a4ffb90219e2dcc0dbbd04c631a410c81d95a54bbd8704f1d180f50",
+      "is_opinion": true,
+      "main_issue": "受け皿・指導者",
+      "post_key": "d3e4712fd1c057fcac024a8282d5cbd429ae51bf3e33862e781cecdd5aa09563",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "28d52bb63a4ffb90219e2dcc0dbbd04c631a410c81d95a54bbd8704f1d180f50",
+        "reason_sha256": "43e0dff6845cef54aed40a7b16802c97f1b29abf37470405235e4fa7511e9cc2",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "R3"
       }
     },
     {
@@ -34082,6 +35566,25 @@
         "source_file": "data/bukatsu-chiiki_cost-receiver-reread.json",
         "source_sha256": "47ff8c4f3dc52219b4b38da2d76876ae62d98e4922e26b632432eeac34634434",
         "bucket": "R3"
+      }
+    },
+    {
+      "baseline_text_sha256": "724df6b767c7752ed1b44f8a529bde5dd6d519987016063d4cff62165166de07",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "d4c9530590b6c75c138f59f30144459f5e49837287223530f2bcd9970d68ee4a",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "724df6b767c7752ed1b44f8a529bde5dd6d519987016063d4cff62165166de07",
+        "reason_sha256": "f110731a334f10923e2f51de2b3551b0d9d13de570ecf35dc874d637c9a6bdf5",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "B"
       }
     },
     {
@@ -34695,6 +36198,25 @@
       }
     },
     {
+      "baseline_text_sha256": "2955bc46dd133daf9fee71280acd3b4a7bb8dc5eb80b67196fd59ccdabb1b674",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "d8036d5c3bee701f5beb337afc9affb8b7788024ed9edc6d37e4ebfc669be69b",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "2955bc46dd133daf9fee71280acd3b4a7bb8dc5eb80b67196fd59ccdabb1b674",
+        "reason_sha256": "6dc4ce97cba7cadb4fbc6ff1778e58ee1c885c8e4e0ea771c13e9e8d4411bc3a",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "B"
+      }
+    },
+    {
       "baseline_text_sha256": "00424d14e5afef70447d20ba32f3b9f2e64f796eeb30a42ac65ebd1443201f53",
       "is_opinion": true,
       "main_issue": "費用・家庭負担",
@@ -34885,6 +36407,25 @@
       }
     },
     {
+      "baseline_text_sha256": "98c975c9700edebce29a41d40de3fabf1fd54cd43930ddaa7ecadd44e4b15d12",
+      "is_opinion": false,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "d8a46fded994c64c2e971c447e54692d0273cd41377bdbc5ed6df21b8161e75e",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "98c975c9700edebce29a41d40de3fabf1fd54cd43930ddaa7ecadd44e4b15d12",
+        "reason_sha256": "bc77ed96e646a0ad240c3bc24e71192d620114b07168ecc0df27e0dfbc1d74b8",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "post_key": "d8ba526cbd833e9e370453ca6ed50e404b9e3e2be845c8953509c07ce4704fd2",
       "baseline_text_sha256": "68b54172e01460508ee5cbadd0e9e3b2f5fe8ccb3f21f5768c7c434afd3b9950",
       "main_issue": "制度・移行プロセス",
@@ -34908,6 +36449,25 @@
         "source_file": "data/bukatsu-chiiki_cost-receiver-reread.json",
         "source_sha256": "47ff8c4f3dc52219b4b38da2d76876ae62d98e4922e26b632432eeac34634434",
         "bucket": "P1"
+      }
+    },
+    {
+      "baseline_text_sha256": "11f691a045ae50b7b8388d3ddaff2edde7fd062b9bf70c120a70a46b23df3964",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "d8e79462fe80cf16202195364cb0f96cd823f021c0e74afea59fc423c82861c2",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "11f691a045ae50b7b8388d3ddaff2edde7fd062b9bf70c120a70a46b23df3964",
+        "reason_sha256": "c9775b656e1c3a6a360e88d9a6f9210bbaa5e035f3b4916a6b43f49cff087cf1",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "L"
       }
     },
     {
@@ -35497,6 +37057,25 @@
       }
     },
     {
+      "baseline_text_sha256": "5bbecc0adcbf2fd5a44e2f8911dafbbc20abc2368d1b9327418531abe77b5885",
+      "is_opinion": true,
+      "main_issue": "費用・家庭負担",
+      "post_key": "dc40c7081b4f5d40f1a495825f2039c851f2339936f4d783e129a99cf26d0f9c",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "5bbecc0adcbf2fd5a44e2f8911dafbbc20abc2368d1b9327418531abe77b5885",
+        "reason_sha256": "e6d1d0e6de903f944fede29505409a3f49b2912b38fcbb47a0ec995a95111ed9",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "P3"
+      }
+    },
+    {
       "post_key": "dc50d589f99f6d5329685e0e8d82c59faf5481d4a2d3e96aaf030f9e6d1e0fed",
       "baseline_text_sha256": "9f2eeec817563b084cf4c96423a14723a377e7869acc210ee436b2d91e9c3d6b",
       "main_issue": "制度・移行プロセス",
@@ -35719,6 +37298,25 @@
         "source_file": "quality/reviews/2026-11-20-bukatsu-chiiki-wave-reading.json",
         "source_sha256": "fe6782c7c4d68c729a62052f7e957c5ed5eae0cf00e59caeabc8d53315e8789d",
         "bucket": "child-loss"
+      }
+    },
+    {
+      "baseline_text_sha256": "55fcace2ee2202fc77a4dfa8b37b71d818b7a4533fb0cb2d0863cf2f84836cfc",
+      "is_opinion": false,
+      "main_issue": "受け皿・指導者",
+      "post_key": "dd3e2899db90e2ecfb5406793539b185b5e76f3da19a5804c006f2f9dcd746b8",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "55fcace2ee2202fc77a4dfa8b37b71d818b7a4533fb0cb2d0863cf2f84836cfc",
+        "reason_sha256": "35ca3b7f20478eeb86f2ac64aacc9b803a1214edfa4882bfbbc5146763dadad0",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
       }
     },
     {
@@ -36275,6 +37873,25 @@
       }
     },
     {
+      "baseline_text_sha256": "fd4864cf4c691fd5f350226714c115357ec943f0777e1a6a5522954712ead725",
+      "is_opinion": false,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "e02e470a22f017e9c9467aff362d59eb77a2b0add11d81192ae2df0838906bf7",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "fd4864cf4c691fd5f350226714c115357ec943f0777e1a6a5522954712ead725",
+        "reason_sha256": "c0e263ca344653551c62671f9c95502dff491da999f87e4f36bff6d56fdee7e6",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "baseline_text_sha256": "b754e546299f518c3702e5587c78649c50a9d76e79fce1d9b1236ec90e721d30",
       "is_opinion": true,
       "main_issue": "教員の働き方",
@@ -36351,6 +37968,25 @@
       }
     },
     {
+      "baseline_text_sha256": "2e26c8475e934c892732534f433475d1629d147908949d1a4c4989494c78b3f4",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "e0cb2916189cb0be3f48968d69b9054ce622c00f3f259062796be3cf807cf0fe",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "2e26c8475e934c892732534f433475d1629d147908949d1a4c4989494c78b3f4",
+        "reason_sha256": "4f5b1d9c330eef46986dc1ae43b2ab3a044f5ad41a68feba006901142f6d8bb0",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "H"
+      }
+    },
+    {
       "post_key": "e0e6bacc11d09102940da96abaa5479c2d8cdca546753be96fece7b65d4c5e48",
       "baseline_text_sha256": "16c5e87dcd1e4c86592b5b95696547d2bcb07430a10b98897405b98fda45631d",
       "main_issue": "教員の働き方",
@@ -36375,6 +38011,25 @@
       "main_issue": "受け皿・指導者",
       "is_opinion": false,
       "review": null
+    },
+    {
+      "baseline_text_sha256": "b50f7c51462739d77e1f2a88b4af79272115628023fdf37618508132b81b09d5",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "e0fff97d519154b75b8c3fd0b9395c771c1b7595ee9003236ec8ba4b4d40aa25",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "b50f7c51462739d77e1f2a88b4af79272115628023fdf37618508132b81b09d5",
+        "reason_sha256": "12d5aee5b13e424b435b9c233a359f951ce88487ad96b3d21f265c672a02a931",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
     },
     {
       "baseline_text_sha256": "dbd56aafc5d2a8174d07d199428faaf625814d6284d812281cf2a8c7ceffbc21",
@@ -37063,6 +38718,25 @@
       }
     },
     {
+      "baseline_text_sha256": "47c15dc72cc36b2ca5f8a858b53ac7036e1e617402f62a378f5102ecf1f9fded",
+      "is_opinion": false,
+      "main_issue": "教員の働き方",
+      "post_key": "e48581f34fbbaba3511ef000e28911f668247a6c2d9388785b18cadf087a5f0e",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "47c15dc72cc36b2ca5f8a858b53ac7036e1e617402f62a378f5102ecf1f9fded",
+        "reason_sha256": "3b1cc0124a39de5e415a06094217124deefd8029b5dc1591803ae5bac4f1023b",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "post_key": "e48f35ad3fdc82ef37b11404eeb2361be2548d4563f5bdbf37ac53459ab15167",
       "baseline_text_sha256": "420563d4ba4de1826e2a46e9ed7f3a524ddd53f376b1d25a21aedafd658dcc06",
       "main_issue": "制度・移行プロセス",
@@ -37293,6 +38967,25 @@
       }
     },
     {
+      "baseline_text_sha256": "632a69743029049864125918a81d1702c84ace70e643d2bed701f418124a088b",
+      "is_opinion": true,
+      "main_issue": "教育的意義・機会",
+      "post_key": "e60f763cd42ddd367ccc5444977179de41cb1eb161a548a7864b81de37979f31",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "632a69743029049864125918a81d1702c84ace70e643d2bed701f418124a088b",
+        "reason_sha256": "f5eca8d9f3007d776debd7053af8aeeceffad7638c325b68c1a62edfc2bc2848",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "child-value-doubt"
+      }
+    },
+    {
       "baseline_text_sha256": "aee0f4e1371847461151583ae01d38da5266f5dd3d392dd2977309123b524264",
       "is_opinion": true,
       "main_issue": "教育的意義・機会",
@@ -37407,6 +39100,25 @@
       }
     },
     {
+      "baseline_text_sha256": "f75ac5bd010b17741840948f1d70cb96b701f3c14554f055fe040d49cad922a6",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "e6996715075d27c0b615e85bf20a350df1a714950f8bfbc4cd7249a099990e8c",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "f75ac5bd010b17741840948f1d70cb96b701f3c14554f055fe040d49cad922a6",
+        "reason_sha256": "1a775d34e17ed4a05c20dba08400e613626a86cbc352e3ddc269e331e2762fa6",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "L"
+      }
+    },
+    {
       "post_key": "e6aba745446aac532949fd17fbcd78d249525713d44916aa3e89fe8c77fb3f29",
       "baseline_text_sha256": "35d420c70aea7402c59a6ecc1e83896f2cb8a7a87339d7cbee6a91559c37afd4",
       "main_issue": "制度・移行プロセス",
@@ -37423,6 +39135,25 @@
         "source_file": "data/verification/bukatsu-chiiki-plan-child-subissues.json",
         "source_sha256": "d38ef8f8a2be9501b6ec2765e9ab5a3ef95e4c3c213b778e42dc3bdced5df957",
         "bucket": "plan-undecided"
+      }
+    },
+    {
+      "baseline_text_sha256": "79e2ef7169f96dd15e0570d486cf92100482f04c67ecb772228af1fc3f9ed2b9",
+      "is_opinion": true,
+      "main_issue": "教育的意義・機会",
+      "post_key": "e6b486579978ad5a77da1ff405e4108e6721004e92aa080a4f69c4cac0b3e741",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "79e2ef7169f96dd15e0570d486cf92100482f04c67ecb772228af1fc3f9ed2b9",
+        "reason_sha256": "208482aa2fde2674db947e08253a4bbf7d7824b4dfd3468f56b905abf578a933",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "other"
       }
     },
     {
@@ -37766,6 +39497,25 @@
         "reason_sha256": null,
         "source_file": "data/verification/bukatsu-chiiki-plan-child-subissues.json",
         "source_sha256": "d38ef8f8a2be9501b6ec2765e9ab5a3ef95e4c3c213b778e42dc3bdced5df957",
+        "bucket": "other"
+      }
+    },
+    {
+      "baseline_text_sha256": "7f77a5a2eaf7974fcb1facce4250e18f736036a42001ac2eaf6b51f83eabb520",
+      "is_opinion": true,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "e953478ebb7abbfcba058585a214bc5ad5ce7af155f3adb548f22d6f33ef65f8",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "7f77a5a2eaf7974fcb1facce4250e18f736036a42001ac2eaf6b51f83eabb520",
+        "reason_sha256": "51e57b41d1fc63af530c1773c5b7c0ec66bdbf3ac7ec81645ba3ecd51df673a0",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
         "bucket": "other"
       }
     },
@@ -38337,6 +40087,25 @@
       }
     },
     {
+      "baseline_text_sha256": "89b50bba0764cae9f734bebadc3fe0aa7e439978cf3af5921df3bca641465f5e",
+      "is_opinion": false,
+      "main_issue": "受け皿・指導者",
+      "post_key": "ec91a60da57a9810e8a7d49dc8828e63d32f78648ff53910996d744fd15a1c8f",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "89b50bba0764cae9f734bebadc3fe0aa7e439978cf3af5921df3bca641465f5e",
+        "reason_sha256": "bcd1ca9d970c6be2bffbd1ebeb8ad0519d00ee1923108fa39504e0b911abb4cb",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "post_key": "ec9e84604d531b91a0f8c4020f53e2d8adda69babc860718388e89fd6e5a2c34",
       "baseline_text_sha256": "c2ead699a6c3c3db50e608307a4b7d45787d86ca7bea545d2983633f8eaa70e4",
       "main_issue": "受け皿・指導者",
@@ -38493,6 +40262,25 @@
         "source_file": "data/verification/bukatsu-chiiki-plan-child-subissues.json",
         "source_sha256": "d38ef8f8a2be9501b6ec2765e9ab5a3ef95e4c3c213b778e42dc3bdced5df957",
         "bucket": "plan-undecided"
+      }
+    },
+    {
+      "baseline_text_sha256": "6af9c114d1e811d02f01f893cf8b9e8e6a43d625875825a6d9dbf5609a5be29a",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "ed2b768bb947132c5c25c72641450fea2fa02cab7a2442f653986cccc3e1129b",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "6af9c114d1e811d02f01f893cf8b9e8e6a43d625875825a6d9dbf5609a5be29a",
+        "reason_sha256": "135110f8a2ddd8b83d69e405aad476e06cdd524d7cbeb0fa4efb87d23aeff1e2",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "D"
       }
     },
     {
@@ -38672,6 +40460,44 @@
       "main_issue": "制度・移行プロセス",
       "is_opinion": false,
       "review": null
+    },
+    {
+      "baseline_text_sha256": "4a97b675793d04eadf5d21f7a64d34c397437370e5706ecf1adb154141791796",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "ee50bac0830503e9a572ba78307d6d2b95b0f82c811b1a51baa9eee1b23dfb52",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "4a97b675793d04eadf5d21f7a64d34c397437370e5706ecf1adb154141791796",
+        "reason_sha256": "61d01e29159b45de39c4292128c62109b28a07f415d14dbd3181156c25c61898",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "J"
+      }
+    },
+    {
+      "baseline_text_sha256": "02de44129c00d0498b05c32f099a855ae9921610d1f39b4bb2464feb5986c181",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "ee98a7bf322825687145a594e0dc638f2ed5a3aed3718259f306d292a6da8b5e",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "02de44129c00d0498b05c32f099a855ae9921610d1f39b4bb2464feb5986c181",
+        "reason_sha256": "66d5011cff22cac715a757f54bd2a18ad1b38c9ed610ac5a1571cb289ca4a11e",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "H"
+      }
     },
     {
       "baseline_text_sha256": "4777565ae2c54d78866083bb24f23c3f8313181ec02b669e18ece803d394d41f",
@@ -39210,6 +41036,25 @@
       }
     },
     {
+      "baseline_text_sha256": "38703b102937199507f4a00e0f21a86cb513867039017c8b6fe6b617cc5be562",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "f23f50a989e13faac39368fc0b2193e0afedf380e6ec849594a8cadc8f10d99a",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "38703b102937199507f4a00e0f21a86cb513867039017c8b6fe6b617cc5be562",
+        "reason_sha256": "5405cb856b7ad1f925d53026c75cfb7740ef47366d236725e890446b06b81d36",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
       "post_key": "f25a002e34ac591e90e9b5bd3170c1db44a50e875359d5f9ea5c021589b3639e",
       "baseline_text_sha256": "fd4640866ac60fff9232d0ae822af870aadd706e7b7cb5467fa4b0740d92a6ea",
       "main_issue": "教員の働き方",
@@ -39264,6 +41109,25 @@
         "source_file": "quality/reviews/2026-09-15-bukatsu-headroom-catchup.json",
         "source_sha256": "542ac57d230bd04a38183eaec91f0d8239aa3465b8d218699d039315f5e55979",
         "bucket": "R4"
+      }
+    },
+    {
+      "baseline_text_sha256": "1bff628b91bd75fca7fc0247e9da410195de3657792ede1fb562c3b0b350d1de",
+      "is_opinion": true,
+      "main_issue": "教育的意義・機会",
+      "post_key": "f2bf5667d87551983d0b52a267ef08a3ff50d8d6e17ffd39aec6af108e8bfdcf",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "1bff628b91bd75fca7fc0247e9da410195de3657792ede1fb562c3b0b350d1de",
+        "reason_sha256": "02e4448ebe31c517da0a5ff3fafd9c5ac627f3f1f1555dd8617fdf4b5341c098",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "child-loss"
       }
     },
     {
@@ -39841,6 +41705,25 @@
       "review": null
     },
     {
+      "baseline_text_sha256": "77be8c1fde894a12cfd94053d8067fc23f69bcda8235d0535c9d7f8d73d6aec8",
+      "is_opinion": true,
+      "main_issue": "教育的意義・機会",
+      "post_key": "f66e32e8874c880d0be24aa7c5287e1d6e0f2c3741f1481f5b7441f1653ea70d",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "77be8c1fde894a12cfd94053d8067fc23f69bcda8235d0535c9d7f8d73d6aec8",
+        "reason_sha256": "d9f44c717e790008bc5f84eafb2048bdd9f7417b5619d425fba96b2a855a03b7",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "other"
+      }
+    },
+    {
       "post_key": "f691f098fc879dd4a8b07ee5d26071f4a88ff18fdb6263ba00f6336b1348fcbd",
       "baseline_text_sha256": "471bae9dc6fce05c3899ec1501020a0bfe4eee22be714aff62f14c5a4da5d81b",
       "main_issue": "教員の働き方",
@@ -40019,6 +41902,25 @@
       "review": null
     },
     {
+      "baseline_text_sha256": "d293ee3b572c6f2c08b97d3d1491473c22b2344ea5c532c6f74093cd6a3da922",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "f75b908c58736458da202fef1ad4b61881f4c0701ef97f3620b36e7d0ad64f5d",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "d293ee3b572c6f2c08b97d3d1491473c22b2344ea5c532c6f74093cd6a3da922",
+        "reason_sha256": "598722a5e7882c9bcde96a489c4e2b064c7975d86b91fa4a2b63d9cf6da0fa22",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "H"
+      }
+    },
+    {
       "baseline_text_sha256": "4234bb0312b39cc26560e43d7fb114f44d86ffe82faf9609217f561f5320a73b",
       "is_opinion": true,
       "main_issue": "教員の働き方",
@@ -40110,6 +42012,44 @@
         "reason_sha256": "3cc5104bdc5d896276d23e00a1d6791086e5175045195cbe1ebfc358f69c65f0",
         "source_file": "quality/reviews/2026-10-31-bukatsu-chiiki-wave-reading.json",
         "source_sha256": "1e2a630c4ff18b9e534940fee123494d620a4131c0199d57772c6c8d1c16f716",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "baseline_text_sha256": "8e0e83f156152cf7c071db35af33c6087e2975c50f42bced38279d543386f6a9",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "f782ef5e70e87ed9edae8bc5bf6a3eb7d8f22ea0e2f554aada805f53b2bff081",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "8e0e83f156152cf7c071db35af33c6087e2975c50f42bced38279d543386f6a9",
+        "reason_sha256": "fcb5982c817b56a37a536e3ee3bd99fd58413827e5270eaf8aecb0e460c840a6",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "baseline_text_sha256": "2a91ff8facafd9037e9c6632bc32926ee5627f3cebb3a42d5885150e84f80aee",
+      "is_opinion": false,
+      "main_issue": "制度・移行プロセス",
+      "post_key": "f7955fea548fb0d2ef7b8b6e5aa1886260a259cf43147b8c8749925c2988057d",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "2a91ff8facafd9037e9c6632bc32926ee5627f3cebb3a42d5885150e84f80aee",
+        "reason_sha256": "a986fd13b512442afaf857883a559cce239e66dd562d6596d8b80d10c8259e8c",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
         "bucket": "non-opinion"
       }
     },
@@ -41160,6 +43100,25 @@
         "source_file": "data/verification/bukatsu-chiiki-plan-child-subissues.json",
         "source_sha256": "d38ef8f8a2be9501b6ec2765e9ab5a3ef95e4c3c213b778e42dc3bdced5df957",
         "bucket": "plan-local"
+      }
+    },
+    {
+      "baseline_text_sha256": "8f01559fd3e4eec6e2058f7c2855f01798a06840723e49a8fc076c7b4237b846",
+      "is_opinion": true,
+      "main_issue": "教員の働き方",
+      "post_key": "fdddc31378ba003a975377ff3623344256997a598fbfce5e7a3223303401289e",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-11-29T10:54:39+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:9eeda10e3fc50a738b2bd5e45d51a2fc2808eadabac2f6d0a1c5714091e65ee7",
+        "text_sha256": "8f01559fd3e4eec6e2058f7c2855f01798a06840723e49a8fc076c7b4237b846",
+        "reason_sha256": "4485da58dfdd4319647c4ae03d19f2b423f2d10cdb166da0afd8635f6bd13764",
+        "source_file": "quality/reviews/2026-11-29-bukatsu-chiiki-wave-reading.json",
+        "source_sha256": "3a6409003d3242f6017ccae512cae00ffde4d84f3e3174bd9e52e7d8879608d9",
+        "bucket": "J"
       }
     },
     {

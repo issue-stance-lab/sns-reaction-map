@@ -1,0 +1,56 @@
+{
+  "checks": {
+    "raw_equals_duplicates_plus_new": true,
+    "new_equals_classified": true,
+    "candidate_count": true,
+    "candidate_unique": true
+  },
+  "raw": 147,
+  "duplicates": 78,
+  "new": 69,
+  "relevant": 66,
+  "opinions": 53,
+  "opinion_flag_available": true,
+  "candidate": 1031,
+  "classification_errors": 0,
+  "status": "validated",
+  "topic": "elderly-license-revocation",
+  "date": "2026-11-28",
+  "run_id": "20261128_recovery",
+  "taxonomy": {
+    "compatible": true,
+    "canonical_without_main_issue": false,
+    "unknown_issues": [],
+    "unknown_stances": []
+  },
+  "timings": {
+    "smoke_seconds": 8.19,
+    "fetch_seconds": 55.33,
+    "classify_seconds": 635.0
+  },
+  "provenance": {
+    "schema_version": 1,
+    "classifier": {
+      "script": "scripts/classify_elderly_arena_hermes.py",
+      "script_sha256": "bf5db64a646993cd0ba78c220daf1a447c0cab7fa24a6db503668b30f3952716",
+      "taxonomy_sha256": "d2b7ed9e90382eee42631f5b122715407f448e70d5b8fe8e1fef3895cce0f286"
+    },
+    "input": {
+      "raw_sha256": "787644d9a675d67222ce0656a3dacc9b91916b407a04fa8265716d316916cb53",
+      "raw_records": 147,
+      "new_sha256": "24f071439de0aaf1d6206aedf8885f4347bd7f54501b4410083ac9da84cb0c83"
+    },
+    "sources": {
+      "yahoo_realtime": 147
+    },
+    "model": {
+      "name": "kimi-k2.7-code",
+      "provider": "opencode-go",
+      "config_source": "config.yaml:model.default"
+    },
+    "output": {
+      "classified_sha256": "b6375ef9847195e92bf2f02968cb42db2f9fb3aa7c420d6ad45079714dc8baac"
+    }
+  },
+  "next_collect_at": "2026-12-05"
+}

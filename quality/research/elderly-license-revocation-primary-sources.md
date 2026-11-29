@@ -273,3 +273,9 @@ e-Gov法令API（lawdata/335AC0000000105）の本文、警察庁PDF、警察庁�
 - 主張「高齢ドライバーの事故は増えている」の照合（`scripts/build_elderly_process_sections.py` の `increase`）を、令和7年の年間統計（397件、減少）と資料W（上半期は2年連続増加）の両方を書く形に直し、判定は gap のまま、見出しを「年間と直近で向きが違う」にした。`CHECKED_AT` は 2026年10月13日。
 - 10/13収集回で意見と判定した26件を読み、主張の該当投稿に4件（更新1・地方の足2・特典1）を追加。「資料にしかない話」4件は新規言及なし（母数481）。
 - 確認日：2026-10-13
+
+## 2026-11-29 確認
+
+道路交通法の現行版と警察庁の案内で、70歳以上の高齢者講習、75歳以上の認知機能検査、75歳以上で一定の違反歴がある人の運転技能検査、自主返納と運転経歴証明書、安全運転相談窓口を確認した。[道路交通法](https://laws.e-gov.go.jp/law/335AC0000000105)・[高齢運転者対策](https://www.npa.go.jp/bureau/traffic/r2kaisei_main.html)・[自主返納](https://www.npa.go.jp/policies/application/license_renewal/jishuhennou.html)・[安全運転相談](https://www.npa.go.jp/policies/application/license_renewal/conferennce_out_line.html)・[運転免許統計](https://www.npa.go.jp/publications/statistics/koutsuu/menkyo.html)
+
+令和8年内閣府令第96号は2026年11月20日公布。運転技能検査に「方向変換」を追加する改正は2027年6月1日施行。75歳以上で一定の違反歴がある人という受検対象の条件は引き続き同じ。[改正府令の本文・附則](https://www.npa.go.jp/laws/kaisei/furei/261120/20261120_hurei.pdf)・[警察庁の運転技能検査案内](https://www.npa.go.jp/policies/application/license_renewal/ginoukensa.html)
