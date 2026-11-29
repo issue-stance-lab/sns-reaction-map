@@ -1,0 +1,56 @@
+{
+  "checks": {
+    "raw_equals_duplicates_plus_new": true,
+    "new_equals_classified": true,
+    "candidate_count": true,
+    "candidate_unique": true
+  },
+  "raw": 210,
+  "duplicates": 107,
+  "new": 103,
+  "relevant": 101,
+  "opinions": 82,
+  "opinion_flag_available": true,
+  "candidate": 2631,
+  "classification_errors": 0,
+  "status": "validated",
+  "topic": "bukatsu-chiiki",
+  "date": "2026-11-29",
+  "run_id": "20261129_regular",
+  "taxonomy": {
+    "compatible": true,
+    "canonical_without_main_issue": false,
+    "unknown_issues": [],
+    "unknown_stances": []
+  },
+  "timings": {
+    "smoke_seconds": 7.5,
+    "fetch_seconds": 55.87,
+    "classify_seconds": 690.84
+  },
+  "provenance": {
+    "schema_version": 1,
+    "classifier": {
+      "script": "scripts/classify_bukatsu_arena_hermes.py",
+      "script_sha256": "33a3b03caccf2e12a4e597f376d7b804ead07b9631c22084a31681338c35d6d0",
+      "taxonomy_sha256": "5c113653fe5c7402aa0c085bf32c73d16d31ab0e0ea9098961cc59dde6e47887"
+    },
+    "input": {
+      "raw_sha256": "7489e1b7daf0a6735251f8e6910509032bb08b0cd2eada0c0667bdffb4829c04",
+      "raw_records": 210,
+      "new_sha256": "8f3eb657755520533c4ebceaf55d5174b8e9d03cb41ac496a116d9dbdc0317e2"
+    },
+    "sources": {
+      "yahoo_realtime": 210
+    },
+    "model": {
+      "name": "kimi-k2.7-code",
+      "provider": "opencode-go",
+      "config_source": "config.yaml:model.default"
+    },
+    "output": {
+      "classified_sha256": "a0d152b519905f3cb0f62fb12ea3d19b412fcad04987db3a0c66eed3b889fd0c"
+    }
+  },
+  "next_collect_at": "2026-12-06"
+}
