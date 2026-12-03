@@ -3275,6 +3275,7 @@ items:
     evidence:
       - ".staging/refresh/multi/20261204_consumption-tax-cut_fukushuto_rechecked/promotion-manifest.json"
       - ".staging/refresh/multi/20261204_consumption-tax-cut_fukushuto_note-correction_checked/promotion-manifest.json"
+      - ".staging/refresh/multi/20261204_consumption-tax-cut_fukushuto_rendered-notes/promotion-manifest.json"
       - "/Volumes/M2-WorkSpace/Projects/副業/SNS反応まっぷ/調査/2026-12-04_消費税減税・副首都_品質監査.md"
       - quality/reviews/2026-12-04-consumption-tax-cut-fukushuto-manifest-recheck.md
     status: approved
@@ -3292,3 +3293,7 @@ items:
       再監査後の修正版も、2026-11-26の大澤の委任に基づき窓口のクロードが承認を記録した。
       憲法改正論議と皇室典範は12月10日の検索再登録前後の比較に備えて収集を一時停止している。
       この2テーマのみの期限超過を最終検査で許容する。
+
+      最終の表示確認で消費税減税の「調査メモをひらく」に残っていた旧文4か所を既存の生成器で再生成した。
+      監査済みの注記4か所への置き換え以外に差分がないことを確認し、窓口のクロードが公開を承認した。
+      表示修正を反映した候補の manifest_sha256 は ffef30ef6ae98a74fdef7e065faa3d7189c3ea90670062ed402988dd97a0cf61。
