@@ -1,0 +1,66 @@
+{
+  "checks": {
+    "raw_equals_duplicates_plus_new": true,
+    "new_equals_classified": true,
+    "candidate_count": true,
+    "candidate_unique": true
+  },
+  "raw": 693,
+  "duplicates": 16,
+  "new": 677,
+  "relevant": 677,
+  "opinions": 619,
+  "opinion_flag_available": true,
+  "candidate": 9415,
+  "classification_errors": 0,
+  "status": "validated",
+  "topic": "consumption-tax-cut",
+  "date": "2026-12-02",
+  "run_id": "20261202_kimi-k3-1",
+  "taxonomy": {
+    "compatible": true,
+    "canonical_without_main_issue": false,
+    "unknown_issues": [],
+    "unknown_stances": []
+  },
+  "timings": {},
+  "provenance": {
+    "schema_version": 1,
+    "classifier": {
+      "script": "scripts/classify_consumption_tax_arena_hermes.py",
+      "script_sha256": "c68393c78795c77aa37f57a722932685efb5c1abd5844e51c42c61b162f3c4c3",
+      "taxonomy_sha256": "2bcb5dfb901de2cc46a83a9515252168e21b771eb280a1c7ba90299fe41944be"
+    },
+    "input": {
+      "raw_sha256": "e71e70ea3fe6777d8f32e1f85597c535218f3e32f2a5453d040c835589fc0320",
+      "raw_records": 693,
+      "new_sha256": "650292ed686b8ca039b6ad5f5b2d52b50ad01b7125d5eaeb3614a9affee419ba"
+    },
+    "sources": {
+      "yahoo_realtime": 693
+    },
+    "model": {
+      "name": "mixed",
+      "provider": "opencode-go",
+      "config_source": "model_breakdown"
+    },
+    "model_breakdown": [
+      {
+        "model": "kimi-k3",
+        "records": 238
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "provider": "codex",
+        "records": 439
+      }
+    ],
+    "mixed_model_reason": "Kimiの週枠を12/7まで使い切ったため。大澤さん承認12/3。",
+    "output": {
+      "classified_sha256": "124f70979682f3c533b977dcb54332fbb06fa7c7c26f655c6e470c71167a9d53",
+      "classified_records": 677
+    }
+  },
+  "next_collect_at": "2026-12-09"
+}

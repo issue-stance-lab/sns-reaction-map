@@ -3262,3 +3262,25 @@ items:
       対象は部活動の地域移行と高齢者免許返納の複数テーマ版。
       manifest_sha256 は 651e802982e7a177f11130236495f506d4f7e0dd07421ca3f51b8c07d557883c。
       補足：関連解説記事10本（部活動5・免許返納5）の集計連動再生成、注目枠のGROWTH.yaml同期
+
+  - id: approval-20261204-consumption-tax-fukushuto-multi-refresh
+    department: engineering-data
+    action: website_publication
+    summary: 消費税減税と副首都の定期更新を複数テーマ版で公開する
+    reason: 固定候補48ファイルの独立再監査が ready_for_ceo と判定されたため
+    risks:
+      - SNS投稿は公開サンプルであり、世論調査ではない
+      - Kimi K3とCodex gpt-6.2-sol lowの分類結果が混在する
+    recommendation: approve
+    evidence:
+      - ".staging/refresh/multi/20261204_consumption-tax-cut_fukushuto_rechecked/promotion-manifest.json"
+      - "/Volumes/M2-WorkSpace/Projects/副業/SNS反応まっぷ/調査/2026-12-04_消費税減税・副首都_品質監査.md"
+      - quality/reviews/2026-12-04-consumption-tax-cut-fukushuto-manifest-recheck.md
+    status: approved
+    requested_at: "2026-12-04"
+    decided_at: "2026-12-04"
+    decision_note: >-
+      承認者は大澤。2026-11-26に既存テーマの更新と公開を自律で行ってよいと委任した。
+      その委任に基づき窓口のクロードが記録した。
+      分類はKimi K3とCodex gpt-6.2-sol lowの混在で、必須ページ検査の修正は cfee20b7。
+      manifest_sha256 は 01dee44a1f4a67d10f49c52283b11343b06ba24be44ef0bd8e9174d6579bb604。
