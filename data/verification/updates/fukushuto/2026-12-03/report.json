@@ -1,0 +1,69 @@
+{
+  "checks": {
+    "raw_equals_duplicates_plus_new": true,
+    "new_equals_classified": true,
+    "candidate_count": true,
+    "candidate_unique": true
+  },
+  "raw": 275,
+  "duplicates": 2,
+  "new": 273,
+  "relevant": 273,
+  "opinions": 251,
+  "opinion_flag_available": true,
+  "candidate": 4408,
+  "classification_errors": 0,
+  "status": "validated",
+  "topic": "fukushuto",
+  "date": "2026-12-03",
+  "run_id": "20261203_000419",
+  "taxonomy": {
+    "compatible": true,
+    "canonical_without_main_issue": false,
+    "unknown_issues": [],
+    "unknown_stances": []
+  },
+  "timings": {
+    "smoke_seconds": 10.41,
+    "fetch_seconds": 49.62
+  },
+  "provenance": {
+    "schema_version": 1,
+    "classifier": {
+      "script": "scripts/classify_fukushuto_arena_hermes.py",
+      "script_sha256": "ecd6ea1048da697dddd2669e02fc127742ca43f81b58a7a3d432164311267331",
+      "taxonomy_sha256": "e72a9feb07e543c41c8278b1775fd59d97ec82af9b4400b51b4d12f9e1062fc0"
+    },
+    "input": {
+      "raw_sha256": "77c53eb38659aa1bfcee941393015d5a70a31dc334f786d6fc7ee188d16ca9d3",
+      "raw_records": 275,
+      "new_sha256": "f0b45eaf78a14c2fe99eb9bd1dd923ec2a1d5fb4e6fb5004ea13d9e60da73a4c"
+    },
+    "sources": {
+      "yahoo_realtime": 275
+    },
+    "model": {
+      "name": "mixed",
+      "provider": "opencode-go",
+      "config_source": "model_breakdown"
+    },
+    "model_breakdown": [
+      {
+        "model": "kimi-k3",
+        "records": 240
+      },
+      {
+        "model": "gpt-6.2-sol",
+        "effort": "low",
+        "provider": "codex",
+        "records": 33
+      }
+    ],
+    "mixed_model_reason": "Kimiの週枠を12/7まで使い切ったため。大澤さん承認12/3。",
+    "output": {
+      "classified_sha256": "4d9998d658cfb0896ff0317b076a8804d2cefb5754a529cbd45a7338ceacedef",
+      "classified_records": 273
+    }
+  },
+  "next_collect_at": "2026-12-10"
+}

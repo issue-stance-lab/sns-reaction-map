@@ -1,6 +1,6 @@
 # 貼り付け用｜note「消費税減税」第5回（参院公聴会で指摘された3つの穴）
 
-作成: 2026-11-28 / 未公開
+作成: 2026-11-28 / 公開済み（2026-12-02 23:43）
 一次資料: 参議院公聴会ページ（https://www.sangiin.go.jp/jpn/ugoki/r8/261124-2.html）、読売新聞、時事通信、激流オンライン、国民民主党の文字起こし
 SNS集計: `social-samples/consumption-tax-cut_hermes_arena_classified.json`（2026-11-21時点）
 
