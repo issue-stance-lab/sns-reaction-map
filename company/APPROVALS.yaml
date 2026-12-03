@@ -3276,6 +3276,7 @@ items:
       - ".staging/refresh/multi/20261204_consumption-tax-cut_fukushuto_rechecked/promotion-manifest.json"
       - ".staging/refresh/multi/20261204_consumption-tax-cut_fukushuto_note-correction_checked/promotion-manifest.json"
       - ".staging/refresh/multi/20261204_consumption-tax-cut_fukushuto_rendered-notes/promotion-manifest.json"
+      - ".staging/refresh/multi/20261204_consumption-tax-cut_fukushuto_release/promotion-manifest.json"
       - "/Volumes/M2-WorkSpace/Projects/副業/SNS反応まっぷ/調査/2026-12-04_消費税減税・副首都_品質監査.md"
       - quality/reviews/2026-12-04-consumption-tax-cut-fukushuto-manifest-recheck.md
     status: approved
@@ -3297,3 +3298,7 @@ items:
       最終の表示確認で消費税減税の「調査メモをひらく」に残っていた旧文4か所を既存の生成器で再生成した。
       監査済みの注記4か所への置き換え以外に差分がないことを確認し、窓口のクロードが公開を承認した。
       表示修正を反映した候補の manifest_sha256 は ffef30ef6ae98a74fdef7e065faa3d7189c3ea90670062ed402988dd97a0cf61。
+
+      消費税減税の注記4件で「意見534件」を「534件の意見」に変えた。日付、件数、検索結果は同じ。
+      既存の生成器でページを再生成し、採用台帳を再同期した。窓口のクロードはこの語順の修正を承認範囲に追加した。
+      最終候補の manifest_sha256 は a7b756da5cfcf6b16381b76880d383fb303f9f0a958332202842c8f7a27efd8c。
