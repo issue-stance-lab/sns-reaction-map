@@ -1020,12 +1020,23 @@ class LayoutTests(unittest.TestCase):
                 build_reread_stances(root, candidate, root / "stances.json", "2026-10-20")
 
     def test_model_switch_is_recorded_for_trend(self):
-        """分類AIの切替（10/3 kimi-k2.7-code）が推移の注意書きの記録にある。次にAIが変わった回は adapter が止まる。"""
+        """既知の切替回は推移に記録し、未記録の切替回は adapter で止める。"""
         from scripts import build_trend_section as trend
         from scripts.refresh_adapters import trend_support
+
+        # 12/3承認の混在分類は、承認日ではなく対象の収集日（12/2）に表示する。
+        report_path = ROOT / "data/verification/updates/consumption-tax-cut/2026-12-02/report.json"
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        provenance = report["provenance"]
+        self.assertEqual(provenance["model"]["name"], "mixed")
+        self.assertEqual(
+            {item["model"]: item["records"] for item in provenance["model_breakdown"]},
+            {"kimi-k3": 238, "gpt-6.2-sol": 439},
+        )
         self.assertEqual(trend.TREND_THEMES["consumption-tax-cut"]["model_breaks"],
-                         {"stance": ["2026-10-03"], "issue": ["2026-10-03"]})
+                         {"stance": ["2026-10-03", "2026-12-02"], "issue": ["2026-10-03", "2026-12-02"]})
         trend_support.check_model_break(ROOT, "consumption-tax-cut", "2026-10-03", "kimi-k2.6", "kimi-k2.7-code")
+        trend_support.check_model_break(ROOT, "consumption-tax-cut", report["date"], "kimi-k2.7-code", "mixed")
         with self.assertRaisesRegex(ValueError, "model_breaks"):
             trend_support.check_model_break(ROOT, "consumption-tax-cut", "2026-10-20", "kimi-k2.7-code", "next-model")
 
