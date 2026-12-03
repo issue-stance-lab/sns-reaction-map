@@ -33,6 +33,11 @@ import shutil
 from decimal import Decimal
 from pathlib import Path
 
+try:
+    from .theme_opening_summary import render_summary
+except ImportError:  # Direct script execution.
+    from theme_opening_summary import render_summary
+
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -508,6 +513,7 @@ def render_fragment(data: dict, as_of: str | None = None) -> str:
             f'<section class="cto" aria-label="消費税減税の冒頭" data-as-of="{esc(as_of)}" data-phase="{phase}">',
             '<div class="cto-top">',
             f'<header class="cto-hero"><p class="cto-crumb">{crumb}</p>{render_title(config)}'
+            f'{render_summary(config, data["public"])}'
             f'<p class="cto-lead">{esc(config["lead"])}</p>{render_status(config, as_of)}</header>',
             render_answers(config, as_of),
             render_calc(config, as_of),
