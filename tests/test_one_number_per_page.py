@@ -76,6 +76,15 @@ class OneNumberPerPageTest(unittest.TestCase):
         self.assertEqual(failures, 1)
         self.assertTrue(any("意見数" in x and "正典" in x for x in lines), lines)
 
+    def test_dated_wave_review_does_not_mask_an_incorrect_cumulative_total(self):
+        note = "<p>2026-12-02収集分の意見12件を同じ条件で確認しました。</p>"
+        lines, failures = self.failures(f"<p>分析対象の意見{self.total}件</p>{note}")
+        self.assertEqual(failures, 0, lines)
+
+        lines, failures = self.failures(f"<p>分析対象の意見{self.total + 1}件</p>{note}")
+        self.assertEqual(failures, 1, lines)
+        self.assertTrue(any("意見数" in line and "正典" in line for line in lines), lines)
+
     def test_counting_other_as_an_issue_is_a_note_not_a_failure(self):
         # ページの中では食い違っていない。catalog とのズレは知らせるだけにする
         lines, failures = self.failures("<h2>6つの論点</h2><p>6つの論点を整理しました。</p>")
