@@ -770,8 +770,10 @@ class RedesignCandidateTests(unittest.TestCase):
         self.assertEqual(len(self.s.select("#planet-data")), 1)
         self.assertEqual(self.s.select_one("#planet-data").string, self.src.select_one("#planet-data").string)
         self.assertIn("世論調査", self.s.select_one("#caution").get_text())
-        for sel in ("#related-topics", "body > footer", "#related-theme-tracking"):
+        for sel in ("#related-topics", "#related-theme-tracking"):
             self.assertEqual(self.s.select_one(sel).get_text(), self.src.select_one(sel).get_text(), sel)
+        top_footer = BeautifulSoup((ROOT / "docs/index.html").read_text(encoding="utf-8"), "html.parser").select_one("body > footer")
+        self.assertEqual(self.s.select_one("body > footer"), top_footer)
         hrefs = {a["href"] for a in self.s.select("footer a[href]")}
         for href in ("about.html#operator", "about.html#method", "privacy.html", "disclaimer.html"):
             self.assertIn(href, hrefs)

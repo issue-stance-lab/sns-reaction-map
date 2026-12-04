@@ -477,8 +477,10 @@ class RedesignCandidateTests(unittest.TestCase):
         self.assertEqual([k for k, v in ids.items() if v > 1], [])
         for sel in ('link[href^="site-tokens.css"]', 'link[href^="topic-modern.css"]', 'script[src^="topic-modern.js"]'):
             self.assertEqual(str(self.s.select_one(sel)), str(self.src.select_one(sel)), sel)
-        for sel in ("#related-topics", "body > footer", "#related-theme-tracking"):
+        for sel in ("#related-topics", "#related-theme-tracking"):
             self.assertEqual(self.s.select_one(sel).get_text(), self.src.select_one(sel).get_text(), sel)
+        top_footer = BeautifulSoup((ROOT / "docs/index.html").read_text(encoding="utf-8"), "html.parser").select_one("body > footer")
+        self.assertEqual(self.s.select_one("body > footer"), top_footer)
         self.assertEqual(self.s.select_one("#planet-data").string, self.src.select_one("#planet-data").string)
         self.assertIsNotNone(self.s.select_one('header.modern-site-header a[href="./"]'))
 
