@@ -115,7 +115,7 @@ def visible_parts(path: Path, shared: list[str]) -> tuple[list[str], list[str], 
         headings.append(text)
         following = next(
             (body for start, body in paragraph_spans
-             if start > match.end() and len(body) >= MIN_SENTENCE),
+             if start >= match.end() and len(body) >= MIN_SENTENCE),
             None,
         )
         if following:

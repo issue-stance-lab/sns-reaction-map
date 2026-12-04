@@ -158,7 +158,8 @@ def render_head(cfg: dict[str, Any]) -> str:
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="site-tokens.css">
   <link rel="stylesheet" href="home-story.css">
-  <link rel="stylesheet" href="top-page.css?v=9">
+  <link rel="stylesheet" href="site-header-footer.css">
+  <link rel="stylesheet" href="top-page.css?v=10">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2542211932832864" crossorigin="anonymous"></script>
   <script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@type": "WebSite", "name": "SNS反応まっぷ", "url": "https://sns-reaction-map.jp/", "description": h["description"]}, ensure_ascii=False)}</script>
 <!-- GA_TAG_START -->
@@ -185,15 +186,27 @@ def render_head(cfg: dict[str, Any]) -> str:
 """
 
 
-def render_header(cfg: dict[str, Any]) -> str:
+def render_header(cfg: dict[str, Any], *, theme: bool = False) -> str:
+    if theme:
+        nav = ('<a href="./#topics">テーマ一覧</a>'
+               '<a class="primary-button" href="./#entries">疑問から探す</a>')
+        return render_header_frame(nav, theme=True)
     nav = "".join(f'<a href="{e(item["href"])}">{e(item["label"])}</a>' for item in cfg["nav"])
-    return (
-        '<header class="site-header"><div class="shell header-inner">'
-        '<a class="logo" href="./" aria-label="SNS反応まっぷ トップ"><img class="logo-mark" src="images/brand/mark.svg" alt=""><span class="logo-text">SNS反応まっぷ</span></a>'
-        f'<nav class="main-nav" aria-label="メインナビゲーション">{nav}</nav>'
+    return render_header_frame(nav)
+
+
+def render_header_frame(nav: str, *, theme: bool = False) -> str:
+    classes = "site-header modern-site-header theme-site-header" if theme else "site-header"
+    actions = "" if theme else (
         '<div class="header-actions"><a class="icon-button" href="https://x.com/sns_hannou_ma" target="_blank" rel="noopener" aria-label="Xを見る">'
         '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>'
-        '<a class="outline-button" href="usage.html">はじめての方</a><a class="primary-button" href="#entries">疑問から選ぶ</a></div></div></header>\n'
+        '<a class="outline-button" href="usage.html">はじめての方</a><a class="primary-button" href="#entries">疑問から選ぶ</a></div>'
+    )
+    return (
+        f'<header class="{classes}"><div class="shell header-inner">'
+        '<a class="logo" href="./" aria-label="SNS反応まっぷ トップ"><img class="logo-mark" src="images/brand/mark.svg" alt=""><span class="logo-text">SNS反応まっぷ</span></a>'
+        f'<nav class="main-nav" aria-label="メインナビゲーション">{nav}</nav>'
+        f'{actions}</div></header>\n'
     )
 
 
@@ -453,10 +466,7 @@ def render_footer(cfg: dict[str, Any], themes: dict[str, dict[str, Any]]) -> str
         f'<a href="{e(item["href"])}"' + (' target="_blank" rel="noopener"' if item.get("external") else "") + f'>{e(item["label"])}</a>'
         for item in f["site_links"]
     )
-    notes = cfg["notes"]
     return (
-        f'<aside class="notes reveal"><strong>{e(notes["title"])}</strong>{e(notes["text"])}</aside>\n'
-        "</main>\n"
         f'<footer class="site-footer"><img class="footer-landscape" src="{e(f["landscape_img"])}" alt="" loading="lazy"><div class="footer-inner">'
         f'<div><div class="footer-brand"><img src="images/brand/mark.svg" alt=""><h3>SNS反応まっぷ</h3></div><p>{e(f["about"])}</p></div>'
         f'<div><h4>テーマ</h4><div class="footer-links">{theme_links}</div></div>'
@@ -551,6 +561,8 @@ def build_html(cfg: dict[str, Any], *, today: date | None = None) -> str:
         render_topics(cfg, themes, stats),
         render_atlas(cfg, themes),
         render_story(cfg),
+        f'<aside class="notes reveal"><strong>{e(cfg["notes"]["title"])}</strong>{e(cfg["notes"]["text"])}</aside>\n',
+        "</main>\n",
         render_footer(cfg, themes),
         render_script(stats),
         "</body>\n</html>\n",

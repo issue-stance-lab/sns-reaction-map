@@ -480,7 +480,9 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str
     page += "<script>" + planet_js + "</script>\n"
     page += x_script + "\n" + _alias_script() + "\n"
     page += '<script src="share-x-btn.js"></script>\n</body>\n</html>\n'
-    return page
+    from theme_chrome import render_theme_chrome
+
+    return render_theme_chrome(page, d["public"], root)
 
 
 def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path = ROOT,

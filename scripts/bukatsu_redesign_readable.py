@@ -130,7 +130,7 @@ def readable_v2(markup, page):
             planet.insert_before(Comment(' RESEARCH_CONDITIONS_END '))
         planet.decompose()
     for node in s.select('script,noscript,iframe,#progress,.fr-tabs,.fr-live,.fr-back,.cap-full,.x-embed-status,'
-                         '.trend-controls,.trend-tabs,.trend-share,#vote-section,.cap-vote,.classroom-print-btn,'
+                         '.trend-controls,.trend-tabs,.trend-share,.theme-share,#vote-section,.cap-vote,.classroom-print-btn,'
                          'input[data-muni-filter],[data-muni-count]'):
         node.decompose()
     for node in s.select('[hidden]'):

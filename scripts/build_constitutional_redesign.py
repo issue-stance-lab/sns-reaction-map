@@ -523,7 +523,9 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> tup
     page += x_script + "\n" + _alias_script() + "\n"
     page += "<script>" + (assets / "visual-guide.js").read_text(encoding="utf-8") + "</script>\n"
     page += '<script src="share-x-btn.js"></script>\n</body>\n</html>\n'
-    return page, as_of
+    from theme_chrome import render_theme_chrome
+
+    return render_theme_chrome(page, d["public"], root), as_of
 
 
 def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path = ROOT,
