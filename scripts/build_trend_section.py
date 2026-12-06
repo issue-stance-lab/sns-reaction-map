@@ -1170,7 +1170,7 @@ TREND_JS = r"""
       tip.classList.toggle("is-compact", !!compact);   // 狭い画面の再生中は、日付と意見数だけの小さな表示（グラフを覆わない）
       const head = document.createElement("p");
       head.className = "trend-tip-head";
-      head.textContent = r.title || jp(r.d) + "の収集分（意見" + r.n + "件）";
+      head.textContent = data.roundTitles?.[i] || jp(r.d) + "の収集分（意見" + r.n + "件）";
       tip.appendChild(head);
       if (compact) {
         const wide = tip.offsetWidth || 150;
@@ -1425,10 +1425,10 @@ def _panel(slug: str, kind: str, series: list[dict], *, hidden: bool, events: li
         "colors": colors,
         "shapes": shapes,
         "emph": emphasized(series, labels),
+        **({"roundTitles": [f"{axis}別｜{bukatsu_round_scope(kind, item)}" for item in series]} if scope else {}),
         "rounds": [
             {
                 "d": item["date"], "n": item["n"],
-                **({"title": f"{axis}別｜{bukatsu_round_scope(kind, item)}"} if scope else {}),
                 "v": [item["shares"][label] for label in labels],
                 "c": [item["counts"][label] for label in labels],
             }
