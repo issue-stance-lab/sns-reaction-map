@@ -550,6 +550,7 @@ def prepare_archived_resume(
         return None
 
     raw = read_rows(stage / "raw.json")
+    raw_by_id = {identity(row): row for row in raw}
     archived_raw_ids = {
         identity(row) for paths in archives.values() for row in read_rows(paths["raw"])
     }
@@ -591,7 +592,7 @@ def prepare_archived_resume(
     if {identity(row) for row in publishable} != classified_union - current_ids:
         raise ValueError(f"{topic}: 保存済み更新回から公開候補を再構成できません")
 
-    write_json(stage / "new-only.json", publishable)
+    write_json(stage / "new-only.json", [raw_by_id[identity(row)] for row in publishable])
     write_json(stage / "classified-wave.json", publishable)
     saved_report = json.loads(paths["report"].read_text(encoding="utf-8"))
     if not isinstance(saved_report, dict):

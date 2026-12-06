@@ -260,6 +260,28 @@ def generate_tide_section(theme: dict, prev_data: list, cur_data: list) -> str:
 
     # 汎用JS (constitutional から流用)
     generic_js = _load_generic_js()
+    description = f"前回収集分{s_prev_n}件と今回収集分{s_cur_n}件の構成比を比較します。"
+    if scopes := theme.get("sample_scopes"):
+        sample_rows = (
+            ("stance", "立場", s_prev_n, s_cur_n),
+            ("issue", "論点", i_prev_n, i_cur_n),
+        )
+        sample_notes = []
+        for mode, label, previous_n, current_n in sample_rows:
+            scope = scopes[mode]
+            sample_notes.append(
+                f'<span data-tide-sample="{mode}">{label}タブは{scope}を集計します'
+                f'（前回{previous_n}件、今回{current_n}件）。</span>'
+            )
+        description = f"前回収集分{s_prev_n}件と今回収集分{s_cur_n}件の構成比を比較します。"
+        note = "".join(sample_notes) + note
+        headline_update = "headline.textContent = datasets[mode].headline;"
+        if generic_js.count(headline_update) != 1:
+            raise RuntimeError("tide JS mode update not found")
+        generic_js = generic_js.replace(
+            headline_update,
+            headline_update + '\n    root.querySelector(".tide-slope-svg desc").textContent = root.querySelector(`[data-tide-sample="${mode}"]`).textContent;',
+        )
 
     html = f"""<section class="update-dashboard" aria-label="世論の潮目"><!-- TIDE_CARD_START -->
 <section class="tide-card" id="{wid}" aria-label="世論の潮目 前回収集と今回収集の比較">
@@ -277,7 +299,7 @@ def generate_tide_section(theme: dict, prev_data: list, cur_data: list) -> str:
   <div class="tide-slope-wrap">
     <svg class="tide-slope-svg" viewBox="0 0 720 340" role="img" aria-labelledby="{wid}-slope-title {wid}-slope-desc">
       <title id="{wid}-slope-title">前回と今回の構成比を結ぶグラフ</title>
-      <desc id="{wid}-slope-desc">前回収集分{s_prev_n}件と今回収集分{s_cur_n}件の構成比を比較します。</desc>
+      <desc id="{wid}-slope-desc">{description}</desc>
       <text class="tide-slope-date" x="160" y="28" text-anchor="middle">前回 {prev_lbl}</text>
       <text class="tide-slope-date" x="560" y="28" text-anchor="middle">今回 {cur_lbl}</text>
       <line class="tide-slope-axis" x1="160" y1="48" x2="160" y2="320"></line>
