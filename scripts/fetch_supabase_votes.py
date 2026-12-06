@@ -16,6 +16,8 @@ service_role key so it can run wherever the site runs.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
+from zoneinfo import ZoneInfo
 import json
 import os
 import re
@@ -103,9 +105,20 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--topic", help="Filter by topic_id")
     parser.add_argument("--json", action="store_true", help="Print JSON instead of Markdown")
+    parser.add_argument("--snapshot", type=Path, help="Write dated aggregate JSON for one topic")
     args = parser.parse_args()
+    if args.snapshot and args.topic not in known_topics():
+        parser.error("--snapshot requires a registered --topic")
 
     load_dotenv(ROOT / ".env")
+    if args.snapshot:
+        snapshot = {
+            "topic_id": args.topic,
+            "as_of": datetime.now(ZoneInfo("Asia/Tokyo")).date().isoformat(),
+            "counts": fetch_counts(args.topic),
+        }
+        args.snapshot.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return 0
     summary = fetch_votes(args.topic)
     if args.json:
         print(json.dumps(summary, ensure_ascii=False, indent=2))
