@@ -761,6 +761,41 @@ body.consumption-tax-layout .panel-title h2,body.consumption-tax-layout .article
 }
 .cap-planet #planet-block #modes strong{white-space:nowrap}
 
+#tax-vote-comparison {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 16px;
+}
+#tax-vote-comparison :is(h3, h4, h5, p) { margin: 0 0 8px; }
+#tax-vote-comparison h4 { margin-top: 20px; }
+#tax-vote-comparison :is(p, small) { font-size: .88rem; }
+.tax-vote-metric {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  margin: 12px 0;
+}
+.tax-vote-metric :is(meter, small) { grid-column: 1 / -1; }
+.tax-vote-metric meter { width: 100%; height: 14px; accent-color: var(--accent); }
+.tax-vote-metric meter::-webkit-meter-optimum-value { background: var(--accent); }
+.tax-vote-reasons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+.tax-vote-reason {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--tax-stance);
+  border-radius: 8px;
+  padding: 12px;
+}
+.tax-vote-links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto; }
+.tax-vote-links a { text-decoration: underline; }
+
 /* TREND_CARD_START */
 .update-dashboard{padding:18px min(4vw,40px) 34px;background:var(--bg)}
 .trend-card{max-width:1180px;margin:18px auto 0;padding:26px 28px;border:1px solid #d9e2ef;border-radius:20px;background:#fff;box-shadow:0 16px 40px rgba(18,35,64,.09);color:var(--ink)}
@@ -2635,7 +2670,268 @@ SNS上の意見の推移（2026年12月2日時点）。世論調査ではあり�
 <div id="vote-step1"><p class="vote-step-label"><span class="step-num">1</span>あなたが最も気になる論点をタップ <span style="font-size:12px;font-weight:400;color:var(--muted)">（全2問）</span></p><div id="vote-issue-btns" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;max-width:900px;"></div></div>
 <div id="vote-step2" style="display:none;margin-top:4px;"><p class="vote-step-label"><span class="step-num">2</span>消費税減税への立場は？ <small class="vote-step2-helper">選ぶと結果を表示します</small></p><div id="vote-stance-btns" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;"></div></div>
 <p class="vote-storage-note" style="font-size:11px;color:var(--muted);margin:10px 0 0;">※ サイト参加者の集計であり、世論調査ではありません。回答と、24時間の重複防止用に一方向変換した接続元情報をサーバーに保存します。</p>
-<div id="vote-result" style="display:none;margin-top:20px;"><div style="background:var(--accent-soft);border-radius:10px;padding:16px;margin-bottom:16px;"><div id="vote-position-label" style="font-weight:900;font-size:16px;color:var(--accent);margin-bottom:6px;"></div><div id="vote-position-text" style="font-size:12px;color:var(--muted);"></div></div><a href="#" id="share-x" rel="noopener" style="display:inline-flex;margin-top:4px;padding:8px 16px;border-radius:8px;background:#000;color:#fff;text-decoration:none;font-weight:800;" target="_blank">Xでシェア</a><button id="vote-redo-btn" style="margin-left:8px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:800;" type="button">投票をやり直す</button></div></section>
+<div id="vote-result" style="display:none;margin-top:20px;"><div style="background:var(--accent-soft);border-radius:10px;padding:16px;margin-bottom:16px;"><div id="vote-position-label" style="font-weight:900;font-size:16px;color:var(--accent);margin-bottom:6px;"></div><div id="vote-position-text" style="font-size:12px;color:var(--muted);"></div></div><a href="#" id="share-x" rel="noopener" style="display:inline-flex;margin-top:4px;padding:8px 16px;border-radius:8px;background:#000;color:#fff;text-decoration:none;font-weight:800;" target="_blank">Xでシェア</a><button id="vote-redo-btn" style="margin-left:8px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:800;" type="button">投票をやり直す</button>
+<section aria-labelledby="tax-vote-comparison-title" hidden="" id="tax-vote-comparison">
+<h3 id="tax-vote-comparison-title" tabindex="-1"></h3>
+<div class="tax-vote-metric">
+<span>このサイトで同じ論点を選んだ人</span>
+<strong data-tax-vote-value=""></strong>
+<meter aria-hidden="true" hidden="" max="100" min="0" value="0"></meter>
+<small>サイト投票 8件（2026年12月6日時点の集計）</small>
+</div>
+<p data-tax-vote-notice=""></p>
+<div data-tax-vote-details=""></div>
+<p>サイト投票は来訪者の任意回答、SNSは収集した公開投稿の分類で、どちらも世論調査ではありません。</p>
+</section>
+<div data-opinion-count="7995" data-vote-count="8" id="tax-vote-templates">
+<template id="tax-vote-consumption-tax-cut-political-trust">
+<div class="tax-vote-metric" data-tax-vote-site="3" data-tax-vote-sns="2399">
+<span>SNSでその論点を語った投稿</span>
+<strong data-tax-vote-value=""></strong>
+<meter aria-hidden="true" hidden="" max="100" min="0" value="0"></meter>
+<small>意見投稿 7,995件・2026年7月28日〜2026年12月2日</small>
+</div>
+<h4>この論点で、立場ごとに一番多く挙がった理由</h4>
+<p>この論点の理由の集計は未公開です</p>
+</template>
+<template id="tax-vote-consumption-tax-cut-effect">
+<div class="tax-vote-metric" data-tax-vote-site="2" data-tax-vote-sns="1418">
+<span>SNSでその論点を語った投稿</span>
+<strong data-tax-vote-value=""></strong>
+<meter aria-hidden="true" hidden="" max="100" min="0" value="0"></meter>
+<small>意見投稿 7,995件・2026年7月28日〜2026年12月2日</small>
+</div>
+<h4>この論点で、立場ごとに一番多く挙がった理由</h4>
+<p>理由の件数が多い順に表示します。同数の場合は立場IDの順です。</p><ul class="tax-vote-reasons">
+<li class="tax-vote-reason" style="--tax-stance:#7D5BA6">
+<h5>減税反対・慎重</h5>
+<p>効果なし・逆効果や財源懸念 <span class="tax-reason-count">578件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/takuyasan_0307/status/2078001157067407606" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-cautious" href="#issue-consumption-tax-cut-effect">論点の節を読む</a>
+</div>
+</li>
+<li class="tax-vote-reason" style="--tax-stance:#2F8F83">
+<h5>減税推進</h5>
+<p>効果あり・生活支援につながる <span class="tax-reason-count">326件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/DXrUalvupnIEs2Z/status/2080983066286461049" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-support" href="#issue-consumption-tax-cut-effect">論点の節を読む</a>
+</div>
+</li>
+<li class="tax-vote-reason" style="--tax-stance:#D9A520">
+<h5>条件付き賛成・政府案に不満</h5>
+<p>限定的・他政策や広範囲減税が有効 <span class="tax-reason-count">84件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/uD3qSzcVb68iuPj/status/2081888581698875396" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-conditional" href="#issue-consumption-tax-cut-effect">論点の節を読む</a>
+</div>
+</li>
+<li class="tax-vote-reason" style="--tax-stance:#8B9199">
+<h5>中立・情報</h5>
+<p>中立・論点整理や情報提供 <span class="tax-reason-count">69件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/JayHals3/status/2082002679203856665" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-neutral" href="#issue-consumption-tax-cut-effect">論点の節を読む</a>
+</div>
+</li></ul>
+</template>
+<template id="tax-vote-consumption-tax-cut-scope">
+<div class="tax-vote-metric" data-tax-vote-site="1" data-tax-vote-sns="1753">
+<span>SNSでその論点を語った投稿</span>
+<strong data-tax-vote-value=""></strong>
+<meter aria-hidden="true" hidden="" max="100" min="0" value="0"></meter>
+<small>意見投稿 7,995件・2026年7月28日〜2026年12月2日</small>
+</div>
+<h4>この論点で、立場ごとに一番多く挙がった理由</h4>
+<p>理由の件数が多い順に表示します。同数の場合は立場IDの順です。</p><ul class="tax-vote-reasons">
+<li class="tax-vote-reason" style="--tax-stance:#2F8F83">
+<h5>減税推進</h5>
+<p>一律減税または廃止を主張（食料品だけでは不十分） <span class="tax-reason-count">533件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/MNgepe/status/2073343180687475073" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-support" href="#issue-consumption-tax-cut-scope">論点の節を読む</a>
+</div>
+</li>
+<li class="tax-vote-reason" style="--tax-stance:#D9A520">
+<h5>条件付き賛成・政府案に不満</h5>
+<p>一律減税または廃止を主張（食料品だけでは不十分） <span class="tax-reason-count">391件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/Narodovlastiye/status/2012784442427970033" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-conditional" href="#issue-consumption-tax-cut-scope">論点の節を読む</a>
+</div>
+</li>
+<li class="tax-vote-reason" style="--tax-stance:#7D5BA6">
+<h5>減税反対・慎重</h5>
+<p>財源・社会保障削減への懸念・財政面 <span class="tax-reason-count">27件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/kazusanoumi/status/2081688507286966562" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-cautious" href="#issue-consumption-tax-cut-scope">論点の節を読む</a>
+</div>
+</li>
+<li class="tax-vote-reason" style="--tax-stance:#8B9199">
+<h5>中立・情報</h5>
+<p>時限・1%残しに不満・恒久化を求める <span class="tax-reason-count">6件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/kuma56/status/2084224278002831439" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-neutral" href="#issue-consumption-tax-cut-scope">論点の節を読む</a>
+</div>
+</li></ul>
+</template>
+<template id="tax-vote-consumption-tax-cut-finance-welfare">
+<div class="tax-vote-metric" data-tax-vote-site="0" data-tax-vote-sns="1190">
+<span>SNSでその論点を語った投稿</span>
+<strong data-tax-vote-value=""></strong>
+<meter aria-hidden="true" hidden="" max="100" min="0" value="0"></meter>
+<small>意見投稿 7,995件・2026年7月28日〜2026年12月2日</small>
+</div>
+<h4>この論点で、立場ごとに一番多く挙がった理由</h4>
+<p>この論点の理由の集計は未公開です</p>
+</template>
+<template id="tax-vote-consumption-tax-cut-alternatives">
+<div class="tax-vote-metric" data-tax-vote-site="2" data-tax-vote-sns="751">
+<span>SNSでその論点を語った投稿</span>
+<strong data-tax-vote-value=""></strong>
+<meter aria-hidden="true" hidden="" max="100" min="0" value="0"></meter>
+<small>意見投稿 7,995件・2026年7月28日〜2026年12月2日</small>
+</div>
+<h4>この論点で、立場ごとに一番多く挙がった理由</h4>
+<p>理由の件数が多い順に表示します。同数の場合は立場IDの順です。</p><ul class="tax-vote-reasons">
+<li class="tax-vote-reason" style="--tax-stance:#7D5BA6">
+<h5>減税反対・慎重</h5>
+<p>給付・所得連動給付の方が即効性・効果がある <span class="tax-reason-count">186件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/norioTenya/status/2080567094341747059" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-cautious" href="#issue-consumption-tax-cut-alternatives">論点の節を読む</a>
+</div>
+</li>
+<li class="tax-vote-reason" style="--tax-stance:#2F8F83">
+<h5>減税推進</h5>
+<p>減税の方がシンプルで経済効果が高い <span class="tax-reason-count">133件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/HOSHUNOHOSHI/status/2081992480044830899" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-support" href="#issue-consumption-tax-cut-alternatives">論点の節を読む</a>
+</div>
+</li>
+<li class="tax-vote-reason" style="--tax-stance:#D9A520">
+<h5>条件付き賛成・政府案に不満</h5>
+<p>政府案に不満・恒久や一律の減税を求める <span class="tax-reason-count">72件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/depression1203/status/2081680202883887400" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-conditional" href="#issue-consumption-tax-cut-alternatives">論点の節を読む</a>
+</div>
+</li>
+<li class="tax-vote-reason" style="--tax-stance:#8B9199">
+<h5>中立・情報</h5>
+<p>中立・制度設計や比較分析の情報提供 <span class="tax-reason-count">55件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/NNS3003/status/2084243785408790971" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-neutral" href="#issue-consumption-tax-cut-alternatives">論点の節を読む</a>
+</div>
+</li></ul>
+</template>
+<template id="tax-vote-consumption-tax-cut-business-burden">
+<div class="tax-vote-metric" data-tax-vote-site="0" data-tax-vote-sns="317">
+<span>SNSでその論点を語った投稿</span>
+<strong data-tax-vote-value=""></strong>
+<meter aria-hidden="true" hidden="" max="100" min="0" value="0"></meter>
+<small>意見投稿 7,995件・2026年7月28日〜2026年12月2日</small>
+</div>
+<h4>この論点で、立場ごとに一番多く挙がった理由</h4>
+<p>理由の件数が多い順に表示します。同数の場合は立場IDの順です。</p><ul class="tax-vote-reasons">
+<li class="tax-vote-reason" style="--tax-stance:#2F8F83">
+<h5>減税推進</h5>
+<p>レジ改修はすぐできる、言い訳だという反論 <span class="tax-reason-count">78件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/K10121875/status/2081910096771400086" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-support" href="#issue-consumption-tax-cut-business-burden">論点の節を読む</a>
+</div>
+</li>
+<li class="tax-vote-reason" style="--tax-stance:#7D5BA6">
+<h5>減税反対・慎重</h5>
+<p>レジ改修など現場の負担が大きい <span class="tax-reason-count">54件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/Boukansha8/status/2081628923780272392" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-cautious" href="#issue-consumption-tax-cut-business-burden">論点の節を読む</a>
+</div>
+</li>
+<li class="tax-vote-reason" style="--tax-stance:#8B9199">
+<h5>中立・情報</h5>
+<p>中立・素朴な疑問や事実確認 <span class="tax-reason-count">31件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/maruiotoko/status/2082020916998140375" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-neutral" href="#issue-consumption-tax-cut-business-burden">論点の節を読む</a>
+</div>
+</li>
+<li class="tax-vote-reason" style="--tax-stance:#D9A520">
+<h5>条件付き賛成・政府案に不満</h5>
+<p>減税には賛成だが政府案の手法に不満 <span class="tax-reason-count">17件</span></p>
+<div class="tax-vote-links">
+<a href="https://x.com/hitoiki_memo/status/2083494917599572163" rel="noopener" target="_blank">代表投稿を読む</a>
+<a data-tax-vote-stance="consumption-tax-cut-conditional" href="#issue-consumption-tax-cut-business-burden">論点の節を読む</a>
+</div>
+</li></ul>
+</template>
+<template id="tax-vote-consumption-tax-cut-other">
+<div class="tax-vote-metric" data-tax-vote-site="0" data-tax-vote-sns="167">
+<span>SNSでその論点を語った投稿</span>
+<strong data-tax-vote-value=""></strong>
+<meter aria-hidden="true" hidden="" max="100" min="0" value="0"></meter>
+<small>意見投稿 7,995件・2026年7月28日〜2026年12月2日</small>
+</div>
+<h4>この論点で、立場ごとに一番多く挙がった理由</h4>
+<p>この論点の理由の集計は未公開です</p>
+</template>
+</div></div></section>
+<script>(() => {
+  const panel = document.getElementById('tax-vote-comparison');
+  const templates = document.getElementById('tax-vote-templates');
+  const details = panel.querySelector('[data-tax-vote-details]');
+  const number = new Intl.NumberFormat('ja-JP');
+  let issueId;
+
+  function track(event, fields = {}) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', event, {
+        topic_id: 'consumption-tax-cut', issue_id: issueId, ...fields
+      });
+    }
+  }
+
+  function metric(row, count, total, showPercent) {
+    const bar = row.querySelector('meter');
+    bar.hidden = !showPercent;
+    if (showPercent) bar.value = 100 * count / total;
+    row.querySelector('[data-tax-vote-value]').textContent = showPercent
+      ? number.format(Math.round(bar.value * 10) / 10) + '%'
+      : number.format(count) + '件';
+  }
+
+  document.addEventListener('tax-vote:result', ({detail: {issue, focus}}) => {
+    issueId = issue.id;
+    const template = document.getElementById('tax-vote-' + issueId);
+    details.replaceChildren(template.content.cloneNode(true));
+    const title = panel.querySelector('h3');
+    title.textContent = '選んだ論点「' + issue.k + '」';
+    const site = panel.querySelector('.tax-vote-metric');
+    const sns = details.querySelector('[data-tax-vote-sns]');
+    const total = Number(templates.dataset.voteCount);
+    const showPercent = total >= 30;
+    metric(site, Number(sns.dataset.taxVoteSite), total, showPercent);
+    metric(sns, Number(sns.dataset.taxVoteSns), Number(templates.dataset.opinionCount), showPercent);
+    panel.querySelector('[data-tax-vote-notice]').textContent = showPercent
+      ? '' : 'まだ投票が少ないため、件数のみ表示';
+    panel.hidden = false;
+    if (focus) title.focus();
+    track('vote_comparison_view');
+  });
+
+  panel.addEventListener('click', event => {
+    const link = event.target.closest('[data-tax-vote-stance]');
+    if (link) track('vote_reason_link_click', {stance_id: link.dataset.taxVoteStance});
+  });
+})();
+</script>
 <script>
 (function(){
   var TOPIC='consumption-tax-cut-issue-stance-v1';
@@ -2665,7 +2961,9 @@ SNS上の意見の推移（2026年12月2日時点）。世論調査ではあり�
     document.getElementById('vote-position-text').textContent=issue.desc;
     var text='消費税減税、私が最も気になる論点は「'+issue.k+'」。'+stance.k+'の立場です。';
     document.getElementById('share-x').href='https://x.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent('https://sns-reaction-map.jp/consumption-tax-cut-reaction-map.html');
-    if(focus){var heading=document.getElementById('vote-position-label');heading.tabIndex=-1;heading.focus();}
+    if(document.getElementById('tax-vote-comparison')){
+      document.dispatchEvent(new CustomEvent('tax-vote:result',{detail:{issue:issue,focus:focus}}));
+    }else if(focus){var heading=document.getElementById('vote-position-label');heading.tabIndex=-1;heading.focus();}
   }
   VOTE_ISSUES.forEach(function(issue){
     var button=document.createElement('button');button.type='button';button.className='vote-issue-btn';button.dataset.voteIssue=issue.id;

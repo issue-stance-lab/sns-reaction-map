@@ -262,7 +262,7 @@ def _faq_json_ld(soup: BeautifulSoup) -> str:
             + "\n</script>\n<!-- FAQ_JSON_LD_END -->")
 
 
-def _vote_section(src: BeautifulSoup) -> str:
+def _vote_section(src: BeautifulSoup, data: dict, root: Path) -> str:
     section = _one(src, "#vote-section", "投票")
     if section.get("data-vote-topic") != VOTE_TOPIC:
         raise ValueError(f"投票の topic_id が想定と違います: {section.get('data-vote-topic')}")
@@ -277,7 +277,11 @@ def _vote_section(src: BeautifulSoup) -> str:
     code = code.replace(VOTE_STORAGE, "var STORAGE_KEY=window.SNS_REDESIGN_PRODUCTION?'sns_vote_'+TOPIC+'_my':'sns_vote_'+TOPIC+'_my_preview';")
     section = BeautifulSoup(str(section), "html.parser").section
     section["class"] = ["cap-band", "cap-vote"]
-    return str(section) + "\n<script>" + code + "</script>"
+    from consumption_tax_vote_comparison import render
+    comparison = BeautifulSoup(render(data, root), "html.parser")
+    section.select_one("#vote-result").append(comparison)
+    comparison_js = (root / ASSETS / "vote-comparison.js").read_text(encoding="utf-8")
+    return str(section) + "\n<script>" + comparison_js + "</script>\n<script>" + code + "</script>"
 
 
 def _band(src: BeautifulSoup, selector: str, what: str, cls: str) -> BeautifulSoup:
@@ -645,7 +649,7 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str
         page += '<p class="cap-preview">公開前の確認用ページ（投票は送信されません）</p>\n'
     page += _header() + "\n<main>\n"
     page += (body_html[:background_at] + _trend_band(trend, panels, compact) + "\n"
-             + _vote_section(src) + "\n" + body_html[background_at:])
+             + _vote_section(src, d, root) + "\n" + body_html[background_at:])
     # 作り方と詳細データは、部活動・生成AI・憲法・高齢者・あだ名・辺野古と同じく1つの折りたたみに入れる
     page += (f'<details class="cap-band cap-fold cap-method" id="cap-method"><summary>{escape(compact["method_fold"])}</summary>'
              '<div class="cap-trust">' + trust + "</div>\n" + _detail(src, d) + "</details>\n")

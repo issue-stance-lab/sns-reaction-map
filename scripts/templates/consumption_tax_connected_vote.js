@@ -17,7 +17,9 @@
     document.getElementById('vote-position-text').textContent=issue.desc;
     var text='消費税減税、私が最も気になる論点は「'+issue.k+'」。'+stance.k+'の立場です。';
     document.getElementById('share-x').href='https://x.com/intent/tweet?text='+encodeURIComponent(text)+'&url='+encodeURIComponent('https://sns-reaction-map.jp/consumption-tax-cut-reaction-map.html');
-    if(focus){var heading=document.getElementById('vote-position-label');heading.tabIndex=-1;heading.focus();}
+    if(document.getElementById('tax-vote-comparison')){
+      document.dispatchEvent(new CustomEvent('tax-vote:result',{detail:{issue:issue,focus:focus}}));
+    }else if(focus){var heading=document.getElementById('vote-position-label');heading.tabIndex=-1;heading.focus();}
   }
   VOTE_ISSUES.forEach(function(issue){
     var button=document.createElement('button');button.type='button';button.className='vote-issue-btn';button.dataset.voteIssue=issue.id;
