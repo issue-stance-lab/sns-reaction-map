@@ -1,0 +1,690 @@
+{
+  "schema_version": 1,
+  "topic": "elderly-license-revocation",
+  "baseline_sha256": "c04b90e2dbf6a603fe4acb0e4a91741965bafb395a6dd2c1c2563610d4f46031",
+  "candidate_sha256": "2358567ed921ccc6dfe7ea6824ec434b38ad631527768a81e0504412283cfe24",
+  "wave": {
+    "047ec1773f959cca296528c897fbeb13285063f7b3d1a859b7a6c208251a948e": "dba747e3741baad97a6eaf2a97e6ed5b40d42374794841c5f51947211a82bd87",
+    "a3dc2cc09f307f5f7e50a9c41bb42819ce1ec1dc8b8d4a75acf40a71080997db": "c92bb5a858e4145be70b924b07b4a3ff699c4bc26ef7a59e75c2b1d619ac3eec",
+    "d10391cd8d142b8186783a168689aef42f8be79c8b8f1fdfd28d95d938bd5056": "84e11cae3cbb4dae4d3fe667c5336516c77f4af0d98f2495b1aa9cc78b05dc0a",
+    "0b0604fc15f957dc22777393309b2e54897db403e24827261b398f629d902063": "0f5c67b3f98ffe972dcf1cc35e8b0d866dd7ef0cfe37a0ea4ef7d27c17aea88e",
+    "b122c2f7e85516c36b357730e20a8f46c71d9f9f205d7c5f2c142272e94f580c": "f939d07b4382df4c5fd009c4fdc048ac8105aef6d2e83dee9b329b22c7affcd3",
+    "43d87ec96fc8b9f197bf223ea2a14aa7babbb64af030e4559bde6e7d270bee63": "838b0fc1a1dceb37df7ec19e23eee0d0a5842498f8c74fd8b7c05408dd8b4084",
+    "a8d7dff415959eb9c4e16d52067cf1bd0531463b010b3d9b1940b76e03eb93ec": "5e25b0781830e807e3faa2f67b0c2dbfbda43c0258a39be9ae0834c99e308ddd",
+    "d21f0a4009adcab8c1c9fc0fa46806cb94090bce0d0f6594c433040e2cc5fd68": "42d177b595cd655790ec438b4b2a1442dd564741e753f5102c6346aa60ca88c6",
+    "c60fc3bc7477f1466368cbf04cd488d5dabf73b2df335ac442f2023d5c2da045": "4098a8bfe796eb4600ed39a85e20de457ab4d84774728cd4cab2ca8249aabc90",
+    "e988f3e678ffadb194badc1dbe9c2d0f5441fe9bfafed5446f0cbf1a7585f58a": "e70fe93b7fc14e1ba2e63753e50559bf0ec14b6b11ced2adec1bbd7e6537a1a1",
+    "3b44d524d8ae3addc4cd18e67ef2483c8163b8e0ba181ad22def8acecc8f3588": "1bb4cd57aff1e54d65bc7761f603e866011f6021bc94597ef520bea602015981",
+    "dcd30df41bea445694dbedafc4a16ed8b30720ae1a569f997cfd9bbb477a66c9": "3aee1db78b5585efcbabf9aa0d99ddd50a783984654ccbbc25ca1ff4be0d969b",
+    "2c953a55ecf39fb583879c0688d4977eb86d7cb6a6b94b650cb478033a5152e0": "38286862f02ba49ab3097ff6b828f04ef5def22aded1a9375823d3a5370b7b4f",
+    "6f231bf065aa4f176788f8df0248037273b2e0aba2fb6edd0d59ee9ad2cb6be3": "a515a5d7deb0ad2aaa386da959313f451282d7f62c5779e34a36f54bcebda74c",
+    "b72e336d91f6b45ffd066bbed7097bc4edec3654f3239195e121aa8d76430867": "e50f07c1b7c0e95c58c66a5f07ad444b1707446a410822733319db8d3049b73c",
+    "90a4d7ea62ebf02347b6c94104ee1c9155816b97024349347efc85e752314e49": "6030fa323f84dc4b7d8efd0a9bcc9c89bbdf59a382f101ed12197a3029433ee0",
+    "963dff04333dc0a41709584226620a215e06823527861916f152fd2d99744f93": "50b49e08aa38a66eee3836f267efad673a80309188b585b7f35339a780a4aa29",
+    "ab4284301d9dffc56d9bbe0952e777efb0841cd24c9ab6771e7e43a7ac02fda2": "8b3245cd8ba6d98d1374f9fbd5956c1b58bba3b25e8c6e0d8c6ea5637c5d293c",
+    "f2c8c10b0df14b21271153c6857041158af32e1313f6c69731176da6ebe01971": "e4faf77f66de6bbca09c2eb4034f70e2c77dcafe8095d74ae8ed1787cccc8020",
+    "cbec02212686e7f0ff387df29d39a54d8cf4803e9be99b347c3a55aa6361dd34": "44359c2085ed28ebb596034c760387c117ed482128df862d3559b9f85f2319b1",
+    "dc8d61fa5938d50a54593bb0d9c64d54df36f9387d9ac134bddbe8355d4b63e7": "da4e5eb1f558b612d8473162d1b0a34e2886d2a9f236d7b0a85ceefc50d48278",
+    "ac14ade2172557061fd8b1533c84005f469e5f688e130324682857527bc292f4": "c751155457245f9629190db5802a01c5dfd596436e0beb0de8fdef0e307375c0",
+    "7f26c85343c26cecf477d860923aee3bcfcc7274c093e00398b4c618bb05bfe0": "09c5526d79377b7b106cd1ea0b6b4eabde0d2fa358694aa9aeae9c3bce5e26c8",
+    "19ec1c5d2246b1dfb03c377a0310e4c0faa074e03393f3fe257596541f336b99": "e4f8f044f6664b35affd1ad3515a7a23dfdd6baf4b0f1a3ccd27350ec0a1df9a",
+    "186de9d0f98ef6a06bcabaee22c59adce68f061ce9ee5ea12e8e44e1ac8511e9": "bcfaddb02d69852fefcd862b4765fb2f45b8a545a4a9c5882f57c06f22240293",
+    "3ddc07230131d884ee64ff16565d5760be0fd9462d350b27fa2bfc63a2eb2f96": "34861b7a779b4926799ffabf278f183db400f27522943643358af91cdeff300b",
+    "87078a9216b700b91e2203b67ada69935c38152612b25e7eefbd00b00ac2a655": "7966d0c34e391b3dc19cc3560d12e9f0e2f7446bd3763439536120907f5615f1",
+    "8b3544dcc7b9e5a1ccf3be73f5461734f9b2ba3fde360473c987183fbd04fc31": "65c8db03fce1b8e3aa916e5ca49d8acec7d87338cd8ae6ec1a884b2d8919b9c4",
+    "a2305df874667d27d7c18f9a5be6bc885ec25b18a3f672fecaae750e498ec681": "ed14dc64b788beba37df367c1346253fa6d9c05fef927569b3008825cb2311d8",
+    "3f33cfdc9a705534f0c17f5758f907a43db5b928e373e6bc43682d8a2bf3d35c": "ee44d21b17a10ffa438ba023adbc42081dd76524a415ffb8d7fbabac25ca14cb",
+    "096a0de1cc169e8565efdd74508f677c5bedd4493f7b0828c745f69863d663c4": "efa17e089b7494ac6a6400f7b3ec5ebb6a01dc3fdd8b2cf3218392644a8dc993",
+    "9cb56c2b89c1746bf6abe361764b23b799238bd9f912b22c404985bc2f182ac0": "6a144847b9f036a2e5687de01e2b331fc6b38e47b321a24a67828737fd7dac77",
+    "917d23c9111cad68f06e7185f6cd9e06204ea964370a977f6961601adbd5382d": "b36e90158bc1725a89fb5487229c3131bb662ec930519981ea603c305881d20c",
+    "6b1088f2790c53b30feeee1ebcfc94ad79b77ea21fb2e130f9889ab35884b39c": "2732571d5c5b880918255777862262fa9d2375d9bf0fff9ad434308698b1c53d",
+    "8e318e6b3de71f8c5e30233b22ad37cfd95289e8118fd4c841e085f4d9a5ddf6": "5697e9532bd880ce7983424837578bedd13b25ed27dbd789cb3c7b7bf868abc1",
+    "681a626baab1bc2b468db6ebac70b7bff657451602936f092801a9ddd9639acb": "247bd9739c4e005570fa222800ce6e1f8cfdc82afd983af0a73972433d8ec32f",
+    "dd30562ca8543efb1829451c76a71d0fc0f664156ec378cff22e3082b6653c29": "4382abfed53b00fcc491411066647f7c550aa8a7ab35eed39788d24205ff6fb0",
+    "235abce60bc9167ce3b767dea84b3931f906c15749abd061e57c3c5331e60bed": "fa74fd7fce473580ad69d4ba8af973da18be6f72a1b90fd8a9f6249af4f468ad",
+    "a28ba359741eb7f0e6511402e31363a47d5542df352b6e287aa33b97a4f9baed": "f4dbafd890831f46dd99be89f624b2c7b634255770abea17f64dfa9e970442ec",
+    "d5ce2932b3726de691029a5aeb47e6d57c0370b7a8074b7e7d2c2ba7911cf9bc": "44d968a2a6fe87269b4f7cfa4a431ac33549600d3c2701671a4863732a4bab63"
+  },
+  "records": [
+    {
+      "post_key": "047ec1773f959cca296528c897fbeb13285063f7b3d1a859b7a6c208251a948e",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "dba747e3741baad97a6eaf2a97e6ed5b40d42374794841c5f51947211a82bd87",
+        "reason_sha256": "7670a4e6af3e37f3eac31b287f1ba18db4ce5f534787d0d926cefdfce0ed1166",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "096a0de1cc169e8565efdd74508f677c5bedd4493f7b0828c745f69863d663c4",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "efa17e089b7494ac6a6400f7b3ec5ebb6a01dc3fdd8b2cf3218392644a8dc993",
+        "reason_sha256": "c16b47bffb54a942327a6e20100410236ab5664692fd726da610f7dd73407bc6",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "B"
+      }
+    },
+    {
+      "post_key": "0b0604fc15f957dc22777393309b2e54897db403e24827261b398f629d902063",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "0f5c67b3f98ffe972dcf1cc35e8b0d866dd7ef0cfe37a0ea4ef7d27c17aea88e",
+        "reason_sha256": "8036e2580f23f352ddb181ff239631234cf69816e50a50acd1ab8f88b247918a",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "B"
+      }
+    },
+    {
+      "post_key": "186de9d0f98ef6a06bcabaee22c59adce68f061ce9ee5ea12e8e44e1ac8511e9",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "bcfaddb02d69852fefcd862b4765fb2f45b8a545a4a9c5882f57c06f22240293",
+        "reason_sha256": "0b40bc5368b2bbf9ae82584d557fbbd377d300bda1e412e296fb89ab1b1231d0",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "19ec1c5d2246b1dfb03c377a0310e4c0faa074e03393f3fe257596541f336b99",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "e4f8f044f6664b35affd1ad3515a7a23dfdd6baf4b0f1a3ccd27350ec0a1df9a",
+        "reason_sha256": "4678a2661737002a61574ba7bff4a9109d9bc3ad8d7a7420ecf0eea9b362d48b",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "opinion"
+      }
+    },
+    {
+      "post_key": "235abce60bc9167ce3b767dea84b3931f906c15749abd061e57c3c5331e60bed",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "fa74fd7fce473580ad69d4ba8af973da18be6f72a1b90fd8a9f6249af4f468ad",
+        "reason_sha256": "3d5ea96156a0a539c18f6bef0ec92c4884c9d596ce89e25a161df43709b81f81",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "C"
+      }
+    },
+    {
+      "post_key": "2c953a55ecf39fb583879c0688d4977eb86d7cb6a6b94b650cb478033a5152e0",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "38286862f02ba49ab3097ff6b828f04ef5def22aded1a9375823d3a5370b7b4f",
+        "reason_sha256": "7059f5e4d045483827dae76d21aa34a3a231ca6ea45f116416edc61264eeaccb",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "3b44d524d8ae3addc4cd18e67ef2483c8163b8e0ba181ad22def8acecc8f3588",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "1bb4cd57aff1e54d65bc7761f603e866011f6021bc94597ef520bea602015981",
+        "reason_sha256": "479ca47b84e2fb4d79f5077e50a3ef508e9ce8782d46b441c619a78cf2182a7a",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "3ddc07230131d884ee64ff16565d5760be0fd9462d350b27fa2bfc63a2eb2f96",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "34861b7a779b4926799ffabf278f183db400f27522943643358af91cdeff300b",
+        "reason_sha256": "78ffcfa0bc6cbe2b2681f9f44911371e643e33b305d328fced620e6564cb43c1",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "3f33cfdc9a705534f0c17f5758f907a43db5b928e373e6bc43682d8a2bf3d35c",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "ee44d21b17a10ffa438ba023adbc42081dd76524a415ffb8d7fbabac25ca14cb",
+        "reason_sha256": "b93d8f907fe177640a804e7bac4ab99067b0627c8f264de99fdf4eb7549e1872",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "43d87ec96fc8b9f197bf223ea2a14aa7babbb64af030e4559bde6e7d270bee63",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "838b0fc1a1dceb37df7ec19e23eee0d0a5842498f8c74fd8b7c05408dd8b4084",
+        "reason_sha256": "066733bb938f9df6635a4fecda5559b4f08de7bf8f66336d3182c6585311595e",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "B"
+      }
+    },
+    {
+      "post_key": "681a626baab1bc2b468db6ebac70b7bff657451602936f092801a9ddd9639acb",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "247bd9739c4e005570fa222800ce6e1f8cfdc82afd983af0a73972433d8ec32f",
+        "reason_sha256": "fb864f16f162493f4dabe79f8882dcd37cbe1201b9e14bfcf7c875a36ee556cf",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "C"
+      }
+    },
+    {
+      "post_key": "6b1088f2790c53b30feeee1ebcfc94ad79b77ea21fb2e130f9889ab35884b39c",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "2732571d5c5b880918255777862262fa9d2375d9bf0fff9ad434308698b1c53d",
+        "reason_sha256": "5425aa7e35c0ddfc004e9369efc4635599b070bcb1e7352076241363a34bc849",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "6f231bf065aa4f176788f8df0248037273b2e0aba2fb6edd0d59ee9ad2cb6be3",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "a515a5d7deb0ad2aaa386da959313f451282d7f62c5779e34a36f54bcebda74c",
+        "reason_sha256": "a559c25700492e71d9d9560e8c228d3898f23a94502a1b266763d9378fbf0d25",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "7f26c85343c26cecf477d860923aee3bcfcc7274c093e00398b4c618bb05bfe0",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "09c5526d79377b7b106cd1ea0b6b4eabde0d2fa358694aa9aeae9c3bce5e26c8",
+        "reason_sha256": "dea00019bd3918cfc12e3ca9a8075a76c306ab1299403205832d8d277e7251de",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "87078a9216b700b91e2203b67ada69935c38152612b25e7eefbd00b00ac2a655",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "7966d0c34e391b3dc19cc3560d12e9f0e2f7446bd3763439536120907f5615f1",
+        "reason_sha256": "6f66763965839e21ac8302ea6e067a087e894a4ec8a5d0476b1d472ecb52a7be",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "8b3544dcc7b9e5a1ccf3be73f5461734f9b2ba3fde360473c987183fbd04fc31",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "65c8db03fce1b8e3aa916e5ca49d8acec7d87338cd8ae6ec1a884b2d8919b9c4",
+        "reason_sha256": "4673677839e135bda13526a61f54ea96688e9272a70adfd1b6002695208e016a",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "8e318e6b3de71f8c5e30233b22ad37cfd95289e8118fd4c841e085f4d9a5ddf6",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "5697e9532bd880ce7983424837578bedd13b25ed27dbd789cb3c7b7bf868abc1",
+        "reason_sha256": "8f68655f9924200546761b28d90aa68dd47ef888c8904110d15b389352472bb2",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "90a4d7ea62ebf02347b6c94104ee1c9155816b97024349347efc85e752314e49",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "6030fa323f84dc4b7d8efd0a9bcc9c89bbdf59a382f101ed12197a3029433ee0",
+        "reason_sha256": "91d9f66e736c0c84c7f09c9a4dae58d2611d2b3b999761bd576544578d85d380",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "opinion"
+      }
+    },
+    {
+      "post_key": "917d23c9111cad68f06e7185f6cd9e06204ea964370a977f6961601adbd5382d",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "b36e90158bc1725a89fb5487229c3131bb662ec930519981ea603c305881d20c",
+        "reason_sha256": "0f3353a4a3b08fb22f0e4f78eae38275fe990c6b547661e53095304efc371c2e",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "A"
+      }
+    },
+    {
+      "post_key": "963dff04333dc0a41709584226620a215e06823527861916f152fd2d99744f93",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "50b49e08aa38a66eee3836f267efad673a80309188b585b7f35339a780a4aa29",
+        "reason_sha256": "2470ccd844a365582836965178651e017bf02ddd21eb6a11b0318e7cb21081af",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "9cb56c2b89c1746bf6abe361764b23b799238bd9f912b22c404985bc2f182ac0",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "6a144847b9f036a2e5687de01e2b331fc6b38e47b321a24a67828737fd7dac77",
+        "reason_sha256": "9ba6b449cf7ab13c721104932c993e97f1aba708c5d340694e808a04e0e463f3",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "a2305df874667d27d7c18f9a5be6bc885ec25b18a3f672fecaae750e498ec681",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "ed14dc64b788beba37df367c1346253fa6d9c05fef927569b3008825cb2311d8",
+        "reason_sha256": "7cebc780ceda2e648c3960aca2bc780429c009040282f9b9bde4ba44bee215ce",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "a28ba359741eb7f0e6511402e31363a47d5542df352b6e287aa33b97a4f9baed",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "f4dbafd890831f46dd99be89f624b2c7b634255770abea17f64dfa9e970442ec",
+        "reason_sha256": "df6330e62ebcfc36e5853d2a4f541e5463ec51d7c6a7dee00849e981b54b9528",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "opinion"
+      }
+    },
+    {
+      "post_key": "a3dc2cc09f307f5f7e50a9c41bb42819ce1ec1dc8b8d4a75acf40a71080997db",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "c92bb5a858e4145be70b924b07b4a3ff699c4bc26ef7a59e75c2b1d619ac3eec",
+        "reason_sha256": "d5daaa19295530d122f69b3ac4f2bba857acdf96a1f1354509ae43f2a042f237",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "B"
+      }
+    },
+    {
+      "post_key": "a8d7dff415959eb9c4e16d52067cf1bd0531463b010b3d9b1940b76e03eb93ec",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "5e25b0781830e807e3faa2f67b0c2dbfbda43c0258a39be9ae0834c99e308ddd",
+        "reason_sha256": "afb6cd02a839b22ccc1a17180357caf03892cc95286f838abefd149838a6f7cb",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "opinion"
+      }
+    },
+    {
+      "post_key": "ab4284301d9dffc56d9bbe0952e777efb0841cd24c9ab6771e7e43a7ac02fda2",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "8b3245cd8ba6d98d1374f9fbd5956c1b58bba3b25e8c6e0d8c6ea5637c5d293c",
+        "reason_sha256": "d6ddfb67b8d9d6a7ec7c32f12986bb3451919a4ac4a43124401729ef0476cbbd",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "A"
+      }
+    },
+    {
+      "post_key": "ac14ade2172557061fd8b1533c84005f469e5f688e130324682857527bc292f4",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "c751155457245f9629190db5802a01c5dfd596436e0beb0de8fdef0e307375c0",
+        "reason_sha256": "4f728e63a70088961178022014d4d1c98d4fe67683503d930aa390913825ff98",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "b122c2f7e85516c36b357730e20a8f46c71d9f9f205d7c5f2c142272e94f580c",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "f939d07b4382df4c5fd009c4fdc048ac8105aef6d2e83dee9b329b22c7affcd3",
+        "reason_sha256": "2aeb6c2816bdf468d54ed0885e370596315a5ab22adcba324cf7351d75938de3",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "b72e336d91f6b45ffd066bbed7097bc4edec3654f3239195e121aa8d76430867",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "e50f07c1b7c0e95c58c66a5f07ad444b1707446a410822733319db8d3049b73c",
+        "reason_sha256": "cb1b44388a8870d6191cd04d43205dbb94920d33f140eff6b6ee5ee393e1c101",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "c60fc3bc7477f1466368cbf04cd488d5dabf73b2df335ac442f2023d5c2da045",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "4098a8bfe796eb4600ed39a85e20de457ab4d84774728cd4cab2ca8249aabc90",
+        "reason_sha256": "4cb0ab99a4c75ba9b856c8777d4bfaba53c9ac7c20910c4ba37cb5e0a4185e33",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "opinion"
+      }
+    },
+    {
+      "post_key": "cbec02212686e7f0ff387df29d39a54d8cf4803e9be99b347c3a55aa6361dd34",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "44359c2085ed28ebb596034c760387c117ed482128df862d3559b9f85f2319b1",
+        "reason_sha256": "660d11e436138ec9021d5287b905294a252f55fa59f4a10770de021db7aba0be",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "D"
+      }
+    },
+    {
+      "post_key": "d10391cd8d142b8186783a168689aef42f8be79c8b8f1fdfd28d95d938bd5056",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "84e11cae3cbb4dae4d3fe667c5336516c77f4af0d98f2495b1aa9cc78b05dc0a",
+        "reason_sha256": "1f5433bafe63be043e10d27ac681d72be7df9df6a2b812c174355ce9212550e0",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "F"
+      }
+    },
+    {
+      "post_key": "d21f0a4009adcab8c1c9fc0fa46806cb94090bce0d0f6594c433040e2cc5fd68",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "42d177b595cd655790ec438b4b2a1442dd564741e753f5102c6346aa60ca88c6",
+        "reason_sha256": "e6496beb76577d5d3191c6f6aaff7fe9da62e20652809b158f92448a650fe442",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "H"
+      }
+    },
+    {
+      "post_key": "d5ce2932b3726de691029a5aeb47e6d57c0370b7a8074b7e7d2c2ba7911cf9bc",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "44d968a2a6fe87269b4f7cfa4a431ac33549600d3c2701671a4863732a4bab63",
+        "reason_sha256": "5228bafebe04beb3537f548153433f365593fa872a3ca9fe7f83e8a5c6412eb6",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "opinion"
+      }
+    },
+    {
+      "post_key": "dc8d61fa5938d50a54593bb0d9c64d54df36f9387d9ac134bddbe8355d4b63e7",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "da4e5eb1f558b612d8473162d1b0a34e2886d2a9f236d7b0a85ceefc50d48278",
+        "reason_sha256": "24f562e24b8c6b5f970bdc38242c4c5edffa8edbe7d587f70620185d6883a064",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "opinion"
+      }
+    },
+    {
+      "post_key": "dcd30df41bea445694dbedafc4a16ed8b30720ae1a569f997cfd9bbb477a66c9",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "3aee1db78b5585efcbabf9aa0d99ddd50a783984654ccbbc25ca1ff4be0d969b",
+        "reason_sha256": "4eb3d5a9ba1cc3bcb6775dfe7866d9398fcecc0b3e6c405cf730fa8129850054",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "dd30562ca8543efb1829451c76a71d0fc0f664156ec378cff22e3082b6653c29",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "4382abfed53b00fcc491411066647f7c550aa8a7ab35eed39788d24205ff6fb0",
+        "reason_sha256": "6f7a9807d14d2fb8177245248ecbed0f4266d0cf48bd257aa97a230266fef430",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "C"
+      }
+    },
+    {
+      "post_key": "e988f3e678ffadb194badc1dbe9c2d0f5441fe9bfafed5446f0cbf1a7585f58a",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "e70fe93b7fc14e1ba2e63753e50559bf0ec14b6b11ced2adec1bbd7e6537a1a1",
+        "reason_sha256": "053beeb2b93b5115fea2c13e93dbcaf9972b192e3e01ec4d6ec50d83ae95d870",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "non-opinion"
+      }
+    },
+    {
+      "post_key": "f2c8c10b0df14b21271153c6857041158af32e1313f6c69731176da6ebe01971",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-06T14:01:04+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
+        "method_version": "sha256:80bdc5b0eb3325d58e7f08b01fe9186baa147c899bca1bcafa686514f8bc6522",
+        "text_sha256": "e4faf77f66de6bbca09c2eb4034f70e2c77dcafe8095d74ae8ed1787cccc8020",
+        "reason_sha256": "21282606449e75103b2f6231f8bfe1ae72f847858ef1aadbdd2189e0df285c54",
+        "source_file": "quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json",
+        "source_sha256": "6adfa45e8bdb7b886ae9d762184f4c0b5247215b0eb1235420eb7b809206a959",
+        "bucket": "F"
+      }
+    }
+  ]
+}
