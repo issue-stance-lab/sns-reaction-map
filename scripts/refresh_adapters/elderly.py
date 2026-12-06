@@ -160,10 +160,11 @@ def _apply_tide(root: Path, page: Path, previous_path: Path, previous_date: str,
         raise FileNotFoundError(f"今回更新回がありません: {current_wave}")
     base["prev_label"] = _label(previous_date)
     base["cur_label"] = _label(current_date)
-    base["sample_scopes"] = {
-        "stance": "中立・情報を除く意見",
-        "issue": "義務化・事故防止、適性検査強化、地方の足・移動権、自主返納支援のいずれかに分類した意見",
-    }
+    if current_wave.name == "reviewed-wave.json":
+        base["sample_scopes"] = {
+            "stance": "中立・情報を除く意見",
+            "issue": "義務化・事故防止、適性検査強化、地方の足・移動権、自主返納支援のいずれかに分類した意見",
+        }
     base["note"] = (
         f"{base['prev_label']}と{base['cur_label']}に、同じ検索語で免許返納をめぐる投稿を集めました。"
         "同じ投稿者の考えが変わったかどうかは、この比較からは分かりません。"
@@ -234,8 +235,12 @@ def build(root: Path, stage: Path, current_date: str) -> dict[Path, Path]:
     from scripts.elderly_layout import source_for_refresh
     current_page = source_for_refresh(root)
     check_reread_stances(root)
-    current_wave = stage / ("reviewed-wave.json" if review_records_path(root, current_date).is_file()
-                            else "classified-wave.json")
+    review_path = review_records_path(root, current_date)
+    current_wave = root / "social-samples" / "updates" / TOPIC / current_date / "classified.json"
+    if review_path.is_file():
+        review = json.loads(review_path.read_text(encoding="utf-8"))
+        if review["run_id"] == stage.name:
+            current_wave = stage / "reviewed-wave.json"
     previous_wave, previous_date = _latest_previous_wave(root, current_date)
     if previous_wave.name == "classified.json":
         # The archive contains initial labels. Use the published classifications
