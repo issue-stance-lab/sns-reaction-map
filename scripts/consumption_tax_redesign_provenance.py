@@ -173,7 +173,7 @@ def verified_selectors(source: str, root: Path) -> dict[str, str]:
     reread = _reread(root, planet, table)
     common = _strings({k: v for k, v in reading.items() if k != "issues"})
     result: dict[str, str] = {}
-    if soup.select_one("#tax-vote-comparison") is not None:
+    if soup.select_one("#tax-vote-comparison, #tax-vote-templates") is not None:
         result.update(_vote_comparison(soup, root, public, reread, id_of_label))
 
     # 冒頭の件数欄：立場の合計（公開JSONの論点×立場を足し直す）・論点別件数

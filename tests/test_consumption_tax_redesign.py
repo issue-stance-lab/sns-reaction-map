@@ -912,7 +912,19 @@ class RedesignCandidateTests(unittest.TestCase):
     def test_provenance_counts_and_detects_mismatch(self):
         from scripts.consumption_tax_count_provenance import verified_selectors
         result = verified_selectors(self.release, ROOT)
-        self.assertEqual(len(result), len(SHOWN) + 2)  # 論点の欄7つ＋冒頭の件数欄＋推移の要約の注記
+        # 論点7つ、冒頭、推移、サイト投票、立場別理由の11領域。
+        self.assertEqual(len(result), 11)
+        self.assertIn("#tax-vote-comparison", result)
+        self.assertIn("tax-vote-reason", result)
+        for selector, message in (
+            ("#tax-vote-comparison", "サイト投票の母数"),
+            (".tax-vote-reason", "立場別最多理由の件数と並び"),
+        ):
+            with self.subTest(missing=selector):
+                broken = soup_of(self.release)
+                broken.select_one(selector).decompose()
+                with self.assertRaisesRegex(ValueError, message):
+                    verified_selectors(str(broken), ROOT)
         node = self.s.select_one(f"#issue-{FIRST} li.fr-reason .fr-reason-n b")
         broken = self.release.replace(str(node), str(node).replace(node.get_text(), str(int(node.get_text().replace(",", "")) + 1)), 1)
         with self.assertRaisesRegex(ValueError, "一致しません"):
