@@ -3302,3 +3302,24 @@ items:
       消費税減税の注記4件で「意見534件」を「534件の意見」に変えた。日付、件数、検索結果は同じ。
       既存の生成器でページを再生成し、採用台帳を再同期した。窓口のクロードはこの語順の修正を承認範囲に追加した。
       最終候補の manifest_sha256 は a7b756da5cfcf6b16381b76880d383fb303f9f0a958332202842c8f7a27efd8c。
+
+  - id: approval-20261206-ai-copyright-refresh
+    department: engineering-data
+    action: website_publication
+    summary: 生成AIと著作権の12月5日収集分を単独で公開する
+    reason: 指定4件の再監査、候補44ファイルの照合、公開ファイル検査と全体テストが完了したため
+    risks:
+      - 集計はSNSの公開投稿のサンプルに基づく
+    recommendation: approve
+    evidence:
+      - ".staging/refresh/ai-copyright/20261205_085353/promotion-manifest.json"
+      - "/Volumes/M2-WorkSpace/Projects/副業/SNS反応まっぷ/調査/2026-12-05_生成AIと著作権_品質監査.md"
+    status: approved
+    requested_at: "2026-12-06"
+    decided_at: "2026-12-06"
+    decision_note: >-
+      承認者は大澤。11月26日の委任に基づき、窓口のクロードの承認指示を記録した。
+      単独テーマの manifest_sha256 は b8ed6dadb83e790e2dd004e3c9dea4d911ddfcc7e14c529d99718bd0a45033e2。
+      ファイルのSHA-256は 974a757d3c561a56e0e4606a5bb82c3ca2666ca59441beb1624b4ad823fe27bb。
+      憲法改正と皇室典範は12月10日の検索再確認まで保留し、高齢者免許返納は生成AIの公開後に別作業で更新する。
+      この3テーマの収集期限超過を今回限り許容する。
