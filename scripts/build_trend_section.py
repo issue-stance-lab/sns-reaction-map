@@ -123,7 +123,7 @@ TREND_THEMES = {
         "series_notes": {
             "stance": [
                 "2026年9月12日に、AIが賛否を判定する基準を見直しました。見直し前の回（2026年9月2日まで）は、"
-                "2026年10月6日に新しい基準で判定し直しました。賛否は、すべての回を同じ基準・同じAIで判定しています。",
+                "2026年10月6日に新しい基準で判定し直しました。12月6日の回は、同じ基準でCodexが投稿ごとに判定しました。",
             ],
             "issue": [
                 "2026年7月23日の回から、収集に使う検索語を増やしました。それ以前の回は検索語が少なく、拾う投稿の偏りが違うため、"
@@ -134,7 +134,7 @@ TREND_THEMES = {
         # 新しい回でAIが変わると、adapter が止まる（両方の軸に日付を足してから進める）。
         #  立場は、2026-10-01より前の回も同じAIで判定し直したので、この切替の影響を受けない。
         #  論点は、判定し直していないので、2026-10-01の切替の影響が残る。
-        "model_breaks": {"stance": [], "issue": ["2026-10-01"]},
+        "model_breaks": {"stance": ["2026-12-06"], "issue": ["2026-10-01", "2026-12-06"]},
         "short_labels": {
             "stance": ["移行\n支持", "条件付き・\n改善要求", "慎重・\n反対", "中立・\n情報"],
             "issue": ["費用・\n家庭負担", "受け皿・\n指導者", "教員の\n働き方", "教育的\n意義・機会", "地域\n格差", "制度・\n移行"],
@@ -333,16 +333,19 @@ def load_rounds(path: Path, base: dict, kind: str = "stance", since: str | None 
     labels = base[spec["labels_key"]]
     counts: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     recent: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+    other_counts: dict[str, int] = defaultdict(int)
     for row in rows:
         classification = row.get("classification", {})
         fetched = row.get("fetched_at")
         if not fetched or not _keep(classification, base):
             continue
         value = classification.get(spec["field"])
-        if value not in labels:
-            continue
         day = collected_date(fetched)
         if since is not None and day < since:
+            continue
+        if value not in labels:
+            if kind == "issue" and value == "その他":
+                other_counts[day] += 1
             continue
         counts[day][value] += 1
         posted = posted_at(row.get("tweet_id", ""))
@@ -358,6 +361,7 @@ def load_rounds(path: Path, base: dict, kind: str = "stance", since: str | None 
         series.append({
             "date": day,
             "n": n,
+            "other_count": other_counts[day],
             "counts": {label: counts[day].get(label, 0) for label in labels},
             "shares": {label: round(counts[day].get(label, 0) / n * 100, 1) for label in labels},
             "recent_share": (within / known) if known else None,
@@ -592,6 +596,15 @@ def model_break_notes(slug: str, series: list[dict], kind: str) -> list[str]:
         for day in TREND_THEMES[slug].get("model_breaks", {}).get(kind, [])
         if first < day <= last
     ]
+
+
+def bukatsu_round_scope(kind: str, row: dict) -> str:
+    day = jp_date(row["date"])
+    count = row["n"]
+    if kind == "stance":
+        return f"{day}に集めた{count}件の意見"
+    other = row.get("other_count", 0)
+    return f"{day}に集めた{count + other}件の意見から「その他」{other}件を除いた{count}件"
 
 
 def note_lines(series: list[dict], labels: list[str], name: str, kind: str = "stance", extra: list[str] | None = None) -> list[str]:
@@ -841,6 +854,9 @@ def image_alt(slug: str, kind: str, series: list[dict], labels: list[str], varia
     last = series[-1]
     when = f"{jp_date(last['date'], year=True)}時点"
     tail = "Xの投稿サンプルの分析で、世論調査ではありません。"
+    if slug == "bukatsu-chiiki":
+        axis = "立場" if kind == "stance" else "論点"
+        tail = f"最新回は{bukatsu_round_scope(kind, last)}を{axis}別に集計。{tail}"
     if variant == "summary":
         info = glance(slug, kind, series, labels)
         moves = "、".join(
@@ -1154,7 +1170,7 @@ TREND_JS = r"""
       tip.classList.toggle("is-compact", !!compact);   // 狭い画面の再生中は、日付と意見数だけの小さな表示（グラフを覆わない）
       const head = document.createElement("p");
       head.className = "trend-tip-head";
-      head.textContent = jp(r.d) + "の収集分（意見" + r.n + "件）";
+      head.textContent = r.title || jp(r.d) + "の収集分（意見" + r.n + "件）";
       tip.appendChild(head);
       if (compact) {
         const wide = tip.offsetWidth || 150;
@@ -1400,6 +1416,9 @@ def _panel(slug: str, kind: str, series: list[dict], *, hidden: bool, events: li
     last = series[-1]
     axis = "立場" if kind == "stance" else "論点"
     events = events_in_range(events or [], series[0]["date"], last["date"])
+    scope = bukatsu_round_scope(kind, last) if slug == "bukatsu-chiiki" else ""
+    round_note = f"最新回は、{scope}を{axis}別に集計しました。" if scope else ""
+    keyboard_label = f"{axis}別の推移グラフ。{round_note}" if scope else "推移グラフ。"
     data = {
         "labels": labels,
         "events": [{"d": event["date"], "n": number, "t": event["title"]} for number, event in enumerate(events, start=1)],
@@ -1409,6 +1428,7 @@ def _panel(slug: str, kind: str, series: list[dict], *, hidden: bool, events: li
         "rounds": [
             {
                 "d": item["date"], "n": item["n"],
+                **({"title": f"{axis}別｜{bukatsu_round_scope(kind, item)}"} if scope else {}),
                 "v": [item["shares"][label] for label in labels],
                 "c": [item["counts"][label] for label in labels],
             }
@@ -1416,7 +1436,7 @@ def _panel(slug: str, kind: str, series: list[dict], *, hidden: bool, events: li
         ],
         "aria": (
             f"{jp_date(series[0]['date'])}から{jp_date(last['date'])}までの{len(series)}回の収集について、"
-            f"{axis}ごとの割合の推移を示す折れ線グラフです。同じ数字は下の表にあります。"
+            f"{axis}ごとの割合の推移を示す折れ線グラフです。{round_note}同じ数字は下の表にあります。"
         ),
     }
     panel_id = f"{slug}-trend-panel-{kind}"
@@ -1436,7 +1456,7 @@ def _panel(slug: str, kind: str, series: list[dict], *, hidden: bool, events: li
         f"<li>{html.escape(text).replace(span, wrapped)}</li>"
         for text in note_lines(
             series, labels, theme["name"], kind,
-            theme.get("series_notes", {}).get(kind, []) + model_break_notes(slug, series, kind),
+            ([round_note] if scope else []) + theme.get("series_notes", {}).get(kind, []) + model_break_notes(slug, series, kind),
         )
     )
     hidden_attr = " hidden" if hidden else ""
@@ -1448,7 +1468,7 @@ def _panel(slug: str, kind: str, series: list[dict], *, hidden: bool, events: li
       {_legend(labels, colors, shapes)}
       <button type="button" class="trend-play" data-trend-play hidden>▶ 変化を再生</button>
     </div>
-    <div class="trend-stage" data-trend-stage tabindex="0" role="group" aria-label="推移グラフ。左右の矢印キーで収集回を切り替えると、その回の数字が出ます。">
+    <div class="trend-stage" data-trend-stage tabindex="0" role="group" aria-label="{html.escape(keyboard_label, quote=True)}左右の矢印キーで収集回を切り替えると、その回の数字が出ます。">
       <div class="trend-tip" data-trend-tip hidden></div>
     </div>
     {_events_block(panel_id, kind, series, labels, events)}
