@@ -1,0 +1,53 @@
+{
+  "checks": {
+    "raw_equals_duplicates_plus_new": true,
+    "new_equals_classified": true,
+    "candidate_count": true,
+    "candidate_unique": true
+  },
+  "raw": 143,
+  "duplicates": 103,
+  "new": 40,
+  "relevant": 27,
+  "opinions": 23,
+  "opinion_flag_available": true,
+  "candidate": 1071,
+  "classification_errors": 0,
+  "status": "validated",
+  "topic": "elderly-license-revocation",
+  "date": "2026-12-06",
+  "run_id": "20261206_135700",
+  "taxonomy": {
+    "compatible": true,
+    "canonical_without_main_issue": false,
+    "unknown_issues": [],
+    "unknown_stances": []
+  },
+  "timings": {},
+  "provenance": {
+    "schema_version": 1,
+    "classifier": {
+      "script": "scripts/classify_elderly_arena_hermes.py",
+      "script_sha256": "bf5db64a646993cd0ba78c220daf1a447c0cab7fa24a6db503668b30f3952716",
+      "taxonomy_sha256": "d2b7ed9e90382eee42631f5b122715407f448e70d5b8fe8e1fef3895cce0f286"
+    },
+    "input": {
+      "raw_sha256": "7848dc9b2e4bb2174774f98e84c4b70d1ec5d729b2d01e3a665f04d8a0214d41",
+      "raw_records": 143,
+      "new_sha256": "80d4bcee5033d6570eb2ec3585f820d44176b57c1941d674bba51ac34f0bbf32"
+    },
+    "sources": {
+      "yahoo_realtime": 143
+    },
+    "model": {
+      "name": "codex/gpt-6.2-sol-low",
+      "config_source": "担当者による全件分類",
+      "note": "Kimiの週枠切れ。12/3の大澤さんの暫定決定に従いCodexで分類。"
+    },
+    "output": {
+      "classified_sha256": "ec6a83b4a601e00cd02189b82f9cc2f0543fbb06d8f20b5f3eaa4378386969e4",
+      "classified_records": 40
+    }
+  },
+  "next_collect_at": "2026-12-20"
+}

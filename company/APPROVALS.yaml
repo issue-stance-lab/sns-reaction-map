@@ -3323,3 +3323,26 @@ items:
       ファイルのSHA-256は 974a757d3c561a56e0e4606a5bb82c3ca2666ca59441beb1624b4ad823fe27bb。
       憲法改正と皇室典範は12月10日の検索再確認まで保留し、高齢者免許返納は生成AIの公開後に別作業で更新する。
       この3テーマの収集期限超過を今回限り許容する。
+  - id: approval-20261206-elderly-license-revocation-refresh
+    department: engineering-data
+    action: website_publication
+    summary: 高齢者免許返納の12月6日収集分を単独で公開する
+    reason: 39ファイルを固定した候補について、独立監査の3回目で ready_for_ceo と判定されたため
+    risks:
+      - 集計はSNSの公開投稿のサンプルに基づく
+    recommendation: approve
+    evidence:
+      - ".staging/refresh/elderly-license-revocation/20261206_135700/promotion-manifest.json"
+      - "/Volumes/M2-WorkSpace/Projects/副業/SNS反応まっぷ/調査/2026-12-06_高齢者免許返納_品質監査.md"
+      - quality/reviews/2026-12-06-elderly-license-revocation-wave-reading.json
+    status: approved
+    requested_at: "2026-12-06"
+    decided_at: "2026-12-06"
+    decision_note: >-
+      承認者は大澤。2026-11-26の既存テーマの更新・公開の自律委任に基づき、窓口のクロードが承認を記録した。
+      Kimiの週枠切れに伴う12月3日の大澤の暫定決定を受け、Codex gpt-6.2-sol lowが分類した。
+      初回監査で比較図の入力と出所記録の不一致を指摘され、本文確認後の分類を使用し、分類前後のファイルを分けた。
+      2回目の監査で論点タブの読み上げ件数を指摘され、タブごとの説明と母数をそろえた。
+      3回目の監査で ready_for_ceo。manifest_sha256 は 538842d3138fcd40d658d5795c5a57ac890096ee64235aaf600fddc9cb3cdaed。
+      憲法改正と皇室典範は12月10日の検索比較まで収集を保留し、部活動の地域移行はこの公開後に別作業で更新する。
+      この3テーマに限り、最終公開検査で収集期限の超過を許容する。

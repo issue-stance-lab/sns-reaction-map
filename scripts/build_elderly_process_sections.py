@@ -29,7 +29,7 @@ THEME = "elderly-license-revocation"
 START = "<!-- VERIFY_SECTION_START -->"
 END = "<!-- VERIFY_SECTION_END -->"
 
-CHECKED_AT = "2026年11月29日"
+CHECKED_AT = "2026年12月6日"
 
 # 判定は fact / gap / miss の3種だけ。
 # miss（確認できなかった）の行は消さない。空振りが残っていることが、人が調べた証拠になる。

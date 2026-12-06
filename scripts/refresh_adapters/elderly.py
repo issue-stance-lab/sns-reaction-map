@@ -142,7 +142,8 @@ def _label(value: str) -> str:
     return f"{int(month)}月{int(day)}日"
 
 
-def _apply_tide(root: Path, page: Path, current_wave: Path, current_date: str) -> None:
+def _apply_tide(root: Path, page: Path, previous_path: Path, previous_date: str,
+                current_wave: Path, current_date: str) -> None:
     sys.path.insert(0, str(root / "scripts"))
     from inject_tide_widget import (  # type: ignore[import-not-found]
         THEMES,
@@ -153,17 +154,19 @@ def _apply_tide(root: Path, page: Path, current_wave: Path, current_date: str) -
     )
 
     base = next(item for item in THEMES if item["slug"] == TOPIC).copy()
-    previous_path, previous_date = _latest_previous_wave(root, current_date)
     if not previous_path.is_file():
         raise FileNotFoundError(f"前回更新回がありません: {previous_path}")
     if not current_wave.is_file():
         raise FileNotFoundError(f"今回更新回がありません: {current_wave}")
     base["prev_label"] = _label(previous_date)
     base["cur_label"] = _label(current_date)
+    base["sample_scopes"] = {
+        "stance": "中立・情報を除く意見",
+        "issue": "義務化・事故防止、適性検査強化、地方の足・移動権、自主返納支援のいずれかに分類した意見",
+    }
     base["note"] = (
-        f"比較対象：{base['prev_label']}収集分のうち意見投稿／"
-        f"{base['cur_label']}収集分のうち意見投稿。同じ検索語セットで取得した投稿をAIで分類しています。"
-        "サンプルの構成比の変化であり、同じ人の意見が移動したことや世論全体の変化を示すものではありません。"
+        f"{base['prev_label']}と{base['cur_label']}に、同じ検索語で免許返納をめぐる投稿を集めました。"
+        "同じ投稿者の考えが変わったかどうかは、この比較からは分かりません。"
     )
     previous = load_classified(
         previous_path,
@@ -231,23 +234,29 @@ def build(root: Path, stage: Path, current_date: str) -> dict[Path, Path]:
     from scripts.elderly_layout import source_for_refresh
     current_page = source_for_refresh(root)
     check_reread_stances(root)
-    current_wave = (
-        root
-        / "social-samples"
-        / "updates"
-        / TOPIC
-        / current_date
-        / "classified.json"
-    )
+    current_wave = stage / ("reviewed-wave.json" if review_records_path(root, current_date).is_file()
+                            else "classified-wave.json")
+    previous_wave, previous_date = _latest_previous_wave(root, current_date)
+    if previous_wave.name == "classified.json":
+        # The archive contains initial labels. Use the published classifications
+        # for the previous wave, keeping only its published posts.
+        previous_ids = {str(row["tweet_id"]) for row in json.loads(previous_wave.read_text(encoding="utf-8"))}
+        canonical_path = root / "social-samples/elderly-license_2d_classified.json"
+        published = json.loads(canonical_path.read_text(encoding="utf-8"))
+        previous_wave = stage / "published-previous-wave.json"
+        previous_wave.write_text(json.dumps(
+            [row for row in published if str(row["tweet_id"]) in previous_ids],
+            ensure_ascii=False, indent=2,
+        ) + "\n", encoding="utf-8")
     first_page = stage / "page-candidate.html"
     second_page = stage / "idempotence" / "page-candidate.html"
     second_page.parent.mkdir(parents=True, exist_ok=True)
 
     before_vote = vote_fingerprint(current_page.read_text(encoding="utf-8"))
     _run_builder(root, candidate, current_page, first_page)
-    _apply_tide(root, first_page, current_wave, current_date)
+    _apply_tide(root, first_page, previous_wave, previous_date, current_wave, current_date)
     _run_builder(root, candidate, first_page, second_page)
-    _apply_tide(root, second_page, current_wave, current_date)
+    _apply_tide(root, second_page, previous_wave, previous_date, current_wave, current_date)
 
     if _digest(first_page) != _digest(second_page):
         raise ValueError("高齢者免許返納adapterは同じ候補の2回目実行で差分が出ました")
