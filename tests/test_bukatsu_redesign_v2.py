@@ -161,7 +161,7 @@ class ReadingTests(unittest.TestCase):
         listed = [li["data-reason"] for li in p.select(".fr-reasons .fr-reason")]
         self.assertNotIn("F", listed)
         self.assertNotIn("N", listed)
-        self.assertEqual(listed[:4], ["B", "G", "L", "J"])
+        self.assertEqual(listed[:4], ["B", "L", "G", "J"])
         self.assertEqual(int(p.select_one("[data-excluded]")["data-excluded"]), len(rr["excluded"]))
 
     def test_top_reasons_have_voice_in_complete_issues(self):
@@ -550,8 +550,8 @@ class RedesignCandidateTests(unittest.TestCase):
         rounds = panels["stance"]["rounds"]
         note = glance.select_one(".cap-trend-note").get_text()
         self.assertIn(f'{min(r["n"] for r in rounds)}〜{max(r["n"] for r in rounds)}件', note)
-        # 論点だけの分類AIの切替（10/1）は、立場の要約には出さない（立場は全回を同じAIで判定し直している）
-        self.assertNotIn("分類のAI", note)
+        self.assertIn("2026年12月6日の回から分類のAIを替えた", note)
+        self.assertNotIn("2026年10月1日", note)
         self.assertLess(self.release.index("TREND_CARD_START -->"), self.release.index('id="vote-section"'))
 
     def test_issue_glance_charts_come_from_the_same_trend(self):
