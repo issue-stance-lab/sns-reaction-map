@@ -653,6 +653,16 @@ def check_theme(theme: str, theme_data: dict[str, Any], *, verbose: bool = False
                                     for selector, reason in selectors.items()]
             except (ValueError, KeyError, OSError) as exc:
                 raise ProvenanceError(str(exc)) from exc
+        verified_scope_counts = set()
+        if theme == "bukatsu-chiiki" and doc_name == str(html_path.relative_to(ROOT)):
+            from scripts.trend_count_provenance import BUKATSU_ISSUE_SCOPE, _PANELS
+            issue_panel = selector_regions(text, ["#bukatsu-chiiki-trend-panel-issue"])
+            # パネルの注記・属性と埋め込みデータは上の専用照合で検証済み。
+            embedded = _PANELS.search(text)
+            payload = [embedded.span(1)] if embedded else []
+            for scope in BUKATSU_ISSUE_SCOPE.finditer(text):
+                if in_regions(scope.start(), issue_panel) or in_regions(scope.start(), payload):
+                    verified_scope_counts.update(scope.start(group) for group in (2, 3, 4))
         numbers = extract_numbers(text, doc_name)
         if not numbers:
             continue
@@ -676,6 +686,8 @@ def check_theme(theme: str, theme_data: dict[str, Any], *, verbose: bool = False
                 level for level in LEVELS[1:] if in_regions(item.start, level_regions[level])
             ]
             why = next((reason for regions, reason in verified_regions if in_regions(item.start, regions)), None)
+            if item.start in verified_scope_counts:
+                why = "部活動の論点タブで収集回ごとに正典から数え直した対象・除外件数"
             label = None
             for source, regions in source_regions:
                 if why:

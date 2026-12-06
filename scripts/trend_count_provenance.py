@@ -186,6 +186,48 @@ def _check_previous_sentence(soup, panel_id: str, kind: str, labels: list[str], 
         raise ValueError(f'前回との比較の1行の「ぶれの範囲」の判定が、正典の数え直しと一致しません: {kind}')
 
 
+BUKATSU_ISSUE_SCOPE = re.compile(
+    r'(\d{1,2}月\d{1,2}日)に集めた(\d+)件の意見から「その他」(\d+)件を除いた(\d+)件'
+)
+
+
+def _verify_bukatsu_issue_scope(panel, data, actual, root, sample_file):
+    """出力の文言と、収集日ごとに正典から数えた除外件数を照合する。"""
+    titles = data.get('roundTitles')
+    if titles is None and 'の意見から「その他」' not in str(panel) and 'の意見から「その他」' not in data.get('aria', ''):
+        return  # 母数の説明を入れる前の公開版
+    others = _trend_rounds('bukatsu-chiiki', root, 'main_issue', ['その他'], 'issue', sample_file)
+    scopes = []
+    for day in sorted(actual):
+        n = actual[day][0]
+        other = others.get(day, (0, [], []))[0]
+        date = dt.date.fromisoformat(day)
+        scopes.append(f'{date.month}月{date.day}日に集めた{n + other}件の意見から「その他」{other}件を除いた{n}件')
+    if titles != [f'論点別｜{scope}' for scope in scopes]:
+        raise ValueError('部活動の論点タブの操作見出しが収集回ごとの除外件数と一致しません')
+    latest = scopes[-1]
+    embedded = dict(data)
+    embedded.pop('roundTitles')
+    embedded.pop('aria', None)
+    if BUKATSU_ISSUE_SCOPE.search(json.dumps(embedded, ensure_ascii=False)):
+        raise ValueError('部活動の論点タブに検証対象外の除外件数があります')
+    stage = panel.select_one('[data-trend-stage]')
+    images = panel.select('.trend-share-item img')
+    notes = panel.select_one('.trend-note')
+    containers = [
+        data.get('aria', ''),
+        stage.get('aria-label', '') if stage else '',
+        notes.get_text() if notes else '',
+        *[img.get('alt', '') for img in images],
+        *[embed.get_text() for embed in panel.select('.trend-share-code')],
+    ]
+    panel_scopes = {m[0] for m in BUKATSU_ISSUE_SCOPE.finditer(str(panel))}
+    if panel_scopes != {latest} or len(images) != 2 or any(
+        [m[0] for m in BUKATSU_ISSUE_SCOPE.finditer(text)] != [latest] for text in containers
+    ):
+        raise ValueError('部活動の論点タブの注記・読み上げ・画像が最新回の除外件数と一致しません')
+
+
 def private_verified_selectors(slug: str, source: str, root: Path, *, sample_file: Path | None = None) -> dict[str, str]:
     """推移の節の表の行と「N〜M件」を、非公開正典の数え直しと照合する。
 
@@ -227,10 +269,17 @@ def private_verified_selectors(slug: str, source: str, root: Path, *, sample_fil
         found = _PANELS.search(source)
         if not found:
             raise ValueError('推移のグラフの埋め込みデータが見つかりません')
-        shown = json.loads(found.group(1)).get(kind, {}).get('rounds')
+        panels = json.loads(found.group(1))
+        panel_data = panels.get(kind, {})
+        shown = panel_data.get('rounds')
         expected_rounds = [{'d': d, 'n': actual[d][0], 'v': actual[d][1], 'c': actual[d][2]} for d in dates]
         if shown != expected_rounds:
             raise ValueError(f'推移のグラフの埋め込みデータ（割合・件数）が正典の数え直しと一致しません: {kind}')
+        if slug == "bukatsu-chiiki" and kind == "issue":
+            other_panels = {key: value for key, value in panels.items() if key != 'issue'}
+            if BUKATSU_ISSUE_SCOPE.search(json.dumps(other_panels, ensure_ascii=False)):
+                raise ValueError('部活動の論点タブ以外に除外件数があります')
+            _verify_bukatsu_issue_scope(soup.select_one("#" + panel_id), panel_data, actual, root, sample_file)
         _check_previous_sentence(soup, panel_id, kind, labels[kind], dates, actual)
         ns = [actual[d][0] for d in dates]
         span = soup.select('#' + panel_id + '-n-range')

@@ -156,7 +156,7 @@ class RenderTest(unittest.TestCase):
         issue_panel = html.split('id="bukatsu-chiiki-trend-panel-issue"')[1]
         self.assertIn("賛否を判定する基準を見直しました", stance_panel)
         self.assertIn("2026年10月6日に新しい基準で判定し直しました", stance_panel)
-        self.assertIn("すべての回を同じ基準・同じAIで判定しています", stance_panel)
+        self.assertIn("12月6日の回は、同じ基準でCodexが投稿ごとに判定しました", stance_panel)
         self.assertNotIn("から並べています", stance_panel)  # 立場は全回を並べるので、並べ始める日の説明は出ない
         self.assertNotIn("分類に使うAIを切り替えました", stance_panel)
         self.assertIn("収集に使う検索語を増やしました", issue_panel)

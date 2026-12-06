@@ -3354,3 +3354,27 @@ items:
       最終候補の manifest_sha256 は 7451cbeaaef9582a09248d8a2917a1740daaf118aa2cbfcd0214e6bfe5f4a3f2。
       補足として、窓口のクロードが関連記事の再生成、非公開試作の同期、資料注記の短縮を承認した。
       短縮前後の文を quality/reviews/2026-12-06-elderly-license-revocation-publication-supplement.md に記録した。
+
+  - id: approval-20261206-bukatsu-chiiki-refresh
+    department: engineering-data
+    action: website_publication
+    summary: 部活動の地域移行の12月6日収集分を単独で公開する
+    reason: 再裁定と比較グラフの修正を反映した44ファイルを独立再監査し、ready_for_ceo と判定したため
+    risks:
+      - 集計はSNSの公開投稿のサンプルに基づく
+    recommendation: approve
+    evidence:
+      - ".staging/refresh/bukatsu-chiiki/20261206/promotion-manifest.json"
+      - "/Volumes/M2-WorkSpace/Projects/副業/SNS反応まっぷ/調査/2026-12-06_部活動の地域移行_品質監査.md"
+      - quality/reviews/2026-12-06-bukatsu-chiiki-wave-reading.json
+    status: approved
+    requested_at: "2026-12-06"
+    decided_at: "2026-12-06"
+    decision_note: >-
+      承認者は大澤。2026-11-26の既存テーマの更新・公開の委任に基づき、窓口のクロードの承認指示を記録した。
+      manifest_sha256 は e036e70747b41ab4667b1d91ce0fa251a3b9711544916a92b27e291a8c91783f。
+      ファイルのSHA-256は e343af2349b04aa86bb6b89d5e92815bde2dc951fdb792dc224b5e5a85d825ff。
+      収集期限の超過は、12月10日の検索比較までの憲法改正と皇室典範に限り許容する。
+      操作見出しを数値データから分離し、除外件数を収集回ごとに正典と照合する検査を追加した。差分再監査は ready_for_ceo。
+      委任に基づき最終候補を承認した。manifest_sha256 は cd99e39738b8bc3fda794edfcf1f29c3b0a24d2cee9441a8095b43a6b42888af。
+      最終候補ファイルのSHA-256は 7313722b65519585c7c8bb640bf263f26d45bac0aab45c01ffbafc7548fca64f。

@@ -349,7 +349,7 @@ class BukatsuTrendProvenanceTest(unittest.TestCase):
         stance_rows = [key for key in result if "-panel-stance-row-" in key]
         issue_rows = [key for key in result if "-panel-issue-row-" in key]
         # 立場は全回（見直し前の回も判定し直しずみ）、論点は検索語を増やした2026-07-23以降の回だけ。
-        self.assertEqual(len(stance_rows), 18)  # 2026-11-29の回まで
+        self.assertEqual(len(stance_rows), 19)  # 2026-12-06の回まで
         self.assertEqual(min(key.rsplit("-row-", 1)[1] for key in stance_rows), "2026-06-27")
         self.assertTrue(issue_rows and all(key.rsplit("-row-", 1)[1] >= "2026-07-23" for key in issue_rows))
         self.assertIn("#bukatsu-chiiki-trend-panel-stance-n-range", result)
@@ -371,6 +371,25 @@ class BukatsuTrendProvenanceTest(unittest.TestCase):
         broken = self.source.replace('"d":"2026-10-01","n":93,', '"d":"2026-10-01","n":94,', 1)
         self.assertNotEqual(broken, self.source)
         with self.assertRaises(ValueError):
+            self.check(broken)
+
+    def test_tampered_exclusion_in_note_is_rejected(self) -> None:
+        broken, changed = re.subn(
+            r'(最新回は、12月6日に集めた89件の意見から「その他」)1件(を除いた88件を論点別に集計しました。</li>)',
+            r'\g<1>2件\2', self.source, count=1,
+        )
+        self.assertEqual(changed, 1)
+        with self.assertRaisesRegex(ValueError, "最新回の除外件数"):
+            self.check(broken)
+
+    def test_tampered_historical_exclusion_in_chart_heading_is_rejected(self) -> None:
+        broken = self.source.replace(
+            '論点別｜11月29日に集めた72件の意見から「その他」4件を除いた68件',
+            '論点別｜11月29日に集めた72件の意見から「その他」5件を除いた68件',
+            1,
+        )
+        self.assertNotEqual(broken, self.source)
+        with self.assertRaisesRegex(ValueError, "収集回ごとの除外件数"):
             self.check(broken)
 
     def test_frame_without_trend_is_rejected(self) -> None:
