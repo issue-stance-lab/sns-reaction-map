@@ -128,13 +128,14 @@ class ConnectedThemeRegressionTest(unittest.TestCase):
         2026-10-31の定期収集で、義務化・事故防止10件、地方の足・移動権11件を接続し、既読389件・未読0件のまま。
         2026-11-18の定期収集で、義務化・事故防止29件、地方の足・移動権3件を接続し、既読421件・未読0件のまま。
         2026-11-28の定期収集で、義務化・事故防止20件、地方の足・移動権3件を接続した。
+        2026-12-06の定期収集で、義務化・事故防止10件、地方の足・移動権3件を理由区分へ接続し、既読457件・未読0件。
         """
         data = bpd.build("elderly-license-revocation")
-        self.assertEqual(data["reread_summary"]["connected_editorial_count"], 444)
+        self.assertEqual(data["reread_summary"]["connected_editorial_count"], 457)
         reviewed = [i for i in data["issues"] if i["sub"]["status"] == "reread"]
-        self.assertEqual(sorted(i["sub"]["reread_count"] for i in reviewed), [67, 377])
+        self.assertEqual(sorted(i["sub"]["reread_count"] for i in reviewed), [70, 387])
         unread_by_count = {i["count"]: i["sub"]["unread_count"] for i in reviewed}
-        self.assertEqual(unread_by_count, {377: 0, 67: 0})
+        self.assertEqual(unread_by_count, {387: 0, 70: 0})
         self.assertTrue(all(i["sub"]["skipped_count"] == 0 for i in reviewed))
 
 
