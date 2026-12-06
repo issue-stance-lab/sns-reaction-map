@@ -59,7 +59,7 @@ def render(data, root):
                 reasons.append((counts[bucket], sid, f"""
 <li class="tax-vote-reason" style="--tax-stance:{escape(stance['color'])}">
   <h5>{escape(stance['label'])}</h5>
-  <p>{escape(label)} <span>{counts[bucket]:,}件</span></p>
+  <p>{escape(label)} <span class="tax-reason-count">{counts[bucket]:,}件</span></p>
   <div class="tax-vote-links">
     <a href="{escape(url)}" target="_blank" rel="noopener">代表投稿を読む</a>
     <a href="#issue-{escape(iid)}" data-tax-vote-stance="{escape(sid)}">論点の節を読む</a>
