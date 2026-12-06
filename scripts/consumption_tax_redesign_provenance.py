@@ -14,6 +14,7 @@ import hashlib
 import json
 import re
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 import yaml
@@ -108,6 +109,52 @@ def _reread(root: Path, planet: dict, table: dict) -> dict:
     return out
 
 
+def _vote_comparison(soup, root, public, reread, id_of_label):
+    snapshot_path = "configs/consumption-tax-vote-snapshot.json"
+    snapshot = json.loads((root / snapshot_path).read_text(encoding="utf-8"))
+    registry = json.loads((root / "configs/consumption-tax-vote-choices.json").read_text(encoding="utf-8"))
+    total = sum(snapshot["counts"].values())
+    day = date.fromisoformat(snapshot["as_of"])
+    base = soup.select("#tax-vote-comparison small")
+    _check(len(base) == 1 and base[0].get_text() ==
+           f"サイト投票 {_fmt(total)}件（{day.year}年{day.month}月{day.day}日時点の集計）", "サイト投票の母数と取得日")
+    templates = soup.select("#tax-vote-templates")
+    _check(len(templates) == 1 and templates[0].get("data-vote-count") == str(total)
+           and templates[0].get("data-opinion-count") == str(public["opinion_count"]), "投票後の比較の母数")
+    issue_slots = {row["id"]: row["slot"] for row in registry["issues"]}
+    stance_ids = {row["id"] for row in registry["stances"]}
+    slot_count = len(stance_ids)
+    for issue in public["issues"]:
+        iid = issue["id"]
+        panels = templates[0].select(f"#tax-vote-{iid}")
+        _check(len(panels) == 1, f"{iid} の投票比較欄")
+        panel = panels[0]
+        metrics = panel.select("[data-tax-vote-sns]")
+        first_slot = issue_slots[iid] * slot_count
+        site_count = sum(snapshot["counts"].get(str(slot), 0) for slot in range(first_slot, first_slot + slot_count))
+        _check(len(metrics) == 1 and metrics[0].get("data-tax-vote-site") == str(site_count)
+               and metrics[0].get("data-tax-vote-sns") == str(issue["count"]), f"{iid} の比較件数")
+
+        rows = reread.get(issue["label"], {}).get("items", [])
+        tally = Counter((id_of_label[row["stance"]], row["bucket"]) for row in rows)
+        expected = {}
+        for (sid, _bucket), count in tally.items():
+            expected[sid] = max(expected.get(sid, 0), count)
+        cards = panel.select(".tax-vote-reason")
+        actual = []
+        for card in cards:
+            links = card.select("[data-tax-vote-stance]")
+            nums = _numbers(card)
+            _check(len(links) == len(nums) == 1, f"{iid} の理由カードの立場と件数")
+            actual.append((links[0]["data-tax-vote-stance"], nums[0]))
+        _check(actual == sorted(expected.items(), key=lambda item: (-item[1], item[0])),
+               f"{iid} の立場別最多理由の件数と並び")
+    return {
+        "#tax-vote-comparison": snapshot_path,
+        "tax-vote-reason": f"{REREAD} / {STANCES} の論点・立場・理由別の再集計",
+    }
+
+
 def verified_selectors(source: str, root: Path) -> dict[str, str]:
     if MARKER not in source:
         return {}
@@ -126,6 +173,8 @@ def verified_selectors(source: str, root: Path) -> dict[str, str]:
     reread = _reread(root, planet, table)
     common = _strings({k: v for k, v in reading.items() if k != "issues"})
     result: dict[str, str] = {}
+    if soup.select_one("#tax-vote-comparison") is not None:
+        result.update(_vote_comparison(soup, root, public, reread, id_of_label))
 
     # 冒頭の件数欄：立場の合計（公開JSONの論点×立場を足し直す）・論点別件数
     totals: Counter = Counter()
