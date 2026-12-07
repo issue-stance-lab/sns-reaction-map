@@ -24,6 +24,8 @@ def fold_reasons(body: BeautifulSoup) -> None:
 
 
 def fold_band(html: str, selector: str, item_selector: str, label: str) -> str:
+    if not html:
+        return html
     fragment = BeautifulSoup(html, "html.parser")
     listing = fragment.select_one(selector)
     fold([listing], label, len(listing.select(item_selector)))

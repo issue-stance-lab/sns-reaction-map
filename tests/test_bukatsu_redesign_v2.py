@@ -477,8 +477,15 @@ class RedesignCandidateTests(unittest.TestCase):
         self.assertEqual([k for k, v in ids.items() if v > 1], [])
         for sel in ('link[href^="site-tokens.css"]', 'link[href^="topic-modern.css"]', 'script[src^="topic-modern.js"]'):
             self.assertEqual(str(self.s.select_one(sel)), str(self.src.select_one(sel)), sel)
-        for sel in ("#related-topics", "#related-theme-tracking"):
-            self.assertEqual(self.s.select_one(sel).get_text(), self.src.select_one(sel).get_text(), sel)
+        related = copy.copy(self.s.select_one("#related-topics"))
+        summary = related.select_one(".theme-list-fold > summary")
+        self.assertEqual(summary.get_text(), f"あわせて読めるテーマ {len(related.select('.related-grid a'))}件")
+        self.assertFalse(summary.parent.has_attr("open"))
+        summary.decompose()
+        original_related = self.src.select_one("#related-topics")
+        self.assertEqual(related.get_text(), original_related.get_text())
+        self.assertEqual(related.select(".related-grid a"), original_related.select(".related-grid a"))
+        self.assertEqual(str(self.s.select_one("#related-theme-tracking")), str(self.src.select_one("#related-theme-tracking")))
         top_footer = BeautifulSoup((ROOT / "docs/index.html").read_text(encoding="utf-8"), "html.parser").select_one("body > footer")
         self.assertEqual(self.s.select_one("body > footer"), top_footer)
         self.assertEqual(self.s.select_one("#planet-data").string, self.src.select_one("#planet-data").string)
@@ -697,7 +704,11 @@ class RedesignCandidateTests(unittest.TestCase):
     def test_provenance_counts_and_detects_mismatch(self):
         from scripts.bukatsu_count_provenance import verified_selectors
         result = verified_selectors(self.release, ROOT)
-        self.assertEqual(len(result), len(ISSUES) + 2)  # 論点の欄7つ＋冒頭の件数欄＋推移の要約の注記
+        self.assertEqual(len(result), len(ISSUES) + 2 + 3)
+        heading = self.s.select_one("#theme-articles .theme-list-fold > summary")
+        broken_heading = self.release.replace(str(heading), "<summary>このテーマの解説記事 99件</summary>", 1)
+        with self.assertRaisesRegex(ValueError, "一覧の件数と違います"):
+            verified_selectors(broken_heading, ROOT)
         first = "bukatsu-chiiki-kyoin"
         node = self.s.select_one(f"#issue-{first} li.fr-reason .fr-reason-n b")
         broken = self.release.replace(str(node), str(node).replace(node.get_text(), str(int(node.get_text()) + 1)), 1)

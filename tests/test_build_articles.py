@@ -174,7 +174,7 @@ class PublishedArticlesTest(unittest.TestCase):
 
     def test_top_and_theme_pages_link_every_article(self) -> None:
         """トップは全記事、テーマページはそのテーマの記事へ、原稿の order の順で張ってあること（入口が消えたら止める）。"""
-        import re
+        from bs4 import BeautifulSoup
 
         docs = ROOT / "docs"
         pages = {"index.html": build_articles.entry_articles()}
@@ -183,7 +183,7 @@ class PublishedArticlesTest(unittest.TestCase):
             pages.setdefault(page, build_articles.entry_articles(article.theme))
         for name, articles in pages.items():
             text = (docs / name).read_text(encoding="utf-8")
-            linked = re.findall(r'<a href="(articles/[a-z0-9-]+\.html)" data-article-entry=', text)
+            linked = [a["href"] for a in BeautifulSoup(text, "html.parser").select("a[data-article-entry][href]")]
             expected = [a.url for a in articles] + ["articles/index.html"]
             self.assertEqual(linked, expected, name)
             self.assertIn('id="article-entry-tracking"', text, name)
