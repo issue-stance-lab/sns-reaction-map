@@ -42,6 +42,9 @@ const wideOf = page => page.evaluate(() => document.documentElement.scrollWidth 
       const { context, page, errors } = await open(browser, { viewport: { width, height: 900 } });
       await page.goto(url, { waitUntil: 'networkidle' });
       assert.ok(await wideOf(page) <= 0, `${name}: 横にはみ出しています`);
+      const total = await page.evaluate(() => document.documentElement.scrollHeight);
+      if (width === 375) assert.ok(total <= 13000, `375pxのページ全体が13,000pxを超えます（${total}px）`);
+      summary.push(`計測 ${width}px: ページ全体 ${total}px`);
       await shot(page, `page-${name}.png`, true);
 
       // 山なみ：立場モードを切り替えると、100マスと件数が変わる
@@ -90,8 +93,11 @@ const wideOf = page => page.evaluate(() => document.documentElement.scrollWidth 
       await shot(page, `reading-2-${name}.png`);
       // 理由一覧の行を押すと、その理由の説明だけが出る。「この論点の別の理由」で次へ
       const panel = page.locator('[data-issue-panel][data-selected]');
+      const reasonFold = panel.locator('.fr-reasons > .theme-list-fold > summary');
+      await reasonFold.focus();
+      await reasonFold.press('Enter');
       const rowsR = panel.locator('.fr-reasons li.fr-reason');
-      assert.equal(await panel.locator('.fr-reasons > .fr-reason-list li.fr-reason').count(), 4, `${name}: 理由一覧の上位が4件ではありません`);
+      assert.equal(await panel.locator('.fr-reasons > .theme-list-fold > .fr-reason-list li.fr-reason').count(), 4, `${name}: 理由一覧の上位が4件ではありません`);
       await rowsR.nth(1).locator('a').click();
       const shownR = await panel.locator('.fr-reason-detail').evaluateAll(as => as.filter(a => a.offsetHeight > 0).map(a => a.dataset.reason));
       assert.deepEqual(shownR, [await rowsR.nth(1).getAttribute('data-reason')], `${name}: 選んだ理由の説明だけが出ていません`);
@@ -100,6 +106,7 @@ const wideOf = page => page.evaluate(() => document.documentElement.scrollWidth 
       await panel.locator('.fr-reason-detail[data-on] .fr-next a').click();
       const shownN = await panel.locator('.fr-reason-detail').evaluateAll(as => as.filter(a => a.offsetHeight > 0).map(a => a.dataset.reason));
       assert.deepEqual(shownN, [await rowsR.nth(2).getAttribute('data-reason')], `${name}: 「この論点の別の理由」で次の理由へ移りません`);
+      await reasonFold.click();
       // 読書面の折りたたみをすべて開いても横にはみ出さない
       for (const d of await panel.locator('details').all()) await d.evaluate(e => { e.open = true; });
       assert.ok(await wideOf(page) <= 0, `${name}: 読書面の折りたたみを開くと横にはみ出します`);
@@ -184,6 +191,12 @@ const wideOf = page => page.evaluate(() => document.documentElement.scrollWidth 
       assert.equal(await page.locator('#bg-why').evaluate(d => d.open), true);
       await fresh('#bike-search-entry');
       await page.waitForFunction(() => location.hash === '#bike-open');
+      await fresh('#bike-fine-list');
+      await page.waitForFunction(() => location.hash === '#bop-fines-list');
+      assert.equal(await page.locator('#bop-fines-list').evaluate(d => d.open), true);
+      await fresh('#bop-fine-search');
+      assert.equal(await page.locator('#bop-fines-list').evaluate(d => d.open), true);
+      assert.equal(await page.locator('#bop-fine-search').isVisible(), true);
       await fresh('#bike-faq-payment');
       await page.waitForFunction(() => location.hash === '#bop-faq-payment');
       assert.equal(await page.locator('#bop-faq-payment').evaluate(d => d.open), true);
