@@ -211,7 +211,16 @@ class _RegionScanner(HTMLParser):
             end = self._text.find(">", start)
             self._close_single(tag, start, (end + 1) if end >= 0 else start, attrs)
             return
-        self._stack.append((tag, start, self._keys(tag, attrs)))
+        keys = self._keys(tag, attrs)
+        if tag == "summary" and self._stack and "theme-list-fold" in self._stack[-1][2]:
+            # 一覧と照合済みの見出しだけを、節の本文と区別して数える。
+            ancestors = {key for _, _, parent_keys in self._stack[:-1] for key in parent_keys}
+            keys += tuple(
+                f"{key if key.startswith('#') else '.' + key} .theme-list-fold > summary"
+                for key in sorted(ancestors)
+                if not key.startswith("<")
+            )
+        self._stack.append((tag, start, keys))
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         start = self._offset()
