@@ -323,6 +323,7 @@ def build(root: Path, stage: Path, plan_path: Path, update_path: Path) -> dict[s
             row.pop("opinion_exclusion_reason", None)
             row.pop("opinion_exclusion_decided_at", None)
         else:
+            c["article_usable"] = False
             row["opinion_exclusion_reason"] = item["reason"]
             row["opinion_exclusion_decided_at"] = report["date"]
         candidate.append(row)

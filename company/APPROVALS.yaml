@@ -3378,3 +3378,25 @@ items:
       操作見出しを数値データから分離し、除外件数を収集回ごとに正典と照合する検査を追加した。差分再監査は ready_for_ceo。
       委任に基づき最終候補を承認した。manifest_sha256 は cd99e39738b8bc3fda794edfcf1f29c3b0a24d2cee9441a8095b43a6b42888af。
       最終候補ファイルのSHA-256は 7313722b65519585c7c8bb640bf263f26d45bac0aab45c01ffbafc7548fca64f。
+
+  - id: approval-20261207-bike-blue-ticket-refresh
+    department: engineering-data
+    action: website_publication
+    summary: 自転車の青切符の12月7日収集分を単独で公開する
+    reason: 候補58ファイルの独立再監査が ready_for_ceo と判定されたため
+    risks:
+      - 集計はSNSの公開投稿のサンプルに基づく
+    recommendation: approve
+    evidence:
+      - ".staging/refresh/bike-blue-ticket/20261207/promotion-manifest.json"
+      - "/Volumes/M2-WorkSpace/Projects/副業/SNS反応まっぷ/調査/2026-12-07_自転車の青切符_品質監査.md"
+      - quality/reviews/2026-12-07-bike-blue-ticket-wave-reading.json
+    status: approved
+    requested_at: "2026-12-07"
+    decided_at: "2026-12-07"
+    decision_note: >-
+      承認者は大澤。2026-11-26の既存テーマの更新・公開の委任に基づき、窓口のクロードの承認指示を記録した。
+      manifest_sha256 は f2621e799ae2f803490a5c50c1587eeb126f34fa5c37d402e11783ae5e4a47cc。
+      候補一覧ファイルのSHA-256は c0dc184e9f1b7b1bea3e2af5287d032d727c57aa4570d17836b4057d2253202d。
+      憲法改正と皇室典範の収集期限超過は12月10日の検索比較まで許容する。
+      主張照合日は11月27日のまま。今回の本文確認と資料への新規言及の確認は完了したが、全7主張の一次資料を再照合した記録はない。

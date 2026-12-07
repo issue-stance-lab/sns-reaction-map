@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import copy
+import json
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
 
 from bs4 import BeautifulSoup
@@ -22,6 +24,22 @@ class BikeBlueTicketConnectedTests(unittest.TestCase):
     def setUpClass(cls):
         cls.original = source_for_refresh(ROOT).read_text(encoding="utf-8")
         cls.page = connected.apply(cls.original, activate=True)
+
+    def assert_source_note_keeps_review(self, note, collected_on, count):
+        day = date.fromisoformat(collected_on)
+        expected = (
+            f"{day.month}月{day.day}日に集めた{count}件の意見でも、"
+            "この資料の内容に触れた投稿は見つからなかった。"
+        )
+        self.assertTrue(note.endswith(expected), note)
+
+    def test_source_note_rejects_a_missing_review_or_wrong_count(self):
+        for broken in (
+            "先に確認した投稿では言及がなかった。",
+            "12月7日に集めた612件の意見でも、この資料の内容に触れた投稿は見つからなかった。",
+        ):
+            with self.subTest(note=broken), self.assertRaises(AssertionError):
+                self.assert_source_note_keeps_review(broken, "2026-12-07", 31)
 
     def test_activation_is_explicit_and_other_themes_are_unchanged(self):
         inactive = self.page.replace(connected.START, "<!-- BIKE_CONNECTED_DISABLED -->")
@@ -67,7 +85,12 @@ class BikeBlueTicketConnectedTests(unittest.TestCase):
             self.assertNotIn(phrase, self.page)
         # 表示上の工程文を除いても、再読・調査ログを含む保存データは保持する。
         self.assertEqual(len(data["ocean"]["sunk_continents"]), 4)
-        self.assertTrue(all("今回新たに採用した" in row["sns_note"] for row in data["ocean"]["sunk_continents"]))
+        for row in data["ocean"]["sunk_continents"]:
+            day = row["checked_on"]
+            path = ROOT / "data/bike-blue-ticket_editorial-updates" / f"{day.replace('-', '')}.json"
+            review = json.loads(path.read_text(encoding="utf-8"))
+            count = sum(item["decision"] == "adopt" for item in review["items"])
+            self.assert_source_note_keeps_review(row["sns_note"], day, count)
         self.assertEqual([issue["sub"]["status"] for issue in data["issues"]], ["reread"] * 6)
 
     def test_connection_removes_legacy_dynamic_process_copy(self):

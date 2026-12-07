@@ -35,8 +35,6 @@ REREAD_STANCES = Path("data/bike-blue-ticket_reread-stances.json")
 # social-samples/updates/ に揃うまでの間だけ使う。
 LEGACY_PREVIOUS_WAVE = Path("social-samples/bike-blue-ticket_hermes_cur_20260726.json")
 LEGACY_PREVIOUS_DATE = "2026-07-26"
-# 数字の出所検査に出す前回側のパス。仮名化した公開コピーが無い時代のファイル。
-LEGACY_PREVIOUS_PUBLIC = "social-samples/bike-blue-ticket_hermes_cur_20260726.json"
 
 VOTE_TOPIC = "bike-blue-ticket-issue-stance-v1"
 VOTE_CHOICES = 18
@@ -83,14 +81,8 @@ def _previous_wave(root: Path, current_date: str) -> tuple[Path, str]:
     return root / LEGACY_PREVIOUS_WAVE, LEGACY_PREVIOUS_DATE
 
 
-def _public_wave_path(root: Path, date: str) -> str:
-    """数字の出所検査に見せる、仮名化済みの更新回コピーの相対パス。"""
-    if date == LEGACY_PREVIOUS_DATE and not _wave(root, date).is_file():
-        return LEGACY_PREVIOUS_PUBLIC
-    public = Path("data") / "verification" / "updates" / TOPIC / date / "classified.json"
-    if not (root / public).is_file():
-        raise FileNotFoundError(f"仮名化した更新回コピーがありません: {public}")
-    return str(public)
+def _public_wave_path(date: str) -> Path:
+    return Path("data/verification/updates") / TOPIC / date / "reviewed-comparison.json"
 
 
 def _label(value: str) -> str:
@@ -111,6 +103,7 @@ def _signature_count(path: Path) -> int:
         for row in rows
         if SIGNATURE_PHRASE
         in str(row.get("text") or "").replace("\tSTART\t", "").replace("\tEND\t", "")
+        and row["classification"]["main_issue"] == "その他"
     )
 
 
@@ -121,17 +114,15 @@ def _tide_note(base: dict, signature_count: int) -> str:
         "サンプルの構成比の変化であり、同じ人の意見が移動したことや世論全体の変化を示すものではありません。"
     )
     if signature_count:
-        # 「多数」は件数が2桁あるときだけ。2〜3件でも「多数」と書いてしまい、
-        # 公開文章が実態より大げさになっていた（2026-11-07の回は2件）。
-        scale = "多数" if signature_count >= 10 else "一部"
         note += (
-            f"{base['cur_label']}収集分には、同一文面のオンライン署名の貼り付けが"
-            f"{scale}含まれており、反対側の比率を押し上げています。"
+            f"{base['cur_label']}に集めた意見には、同一文面のオンライン署名を添えた投稿が"
+            f"{signature_count}件ありました。比較に使った件数は各図に表示しています。"
         )
     return note
 
 
-def _apply_tide(root: Path, page: Path, current_wave: Path, current_date: str) -> None:
+def _apply_tide(root: Path, page: Path, previous_wave: Path, current_wave: Path,
+                previous_date: str, current_date: str) -> None:
     sys.path.insert(0, str(root / "scripts"))
     from inject_tide_widget import (  # type: ignore[import-not-found]
         THEMES,
@@ -142,27 +133,21 @@ def _apply_tide(root: Path, page: Path, current_wave: Path, current_date: str) -
     )
 
     base = next(item for item in THEMES if item["slug"] == TOPIC).copy()
-    previous_path, previous_date = _previous_wave(root, current_date)
-    if not previous_path.is_file():
-        raise FileNotFoundError(f"前回更新回がありません: {previous_path}")
-    if not current_wave.is_file():
-        raise FileNotFoundError(f"今回更新回がありません: {current_wave}")
     base["prev_label"] = _label(previous_date)
     base["cur_label"] = _label(current_date)
-    signatures = _signature_count(current_wave)
-    base["note"] = _tide_note(base, signatures)
-    previous = load_classified(
-        previous_path,
-        base["use_relevance_filter"],
-        base.get("exclude_stances"),
-        base.get("exclude_issues"),
+    previous = load_classified(previous_wave, False)
+    current = load_classified(current_wave, False)
+    base["sample_scopes"] = {
+        "stance": "賛成と反対の意見",
+        "issue": "「その他」を除いた論点の意見",
+    }
+    base["note"] = (
+        f"{base['prev_label']}に集めた{len(previous)}件の意見と、"
+        f"{base['cur_label']}に集めた{len(current)}件の意見を比べました。"
+        "割合は自転車の青切符に関する今回と前回の投稿の内訳です。"
     )
-    current = load_classified(
-        current_wave,
-        base["use_relevance_filter"],
-        base.get("exclude_stances"),
-        base.get("exclude_issues"),
-    )
+    if signatures := _signature_count(current_wave):
+        base["note"] += f"今回の同文の反対署名は{signatures}件分にまとめました。"
     tide = generate_tide_section(base, previous, current)
     page.write_text(inject_into_html(page, tide, _load_tide_css()), encoding="utf-8")
 
@@ -236,12 +221,12 @@ def build_unspoken_issue_review(
     population = sum(row.get("is_opinion") is True for row in candidate)
     day = str(review.get("reviewed_at"))
     note_suffix = (
-        f"{day}に今回新たに採用した{len(newly_adopted)}件を本文確認し、"
-        "この事実への新規言及は見つからなかった。母数は前回確認済み分と合わせた全意見数。"
+        f"{_label(day)}に集めた{len(newly_adopted)}件の意見でも、この資料の内容に触れた投稿は見つからなかった。"
     )
     audit_suffix = re.compile(
         r"\s*20\d{2}-\d{2}-\d{2}に今回新たに採用した\d+件を本文確認し、"
         r"この事実への新規言及は見つからなかった。母数は前回確認済み分と合わせた全意見数。"
+        r"|\s*\d{1,2}月\d{1,2}日に集めた\d+件の意見でも、この資料の内容に触れた投稿は見つからなかった。"
     )
     for item in source["items"]:
         pattern = re.compile(str((item.get("match_rule") or {}).get("pattern") or "(?!)"), re.I)
@@ -322,9 +307,9 @@ def _write_config(root: Path, stage: Path, previous_date: str, current_date: str
     for date, side in ((previous_date, "前回側"), (current_date, "今回側")):
         sources.append(
             {
-                "path": _public_wave_path(root, date),
+                "path": _public_wave_path(date).as_posix(),
                 "selectors": ["tide-card"],
-                "reason": f"「世論の潮目」{side}（{date}収集分）の分類結果",
+                "reason": f"「世論の潮目」{side}（{date}収集分）の本文確認後の分類",
             }
         )
     config["number_provenance"]["sources"] = sources
@@ -363,8 +348,26 @@ def build(root: Path, stage: Path, current_date: str) -> dict[Path, Path]:
         sys.path.insert(0, str(root))
     from scripts.bike_layout import source_for_refresh
     current_page = source_for_refresh(root)
-    current_wave = _wave(root, current_date)
     _previous_path, previous_date = _previous_wave(root, current_date)
+    by_id = {str(row["tweet_id"]): row for row in json.loads(candidate.read_text(encoding="utf-8"))}
+    previous_wave = stage / "comparison-previous-reviewed-wave.json"
+    current_wave = stage / "comparison-reviewed-wave.json"
+    from scripts.verification_data import write_verification_file
+    comparison_targets = {}
+    for wave, day in ((previous_wave, previous_date), (current_wave, current_date)):
+        review_path = root / "data" / "bike-blue-ticket_editorial-updates" / f"{day.replace('-', '')}.json"
+        review = json.loads(review_path.read_text(encoding="utf-8"))
+        adopted = [item for item in review["items"] if item["decision"] == "adopt"]
+        rows = [by_id[str(item["tweet_id"])] for item in adopted]
+        for row, item in zip(rows, adopted, strict=True):
+            if row.get("is_opinion") is not True or any(
+                row["classification"][key] != item[key] for key in ("stance", "main_issue")
+            ):
+                raise ValueError(f"{day}の比較入力が本文確認記録と一致しません: {item['tweet_id']}")
+        wave.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        verification = stage / f"comparison-verification-{day}.json"
+        write_verification_file(wave, verification)
+        comparison_targets[_public_wave_path(day)] = verification
 
     first = stage / "candidate"
     second = stage / "idempotence"
@@ -415,10 +418,10 @@ def build(root: Path, stage: Path, current_date: str) -> dict[Path, Path]:
     before_vote = vote_fingerprint(current_page.read_text(encoding="utf-8"))
 
     _run_builders(root, candidate, current_page, first / "page-candidate.html", first, first_opposition)
-    _apply_tide(root, first / "page-candidate.html", current_wave, current_date)
+    _apply_tide(root, first / "page-candidate.html", previous_wave, current_wave, previous_date, current_date)
     _apply_connected_display(root, first / "page-candidate.html")
     _run_builders(root, candidate, first / "page-candidate.html", second / "page-candidate.html", second, second_opposition)
-    _apply_tide(root, second / "page-candidate.html", current_wave, current_date)
+    _apply_tide(root, second / "page-candidate.html", previous_wave, current_wave, previous_date, current_date)
     _apply_connected_display(root, second / "page-candidate.html")
 
     for name in ("page-candidate.html", REREAD_RECORDS.name, CLAIM_RECORDS.name,
@@ -441,6 +444,7 @@ def build(root: Path, stage: Path, current_date: str) -> dict[Path, Path]:
         raise ValueError("保護タグの個数が変わりました: " + ", ".join(changed))
 
     return {
+        **comparison_targets,
         PAGE: first / "page-candidate.html",
         REREAD_RECORDS: first / REREAD_RECORDS.name,
         CLAIM_RECORDS: first / CLAIM_RECORDS.name,

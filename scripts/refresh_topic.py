@@ -1081,6 +1081,23 @@ def prepare_public_candidate_bundle(
     from scripts.consumption_tax_layout import finish as finish_consumption_tax_layout
     layout_targets.update(finish_consumption_tax_layout(candidate_root))
     preserve_other_theme_pages(root, candidate_root, themes, {topic}, layout_targets)
+    if topic == "bike-blue-ticket":
+        prototype = Path("quality/prototypes/bike-blue-ticket-release")
+        for command in (
+            [sys.executable, "scripts/build_articles.py"],
+            [sys.executable, "scripts/build_adoption_registry.py"],
+            [sys.executable, "scripts/build_bike_redesign.py", "--mode", "release",
+             "--output-dir", str(prototype)],
+        ):
+            run(command, label="prepare bike companion artifacts", root=candidate_root)
+        companions = [
+            Path("data/verification/adoption/registry.json"),
+            prototype / "bike-blue-ticket-reaction-map.html",
+            prototype / "build-manifest.json",
+            *[path.relative_to(candidate_root) for path in (candidate_root / "docs/articles").glob("bike-*.html")],
+        ]
+        layout_targets.update({path: candidate_root / path for path in companions
+                               if (candidate_root / path).read_bytes() != (root / path).read_bytes()})
     # 最終レイアウト後の見出しを使って注目枠とトップを作り、台帳も揃える。
     for command in ([sys.executable, "scripts/refresh_featured_slots.py"],
                     [sys.executable, "scripts/build_top_page.py"],

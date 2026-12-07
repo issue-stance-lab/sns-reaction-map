@@ -60,21 +60,26 @@
       "file": "data/bike-blue-ticket_editorial-updates/20261127.json",
       "read_at": "2026-11-27T01:21:56+09:00",
       "reviewer_type": "editorial_ai"
+    },
+    "data/bike-blue-ticket_editorial-updates/20261207.json": {
+      "file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+      "read_at": "2026-12-07T12:55:33+09:00",
+      "reviewer_type": "editorial_ai"
     }
   },
   "population": {
-    "その他": 168,
-    "インフラ整備優先": 92,
-    "ルール曖昧・不信": 86,
-    "免許制要求": 58,
-    "取締り強化賛成": 149,
-    "車道走行への不安": 28
+    "その他": 172,
+    "インフラ整備優先": 95,
+    "ルール曖昧・不信": 94,
+    "免許制要求": 61,
+    "取締り強化賛成": 161,
+    "車道走行への不安": 29
   },
   "その他": {
     "buckets": {
       "abolish": {
         "label": "制度そのものに反対",
-        "count": 67
+        "count": 68
       },
       "distrust": {
         "label": "警察の運用が信用できない",
@@ -82,7 +87,7 @@
       },
       "n_burden": {
         "label": "利用時の負担・不安と行動への影響",
-        "count": 8
+        "count": 9
       },
       "n_education": {
         "label": "交通ルールの理解と安全運転の呼びかけ",
@@ -90,7 +95,7 @@
       },
       "n_effects": {
         "label": "導入後の違反や行動の変化への見方",
-        "count": 12
+        "count": 13
       },
       "n_environment": {
         "label": "道路環境と制度の適合への意見",
@@ -154,7 +159,7 @@
       },
       "ob_safe_compliance": {
         "label": "安全運転と違反を避ける行動",
-        "count": 5
+        "count": 6
       },
       "ob_sidewalk_option": {
         "label": "車道が怖い場合の歩道利用の提案",
@@ -1723,6 +1728,46 @@
         "source_id": "data/bike-blue-ticket_editorial-updates/20261127.json",
         "text_sha256": "368c0e6ad5dc51278862e4eb4e40752a60a9b86416f011aa85e946d6bc54ee90",
         "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2126906835332698430",
+        "bucket": "abolish",
+        "bucket_label": "制度そのものに反対",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "5ec23f51c350fa6f8a5ed3d811d164c222bf6235179f848fa011cceefa04eec8",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2126922858098241679",
+        "bucket": "n_burden",
+        "bucket_label": "利用時の負担・不安と行動への影響",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "5e45b9f77e4260b70956ce8032d309af77bd0ba8e2b1b26087ab887256e4fb8c",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2127943333796597895",
+        "bucket": "n_effects",
+        "bucket_label": "導入後の違反や行動の変化への見方",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "5fcc5b801ff8ba00674c6b035070519d768d09134171885d280a2e6aa5f8c467",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2128558407909282148",
+        "bucket": "ob_safe_compliance",
+        "bucket_label": "安全運転と違反を避ける行動",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "5b168cc73c25acff50b43c3843915700296e9ce5d0af6e4ff8ad7b2774000794",
+        "classification_concern": "none"
       }
     ]
   },
@@ -1738,7 +1783,7 @@
       },
       "place": {
         "label": "走る場所がない",
-        "count": 33
+        "count": 36
       },
       "r_admin_budget": {
         "label": "行政の事後対応と道路予算への批判",
@@ -2569,6 +2614,36 @@
         "source_id": "data/bike-blue-ticket_editorial-updates/20261127.json",
         "text_sha256": "e43a2b51616d004cf82824cb63d64b67c252b446e44a4851573608fba5ba9206",
         "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2126919090023625195",
+        "bucket": "place",
+        "bucket_label": "走る場所がない",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "645c245090411018fb7914218217e0be14017b88e2692f16fcc67cd042be0aed",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2128423342868947437",
+        "bucket": "place",
+        "bucket_label": "走る場所がない",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "60b2880f2ab590cd2b74f71217215b675941cc1e68a1a485055fbbd9b3f298d2",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2129136185989849296",
+        "bucket": "place",
+        "bucket_label": "走る場所がない",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "87d833752255dd0c1514f9550b992835b242a3a9a5ad894f1b7084dfa7d33a8e",
+        "classification_concern": "none"
       }
     ]
   },
@@ -2580,7 +2655,7 @@
       },
       "distrust": {
         "label": "警察の運用が信用できない",
-        "count": 59
+        "count": 63
       },
       "place": {
         "label": "走る場所がない",
@@ -2588,7 +2663,7 @@
       },
       "scope": {
         "label": "対象と順番に異議",
-        "count": 11
+        "count": 15
       },
       "strict": {
         "label": "青切符では足りない",
@@ -2596,6 +2671,16 @@
       }
     },
     "items": [
+      {
+        "tweet_id": "2040558372060368984",
+        "bucket": "distrust",
+        "bucket_label": "警察の運用が信用できない",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "4957c4f6d7006d96d841c10c9a75617be1bbe412324ffa7d0e28b983ee33194e",
+        "classification_concern": "none"
+      },
       {
         "tweet_id": "2041192037207478329",
         "bucket": "scope",
@@ -3339,6 +3424,76 @@
         "source_id": "data/bike-blue-ticket_editorial-updates/20261111.json",
         "text_sha256": "8c118068f19151287f6fe941a2e2d812540d84d756bd8df6e2e194751fb5ef33",
         "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2125928850106540276",
+        "bucket": "scope",
+        "bucket_label": "対象と順番に異議",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "9d98cb677d62b5cddbbabfa0089f9907fc9937b94de8e7b9a2af20968bc69ca2",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2127330221854802380",
+        "bucket": "distrust",
+        "bucket_label": "警察の運用が信用できない",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "93ffb90de661e8d3ddfa6e21d4460afa9c4d5c00c959c4f6f6aea7d8f54446b0",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2128415479412977945",
+        "bucket": "distrust",
+        "bucket_label": "警察の運用が信用できない",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "fa60cee5f0ce79776f38b1f2b327cd6a1b3a5b8e199ef51d87a4c8d8cd33e1b1",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2128679662419378305",
+        "bucket": "scope",
+        "bucket_label": "対象と順番に異議",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "829d555bad7393d8e669907a728389ceeabe11a24a5b7caf9b2f0a712f8a1b80",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2128767033437487170",
+        "bucket": "distrust",
+        "bucket_label": "警察の運用が信用できない",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "919a5191f1429058466d89c2826c122bb906a996e8614d5c75e39bd709af4c45",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2128822391602286905",
+        "bucket": "scope",
+        "bucket_label": "対象と順番に異議",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "d9a62fe5e4becbd2bfe512e3a807495d6919adc7dde68b6d6ce7103ee4de8b87",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2129565570014331233",
+        "bucket": "scope",
+        "bucket_label": "対象と順番に異議",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "7762c9dfe59aa95a643fb02647cdbdccae4691d5535632b642aa616e9b0d08a5",
+        "classification_concern": "none"
       }
     ]
   },
@@ -3350,7 +3505,7 @@
       },
       "r_license_safety": {
         "label": "違反や事故を減らすための免許制要求",
-        "count": 13
+        "count": 14
       },
       "r_luup_licensing": {
         "label": "LUUPにも免許や点数制度を求める比較",
@@ -3370,7 +3525,7 @@
       },
       "r_training_required": {
         "label": "罰則とともに交通ルールの学習を求める声",
-        "count": 14
+        "count": 16
       },
       "scope": {
         "label": "対象と順番に異議",
@@ -3937,6 +4092,36 @@
         "source_id": "data/bike-blue-ticket_editorial-updates/20261127.json",
         "text_sha256": "3b53ec732249b3134388bd2b3babbaf39e6324048a4f7414c4add05c5386dc50",
         "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2126463815667859658",
+        "bucket": "r_license_safety",
+        "bucket_label": "違反や事故を減らすための免許制要求",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "f6fa3a659b645fb367812cfa843514e15563605e23d453de716f762a3dc50a60",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2128048996484812853",
+        "bucket": "r_training_required",
+        "bucket_label": "罰則とともに交通ルールの学習を求める声",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "6161add0a76c3ee1b1d6cf20379175eef66f8505ca68ddb9114ff51da5907fe4",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2129078542294245722",
+        "bucket": "r_training_required",
+        "bucket_label": "罰則とともに交通ルールの学習を求める声",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "9dff1ed14b9decd196f89d751a4b3a43a2b044a531bde6e47e102b9bc1f37827",
+        "classification_concern": "none"
       }
     ]
   },
@@ -3960,11 +4145,11 @@
       },
       "s_dangerous_riding": {
         "label": "危険な走行を問題視し対処を望む",
-        "count": 25
+        "count": 28
       },
       "s_deterrence": {
         "label": "事故や違反を減らす効果を評価・期待する",
-        "count": 6
+        "count": 7
       },
       "s_education": {
         "label": "広報・模範運転・走行場所の明確化を求める",
@@ -3972,7 +4157,7 @@
       },
       "s_enforcement_gap": {
         "label": "導入後も違反が残り取締りの実効性を求める",
-        "count": 36
+        "count": 39
       },
       "s_infrastructure_concern": {
         "label": "インフラより取締りを進める姿勢に疑問",
@@ -3996,15 +4181,15 @@
       },
       "s_shared_responsibility": {
         "label": "自転車にもルール順守と責任を求める",
-        "count": 17
+        "count": 20
       },
       "s_stronger_sanctions": {
         "label": "厳罰化・免許制・対象拡大などを求める",
-        "count": 13
+        "count": 14
       },
       "s_unspecified_support": {
         "label": "理由を詳述せず取締り強化を求める",
-        "count": 7
+        "count": 8
       }
     },
     "items": [
@@ -5491,6 +5676,126 @@
         "source_id": "data/bike-blue-ticket_editorial-updates/20261127.json",
         "text_sha256": "ece4c79bcf74a6397a82e50e88030abae2398fe577024f693b78f20fe04b571e",
         "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2125769014765052039",
+        "bucket": "s_shared_responsibility",
+        "bucket_label": "自転車にもルール順守と責任を求める",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "8a0a322d915675bef5de5bee19ea2f401d0aea78a696be29a9a568fac75eadd1",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2126167099949392053",
+        "bucket": "s_dangerous_riding",
+        "bucket_label": "危険な走行を問題視し対処を望む",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "3755c870e768ce097a28f19a4e0b431dab106daadbded66a0c5f737170d54e1f",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2126364332158304654",
+        "bucket": "s_dangerous_riding",
+        "bucket_label": "危険な走行を問題視し対処を望む",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "48713f29d3d26e880848a8d0b5e66f9c0eff5dded0406971eff07462f0f8154c",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2126969024341061660",
+        "bucket": "s_enforcement_gap",
+        "bucket_label": "導入後も違反が残り取締りの実効性を求める",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "95fd70957db1fcbf0cbb90cb21b6be55fe9036f16578987c3ae1d0b31fc94d8b",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2127029327028269520",
+        "bucket": "s_dangerous_riding",
+        "bucket_label": "危険な走行を問題視し対処を望む",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "99b03a892517fa12e9b966f130a7ec90b07a6b9b68bb770ff329fe8dec1ffadf",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2127282306390057112",
+        "bucket": "s_enforcement_gap",
+        "bucket_label": "導入後も違反が残り取締りの実効性を求める",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "f2b6619b82894d229eb6ef4421bdf657a172bd737d96d4bd739f5de9bd6cbed9",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2127676165376860245",
+        "bucket": "s_shared_responsibility",
+        "bucket_label": "自転車にもルール順守と責任を求める",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "aa8435d7be4111f85075de9c49a2f45d7ad19a1f3bcbbe3da5c32004a932001f",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2128437920491278379",
+        "bucket": "s_stronger_sanctions",
+        "bucket_label": "厳罰化・免許制・対象拡大などを求める",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "db4c77ebf605b074eeecb4a8e76ab8d79f1ad04d5777613149c2449e4ac4cffd",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2128724705788199366",
+        "bucket": "s_deterrence",
+        "bucket_label": "事故や違反を減らす効果を評価・期待する",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "b4bf6cc2f3fc96faf2a32bb22840f368424fd7a434f72dc7e469da9cd5143f68",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2128766014645264516",
+        "bucket": "s_unspecified_support",
+        "bucket_label": "理由を詳述せず取締り強化を求める",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "28ad214bd576ea39f60e16cfe274b2ccd1a908d499e7b04f68c58f93e8bc0b83",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2129332807776518259",
+        "bucket": "s_shared_responsibility",
+        "bucket_label": "自転車にもルール順守と責任を求める",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "28fd925902ff0368bcc956bd69271abbe858f22584f35834480258708638f0af",
+        "classification_concern": "none"
+      },
+      {
+        "tweet_id": "2129382125220839916",
+        "bucket": "s_enforcement_gap",
+        "bucket_label": "導入後も違反が残り取締りの実効性を求める",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "26674741c1837449af0a92edbf0413047baad6e675f8177b4c302ba0f32a6326",
+        "classification_concern": "none"
       }
     ]
   },
@@ -5526,7 +5831,7 @@
       },
       "scope": {
         "label": "対象と順番に異議",
-        "count": 5
+        "count": 6
       },
       "strict": {
         "label": "青切符では足りない",
@@ -5534,6 +5839,16 @@
       }
     },
     "items": [
+      {
+        "tweet_id": "2040276341548101900",
+        "bucket": "scope",
+        "bucket_label": "対象と順番に異議",
+        "review_kind": "editorial_body_reread",
+        "body_reviewed": true,
+        "source_id": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "text_sha256": "6b0569b0cbaa722d2ab013db9347e1d8e660655f0fb738aa9da77783679abaea",
+        "classification_concern": "none"
+      },
       {
         "tweet_id": "2061443794344747198",
         "bucket": "scope",
@@ -6976,19 +7291,61 @@
       ],
       "bucket_reassignments": [],
       "note": "過去の除外承認とは別の今回の本文確認。保留は原本候補の外に保持。"
+    },
+    "data/bike-blue-ticket_editorial-updates/20261207.json": {
+      "excluded_ids": [
+        "2127017988918284298",
+        "2126166376780058784",
+        "2126147346488799646",
+        "2129322706063819108",
+        "2129141376755576858",
+        "2129136183498383547",
+        "2128806061377454398",
+        "2128667394717692015",
+        "2128378524939764059",
+        "2127239827678769397",
+        "2126282087439503473",
+        "2126269824380830083",
+        "2129392139587170394",
+        "2128795775345860804",
+        "2128682472959582434",
+        "2127298829221535821",
+        "2126246148604064132",
+        "2125789140583333949",
+        "2049956831569871235",
+        "2018490276655071342",
+        "2129060468459479489",
+        "2128977270329274592",
+        "2127919185577873705",
+        "2127641660284953024",
+        "2127523062459343319",
+        "2127220723165086120",
+        "2126961965616750846",
+        "2129229798040015198",
+        "2128842070295212198",
+        "2127149338510193022",
+        "2127021289751945705",
+        "2126104909695344990",
+        "2125814945426399402"
+      ],
+      "held_ids": [],
+      "overlap_ids": [],
+      "bucket_reassignments": [],
+      "note": "過去の除外承認とは別の今回の本文確認。保留は原本候補の外に保持。"
     }
   },
   "input_sha256": {
     "data/bike-blue-ticket_opposition_reread.json": "70ca8976567cddaf0b8ef10f6a8eb78800beb07a41b968699b0e0fd1d0579df0",
     "data/bike-blue-ticket_editorial-supplement.json": "4254d679d4b7cc548d3bdfa14fa9c4b9b283a7255dac43e3a9191dd1f6fdb1a3",
     "data/bike-blue-ticket_editorial-reread-20260906.json": "f293338ab2ab05e83d5cff1b5f4ae4b440c3b1f83ae64248e7c04a3538d145cb",
-    "social-samples/bike-blue-ticket_2d_classified.json": "1aaaab241a16ab7f009129ae5f62cba5d9419f87cdfcabe68221f2635e1549ea",
+    ".staging/refresh/bike-blue-ticket/20261207/cumulative-candidate.json": "351cc1e8612c30528fc4c94904251c7f6cfc2caad8e12c889bbe90cf96df6558",
     "data/bike-blue-ticket_editorial-updates/20260912.json": "b8124685bafbbf30aba70edc07e3151a56d06834217f049935cf6645559d9802",
     "data/bike-blue-ticket_editorial-updates/20260928.json": "0ea0e6482a5e11f4a9f6e7b6a548b109f5578ba4550fb0a2b1fcc07cbdc9d6be",
     "data/bike-blue-ticket_editorial-updates/20261011.json": "f1520a6666c0db84b9fe00460405943c25c32eea08b99b708d71e701a6406b9d",
     "data/bike-blue-ticket_editorial-updates/20261023.json": "c463f942bf35e1a616d368a63c4950b2ada8ac4ddbb1e5ca1997920013b072dd",
     "data/bike-blue-ticket_editorial-updates/20261107.json": "3dc0591227256b9ab4316884b9b919cc6fb50a0057e7e8cbe570fb7b34fbb489",
     "data/bike-blue-ticket_editorial-updates/20261111.json": "754f8d61db1f8068ce3a78bf11b45318b31e044df559a58f2c11a8231e19e9d0",
-    "data/bike-blue-ticket_editorial-updates/20261127.json": "47bb77acea1f74c05def1a96ea1bfbbce17d326ceb8c6189bedc791a641243a7"
+    "data/bike-blue-ticket_editorial-updates/20261127.json": "47bb77acea1f74c05def1a96ea1bfbbce17d326ceb8c6189bedc791a641243a7",
+    "data/bike-blue-ticket_editorial-updates/20261207.json": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42"
   }
 }

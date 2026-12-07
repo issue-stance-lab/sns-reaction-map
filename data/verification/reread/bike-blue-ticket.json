@@ -4,8 +4,8 @@
   "snapshot_at": "2026-09-06T13:22:53.827514+00:00",
   "canonical_sha256": "23edd58fc4f5eae513d4b7a500da5ee0254fbe2008b2b6e9e57d41896fe55f6e",
   "sources": {
-    "data/bike-blue-ticket_issues-reread.json": "b401bbff37bd3677b55ce1faae9e922f9cdf9fa3e6acd7b53166f3bdfb49e5de",
-    "data/bike-blue-ticket_opposition_reread.json": "70ca8976567cddaf0b8ef10f6a8eb78800beb07a41b968699b0e0fd1d0579df0",
+    "data/bike-blue-ticket_issues-reread.json": "72bb37c0b95dfe151c74f37003bb06977566339bf0e88e74bfa1be1755b62508",
+    "data/bike-blue-ticket_opposition_reread.json": "1172d73b32b32ee3049a753725de1546c57975118083c62dd3b6bda778c41ea5",
     "data/bike-blue-ticket_editorial-supplement.json": "4254d679d4b7cc548d3bdfa14fa9c4b9b283a7255dac43e3a9191dd1f6fdb1a3",
     "data/bike-blue-ticket_editorial-reread-20260906.json": "f293338ab2ab05e83d5cff1b5f4ae4b440c3b1f83ae64248e7c04a3538d145cb",
     "data/bike-blue-ticket_editorial-updates/20260912.json": "b8124685bafbbf30aba70edc07e3151a56d06834217f049935cf6645559d9802",
@@ -17,7 +17,8 @@
     "quality/reviews/2026-11-07-bike-blue-ticket-wave-reading.json": "07e7e8212322b8a7136dfae2c66ce514801d58e0f042b6a30947435488ecf98e",
     "data/bike-blue-ticket_editorial-updates/20261111.json": "754f8d61db1f8068ce3a78bf11b45318b31e044df559a58f2c11a8231e19e9d0",
     "quality/reviews/2026-11-11-bike-blue-ticket-wave-reading.json": "00e2da424167f8821f69863b1bbeaa85c7ed82a17b7204c10cd5964c1f1db047",
-    "data/bike-blue-ticket_editorial-updates/20261127.json": "47bb77acea1f74c05def1a96ea1bfbbce17d326ceb8c6189bedc791a641243a7"
+    "data/bike-blue-ticket_editorial-updates/20261127.json": "47bb77acea1f74c05def1a96ea1bfbbce17d326ceb8c6189bedc791a641243a7",
+    "data/bike-blue-ticket_editorial-updates/20261207.json": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42"
   },
   "source_date_labels": {
     "data/bike-blue-ticket_issues-reread.json": "2026-08-17（旧記録の日付） / 2026-09-06（追加分の本文再読日） / 2026-09-06T06:21:45.680273+00:00（追加本文確認）",
@@ -32,7 +33,8 @@
     "quality/reviews/2026-11-07-bike-blue-ticket-wave-reading.json": "2026-11-07",
     "data/bike-blue-ticket_editorial-updates/20261111.json": "2026-11-11T22:23:54+09:00",
     "quality/reviews/2026-11-11-bike-blue-ticket-wave-reading.json": "2026-11-11",
-    "data/bike-blue-ticket_editorial-updates/20261127.json": "2026-11-27T01:21:56+09:00"
+    "data/bike-blue-ticket_editorial-updates/20261127.json": "2026-11-27T01:21:56+09:00",
+    "data/bike-blue-ticket_editorial-updates/20261207.json": "2026-12-07T12:55:33+09:00"
   },
   "records": [
     {
@@ -70,6 +72,25 @@
         "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
         "source_file": "data/bike-blue-ticket_editorial-updates/20261011.json",
         "source_sha256": "f1520a6666c0db84b9fe00460405943c25c32eea08b99b708d71e701a6406b9d",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
+      "baseline_text_sha256": "cc20d2d660fa082da05e2780627779d07407423c4d544e32d8cd6bcbc30ed045",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "013606a0aab83486c0ad0cd628b991936486759e6a41b9cdfc78d0f9cd8f56b8",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "cc20d2d660fa082da05e2780627779d07407423c4d544e32d8cd6bcbc30ed045",
+        "reason_sha256": "94596b0c7d7eb00e551e4e133bb7365bb421345c730b870824df10229e689e97",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
         "bucket": "excluded_information_or_off_topic"
       }
     },
@@ -166,6 +187,25 @@
         "source_file": "quality/reviews/2026-10-23-bike-blue-ticket-wave-reading.json",
         "source_sha256": "265eed0753677828fab92562bbb845cedbf98a3a0faf9fb14c88497560868419",
         "bucket": "non-opinion"
+      }
+    },
+    {
+      "baseline_text_sha256": "9ddae5092db82a399d77b632ccddfb045540a211a38832a65bdee8334bb5e957",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "0451cf71fd5f9c33c24301a3220c3e436a40e4fffe7a5341f355f4ba0bd042f1",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "9ddae5092db82a399d77b632ccddfb045540a211a38832a65bdee8334bb5e957",
+        "reason_sha256": "91005944954a3dea37524fb0106fb06d73324b8b8fd9fb40c12d928611567ec1",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
       }
     },
     {
@@ -397,6 +437,25 @@
       }
     },
     {
+      "baseline_text_sha256": "f6fa3a659b645fb367812cfa843514e15563605e23d453de716f762a3dc50a60",
+      "is_opinion": true,
+      "main_issue": "免許制要求",
+      "post_key": "085baa25d8b63ed36dce0b59d89cbf8d72ee3411ec65ea2625ffa2f7c1d56a43",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "f6fa3a659b645fb367812cfa843514e15563605e23d453de716f762a3dc50a60",
+        "reason_sha256": "32d45456af1d48837f056130a011bd9ebb4ce8bb2f5b076abe74cba41403e7ad",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "r_license_safety"
+      }
+    },
+    {
       "post_key": "0899bf805dd14cf81e3da33be4a2feaa0b6986129459963a3af32dd18f732274",
       "baseline_text_sha256": "11c39587d2a58812ecf4de67e3eec377e245f6fa7c193021e67c56610f9038cb",
       "main_issue": "ルール曖昧・不信",
@@ -549,6 +608,25 @@
       }
     },
     {
+      "baseline_text_sha256": "6c8e756d3da272e49d5387e3f214b7950fb9521b28ff79cd27ee803806e87ba2",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "0b0811d44cf14aab96589f53de00219249c67395f259242ff034f2452170b9d1",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "6c8e756d3da272e49d5387e3f214b7950fb9521b28ff79cd27ee803806e87ba2",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
       "post_key": "0b4605525be537210982c57ac5cb7a518681659ced111d2bc6ccab40316ca3a0",
       "baseline_text_sha256": "457749d96371a7629f7f7a3cc06bd46e7686f37cd35d45df8da0e24f6731b8bd",
       "main_issue": "免許制要求",
@@ -622,6 +700,25 @@
         "source_file": "data/bike-blue-ticket_editorial-updates/20260928.json",
         "source_sha256": "0ea0e6482a5e11f4a9f6e7b6a548b109f5578ba4550fb0a2b1fcc07cbdc9d6be",
         "bucket": "strict"
+      }
+    },
+    {
+      "baseline_text_sha256": "60b2880f2ab590cd2b74f71217215b675941cc1e68a1a485055fbbd9b3f298d2",
+      "is_opinion": true,
+      "main_issue": "インフラ整備優先",
+      "post_key": "0c5b4c0e7e99264f2dfad023dc54a1d56759407af193d8b1122ca51e389d61a7",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "60b2880f2ab590cd2b74f71217215b675941cc1e68a1a485055fbbd9b3f298d2",
+        "reason_sha256": "f3031ffaa5af48622b833257a6eb7c6ff31479fa6a194c786977942f038dc017",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "place"
       }
     },
     {
@@ -834,6 +931,44 @@
       }
     },
     {
+      "baseline_text_sha256": "c24a730adbf0e5c732b7c0cd0c1e0da2fa64f30a4123322d84588ee49a29e6d6",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "0f2e265d490c72f8cb491e8ea73c3fd353ef6813f06f1a315f4c949ef07d2749",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "c24a730adbf0e5c732b7c0cd0c1e0da2fa64f30a4123322d84588ee49a29e6d6",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
+      "baseline_text_sha256": "3755c870e768ce097a28f19a4e0b431dab106daadbded66a0c5f737170d54e1f",
+      "is_opinion": true,
+      "main_issue": "取締り強化賛成",
+      "post_key": "0f37315c4d4dcb725be5a73af1f2fd7ed3ab5579e17b3e9c6b1c571855dea6c5",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "3755c870e768ce097a28f19a4e0b431dab106daadbded66a0c5f737170d54e1f",
+        "reason_sha256": "d9f311ee6396988af57c1ccb63419cae7bb06db1589086268d64d9d636484b0e",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "s_dangerous_riding"
+      }
+    },
+    {
       "post_key": "0f5d8c7563b1d3d3016a626977104c83a2837596df2ccdd56cbbde93b008a91d",
       "baseline_text_sha256": "fd305d812aa99868f11366588b99cb01bac1485c4d6e801feda6d33b4e547c24",
       "main_issue": "その他",
@@ -1021,6 +1156,25 @@
         "source_file": "data/bike-blue-ticket_editorial-supplement.json",
         "source_sha256": "4254d679d4b7cc548d3bdfa14fa9c4b9b283a7255dac43e3a9191dd1f6fdb1a3",
         "bucket": "distrust"
+      }
+    },
+    {
+      "baseline_text_sha256": "0c8432ebeac3195812f53359f86ed31f2ad216ac8b2e10b0da94877aefee5781",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "11260ace1c9f71f3f20d0b7bf0bbc04f6cf838d47723c39c4d7fab61264623bd",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "0c8432ebeac3195812f53359f86ed31f2ad216ac8b2e10b0da94877aefee5781",
+        "reason_sha256": "94596b0c7d7eb00e551e4e133bb7365bb421345c730b870824df10229e689e97",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
       }
     },
     {
@@ -1385,6 +1539,25 @@
       }
     },
     {
+      "baseline_text_sha256": "ad5e4f5a73975f1f3a7150277ca96eacbee593c743fe8707dbc019954b8ce776",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "17bf0589ea1c7db97e1655a2ce92d0d6da85a0f7975e4150c0d27bc55cb28654",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "ad5e4f5a73975f1f3a7150277ca96eacbee593c743fe8707dbc019954b8ce776",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
       "baseline_text_sha256": "4fa12a664e30fdabf15f43c8e0460275376c21de04118eec6b835ba094525384",
       "is_opinion": false,
       "main_issue": "その他",
@@ -1651,6 +1824,25 @@
       }
     },
     {
+      "baseline_text_sha256": "d9a62fe5e4becbd2bfe512e3a807495d6919adc7dde68b6d6ce7103ee4de8b87",
+      "is_opinion": true,
+      "main_issue": "ルール曖昧・不信",
+      "post_key": "1b6a95cf5e1566821c40c8be1d0bf1d13b17aa4d7b244fa8495bbbff8a597e2d",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "d9a62fe5e4becbd2bfe512e3a807495d6919adc7dde68b6d6ce7103ee4de8b87",
+        "reason_sha256": "4398eaf442aa78cc71206899ecaa7c416590726992378ed0673cd888b277d0dc",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "scope"
+      }
+    },
+    {
       "post_key": "1b9c1ea099db8e84e1045cfa2ff7780afa5b65ceadf1b1d67b8523d0c9314a3c",
       "baseline_text_sha256": "43bc8d6316c5c91d48044b952a2d57c4fafd8bccf7362120c83595a876127b94",
       "main_issue": "その他",
@@ -1686,6 +1878,25 @@
         "source_file": "data/bike-blue-ticket_editorial-reread-20260906.json",
         "source_sha256": "f293338ab2ab05e83d5cff1b5f4ae4b440c3b1f83ae64248e7c04a3538d145cb",
         "bucket": "s_shared_responsibility"
+      }
+    },
+    {
+      "baseline_text_sha256": "f873694fa0891ed9fb053543b9ec6dd5e499bbc37c3f84c6445d9510c6f54841",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "1be5a3e42f243479389328e8baea52b16514b620941680f7e890ba1fa9af742c",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "f873694fa0891ed9fb053543b9ec6dd5e499bbc37c3f84c6445d9510c6f54841",
+        "reason_sha256": "94596b0c7d7eb00e551e4e133bb7365bb421345c730b870824df10229e689e97",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
       }
     },
     {
@@ -2050,6 +2261,25 @@
       }
     },
     {
+      "baseline_text_sha256": "6161add0a76c3ee1b1d6cf20379175eef66f8505ca68ddb9114ff51da5907fe4",
+      "is_opinion": true,
+      "main_issue": "免許制要求",
+      "post_key": "1ff64ee98a3ac9719e34c5e6eea4815ccf95930d4b474406711b957a95decd6d",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "6161add0a76c3ee1b1d6cf20379175eef66f8505ca68ddb9114ff51da5907fe4",
+        "reason_sha256": "16ceccbfb149a3b9bc95dfc079fb6868de95f506b0eed2d2725a1344b5c8bf8b",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "r_training_required"
+      }
+    },
+    {
       "baseline_text_sha256": "b7007aeadc189bc7e00286a6dadcf2d8a5e67ad0aa7432c4bea632f1fd2d082d",
       "is_opinion": true,
       "main_issue": "取締り強化賛成",
@@ -2313,6 +2543,25 @@
         "source_file": "data/bike-blue-ticket_editorial-reread-20260906.json",
         "source_sha256": "f293338ab2ab05e83d5cff1b5f4ae4b440c3b1f83ae64248e7c04a3538d145cb",
         "bucket": "n_effects"
+      }
+    },
+    {
+      "baseline_text_sha256": "99b03a892517fa12e9b966f130a7ec90b07a6b9b68bb770ff329fe8dec1ffadf",
+      "is_opinion": true,
+      "main_issue": "取締り強化賛成",
+      "post_key": "23ce418345bf735e5e04600bb2bad013cb0e717bf59c6c6f1236e18fe0cc5f46",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "99b03a892517fa12e9b966f130a7ec90b07a6b9b68bb770ff329fe8dec1ffadf",
+        "reason_sha256": "23be8342c6fc44ff0a97a5ef46f5e809ff3ef53db66196f88d028ae47487b29d",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "s_dangerous_riding"
       }
     },
     {
@@ -2753,6 +3002,25 @@
       }
     },
     {
+      "baseline_text_sha256": "cdb70663e3c8de82637c8fe773c5f7e279ac4ab9b98ffd0746b09f86d98f2c3a",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "292715274db7bf97b078286d046ef9da060a380cd1fef07d308f0701c75daeef",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "cdb70663e3c8de82637c8fe773c5f7e279ac4ab9b98ffd0746b09f86d98f2c3a",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
       "post_key": "29356bdd41ec853809e4175ca1b0eeea82c61cd38aebf2bdf610fc8bd8dbb501",
       "baseline_text_sha256": "2a0b1e3459a0c98f8e21cf8ef1dd6ef7d46e55de48a83623405688b22ba1757e",
       "main_issue": "ルール曖昧・不信",
@@ -2978,6 +3246,25 @@
         "source_file": "data/bike-blue-ticket_editorial-reread-20260906.json",
         "source_sha256": "f293338ab2ab05e83d5cff1b5f4ae4b440c3b1f83ae64248e7c04a3538d145cb",
         "bucket": "ob_moped_enforcement"
+      }
+    },
+    {
+      "baseline_text_sha256": "6b0569b0cbaa722d2ab013db9347e1d8e660655f0fb738aa9da77783679abaea",
+      "is_opinion": true,
+      "main_issue": "車道走行への不安",
+      "post_key": "2b5ebf48c6b346515d1a37f28fad2785cea0621d84018a96c877c7a87ffb6f2b",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "6b0569b0cbaa722d2ab013db9347e1d8e660655f0fb738aa9da77783679abaea",
+        "reason_sha256": "833ac6ca778119b3663fe82b9ad5c50d38b8d0f989845a2c3c0ccd4aa97fc02d",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "scope"
       }
     },
     {
@@ -3380,6 +3667,25 @@
       }
     },
     {
+      "baseline_text_sha256": "f9b5c553fb00e1a7b16680bcfd76d4899efe6d4fe04a41b41a3c0d4b21a7eb40",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "30e2c56c58224df35e4c52be48987f8f0c93c6cde6b5daee8f49e5dd8323cc38",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "f9b5c553fb00e1a7b16680bcfd76d4899efe6d4fe04a41b41a3c0d4b21a7eb40",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
       "post_key": "30fca71bd384c12b4307a6b5c54275e2919952d8fc6a5d5a001798df214aa15e",
       "baseline_text_sha256": "38d36ec9c5d859d8e4152c7db285f3f2329036278aeba7f6ed67f06ab9f09a88",
       "main_issue": "その他",
@@ -3414,6 +3720,25 @@
         "reason_sha256": "1e0273a9c3b82d2dd505658d41421f9b7ddf330c791a10320d839cec41073492",
         "source_file": "data/bike-blue-ticket_editorial-reread-20260906.json",
         "source_sha256": "f293338ab2ab05e83d5cff1b5f4ae4b440c3b1f83ae64248e7c04a3538d145cb",
+        "bucket": "s_dangerous_riding"
+      }
+    },
+    {
+      "baseline_text_sha256": "48713f29d3d26e880848a8d0b5e66f9c0eff5dded0406971eff07462f0f8154c",
+      "is_opinion": true,
+      "main_issue": "取締り強化賛成",
+      "post_key": "316702f00e15e679244189eb16f9073275d895aeec60b8690f6f00c90e1f8a09",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "48713f29d3d26e880848a8d0b5e66f9c0eff5dded0406971eff07462f0f8154c",
+        "reason_sha256": "a940e1710128ac1524e591e8b06d0fa107d547203062f6cb68f3fd04d4c5db8d",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
         "bucket": "s_dangerous_riding"
       }
     },
@@ -3510,6 +3835,25 @@
         "source_file": "quality/reviews/2026-10-23-bike-blue-ticket-wave-reading.json",
         "source_sha256": "265eed0753677828fab92562bbb845cedbf98a3a0faf9fb14c88497560868419",
         "bucket": "non-opinion"
+      }
+    },
+    {
+      "baseline_text_sha256": "fae23a24406e821d9e6294d13ca3299a76ca1cfdcdfd4366ee6c6d7489417608",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "328cb741b73d616eca158802ed33b80ae9087cc1872ece2c8e44f2c41f0e8801",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "fae23a24406e821d9e6294d13ca3299a76ca1cfdcdfd4366ee6c6d7489417608",
+        "reason_sha256": "4dab3ce053c4896d8d22c882caff06dd8dbf0a943ea0f5d24d4aaa98017850c2",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
       }
     },
     {
@@ -3757,6 +4101,44 @@
         "source_file": "data/bike-blue-ticket_editorial-reread-20260906.json",
         "source_sha256": "f293338ab2ab05e83d5cff1b5f4ae4b440c3b1f83ae64248e7c04a3538d145cb",
         "bucket": "s_dangerous_riding"
+      }
+    },
+    {
+      "baseline_text_sha256": "e663325335722356cd92ae562be583e6cac19ea59f87b1f045e38d8e53f9a6a4",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "378745c6f6279971b7bde8df1841e42f2c5309bef840f01f349282da1711a36d",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "e663325335722356cd92ae562be583e6cac19ea59f87b1f045e38d8e53f9a6a4",
+        "reason_sha256": "aeaa0083cb4d3bea8573218ea9f9ea17751aac168a18068164f81eb003559d83",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
+      "baseline_text_sha256": "829d555bad7393d8e669907a728389ceeabe11a24a5b7caf9b2f0a712f8a1b80",
+      "is_opinion": true,
+      "main_issue": "ルール曖昧・不信",
+      "post_key": "378aecc76ec94810071a5f4b7fbbd2032c1e5785a4e3ef4062c8ec9634a0b587",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "829d555bad7393d8e669907a728389ceeabe11a24a5b7caf9b2f0a712f8a1b80",
+        "reason_sha256": "708a58486c4b7196d39c41362b9ea618cd25c1f77ae53b68748f4ee374531130",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "scope"
       }
     },
     {
@@ -4099,6 +4481,25 @@
         "source_file": "data/bike-blue-ticket_editorial-reread-20260906.json",
         "source_sha256": "f293338ab2ab05e83d5cff1b5f4ae4b440c3b1f83ae64248e7c04a3538d145cb",
         "bucket": "n_information"
+      }
+    },
+    {
+      "baseline_text_sha256": "1e38362fbdfd967e0ef7ad207bbef5526318c8ce01b411feba545c54d0116de6",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "3c329a7308e2bce24c503db97c7189cb6cf45d13fc67fc214584a7016a68aae4",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "1e38362fbdfd967e0ef7ad207bbef5526318c8ce01b411feba545c54d0116de6",
+        "reason_sha256": "94596b0c7d7eb00e551e4e133bb7365bb421345c730b870824df10229e689e97",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
       }
     },
     {
@@ -4577,6 +4978,25 @@
       }
     },
     {
+      "baseline_text_sha256": "f2b6619b82894d229eb6ef4421bdf657a172bd737d96d4bd739f5de9bd6cbed9",
+      "is_opinion": true,
+      "main_issue": "取締り強化賛成",
+      "post_key": "44643d67c76bf63905e99b5fccda6144070cfda632fedb6eb15200044b8f01e3",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "f2b6619b82894d229eb6ef4421bdf657a172bd737d96d4bd739f5de9bd6cbed9",
+        "reason_sha256": "66bd627aba3a7b850d582af8fef8f8f176b308cd70162811b16b5e2a2dad5145",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "s_enforcement_gap"
+      }
+    },
+    {
       "baseline_text_sha256": "da995171aefd7a1519069e492ef154454b7b1c09003fd685abf2e30c1202e150",
       "is_opinion": true,
       "main_issue": "取締り強化賛成",
@@ -4612,6 +5032,25 @@
         "source_file": "quality/reviews/2026-11-07-bike-blue-ticket-wave-reading.json",
         "source_sha256": "07e7e8212322b8a7136dfae2c66ce514801d58e0f042b6a30947435488ecf98e",
         "bucket": "s_dangerous_riding"
+      }
+    },
+    {
+      "baseline_text_sha256": "fa60cee5f0ce79776f38b1f2b327cd6a1b3a5b8e199ef51d87a4c8d8cd33e1b1",
+      "is_opinion": true,
+      "main_issue": "ルール曖昧・不信",
+      "post_key": "452ba8c449f65c80d1604bfd18064a6222d921dd440eac86fe1c30438cb0be23",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "fa60cee5f0ce79776f38b1f2b327cd6a1b3a5b8e199ef51d87a4c8d8cd33e1b1",
+        "reason_sha256": "8437b711918c2b4ea14dc07cb11c878cc92f776a7e9bc35538ef9f0f8f990811",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "distrust"
       }
     },
     {
@@ -5318,6 +5757,25 @@
       }
     },
     {
+      "baseline_text_sha256": "477dc0698b5b04ae0deb62234b30e0d2a22a87432311f118c08c4740b50ffc76",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "520def54d98d103a36db6a259e01ad348d849de06ab72e6400c5e8a1917dbc3d",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "477dc0698b5b04ae0deb62234b30e0d2a22a87432311f118c08c4740b50ffc76",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
       "baseline_text_sha256": "69049b98af3d96992d000bbc32c020bf67acce8828c3930697bad803c731de12",
       "is_opinion": false,
       "main_issue": "その他",
@@ -5717,6 +6175,25 @@
       }
     },
     {
+      "baseline_text_sha256": "7583f7eb4f0689cc4ac1927170cb0bb5ca5946675d31e523aa1360823ad1d8d6",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "56f679a10a03b99d42941d194984951a6899b292208e848a2d0d4a093a4d893c",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "7583f7eb4f0689cc4ac1927170cb0bb5ca5946675d31e523aa1360823ad1d8d6",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
       "post_key": "57299875b721dd64f2d4a9406da1973a1438d6a7549dda4d44ca2537e0b08324",
       "baseline_text_sha256": "9c44902d3216275ac33c1f07aacbecb9ff08f7c1b8c45af90e9dbcc3aa927d00",
       "main_issue": "その他",
@@ -5980,6 +6457,25 @@
         "source_file": "quality/reviews/2026-10-23-bike-blue-ticket-wave-reading.json",
         "source_sha256": "265eed0753677828fab92562bbb845cedbf98a3a0faf9fb14c88497560868419",
         "bucket": "s_deterrence"
+      }
+    },
+    {
+      "baseline_text_sha256": "e01042b230835c041129b837cae181c9327634d6c9f9f3fa6667632a8db0e7c9",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "5ba2a3cdf9c297cc1db492a316c133b1b289fbdf6fa5c2c72e2e4b8bdd04c3e5",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "e01042b230835c041129b837cae181c9327634d6c9f9f3fa6667632a8db0e7c9",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
       }
     },
     {
@@ -6401,6 +6897,25 @@
       }
     },
     {
+      "baseline_text_sha256": "26674741c1837449af0a92edbf0413047baad6e675f8177b4c302ba0f32a6326",
+      "is_opinion": true,
+      "main_issue": "取締り強化賛成",
+      "post_key": "5f844034f054e62fef63206bafb6d2a305368ac979393185a969173070d69b21",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "26674741c1837449af0a92edbf0413047baad6e675f8177b4c302ba0f32a6326",
+        "reason_sha256": "884be93172c5e8599d356aa3489857a09f609e128157fec2cd7681c84bd7ba81",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "s_enforcement_gap"
+      }
+    },
+    {
       "baseline_text_sha256": "a95aa8109249a9ed13658f7572e3c1eb47e2dab9c86193ab5346cfb55ad74f27",
       "is_opinion": false,
       "main_issue": "その他",
@@ -6572,6 +7087,25 @@
       }
     },
     {
+      "baseline_text_sha256": "12bcb02ebf863c5880a9960521e939f55a01b6e445e189612f2cc690c9e607f2",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "6468e46639c58d5fccf02a89a86cb5bee35154ab175ecd75b983b980e3cfe138",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "12bcb02ebf863c5880a9960521e939f55a01b6e445e189612f2cc690c9e607f2",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
       "baseline_text_sha256": "8bb13618e046a70739388b7df6210fbbb9ee914095ba25ed3acdf3e502e95ac6",
       "is_opinion": true,
       "main_issue": "ルール曖昧・不信",
@@ -6648,6 +7182,25 @@
       }
     },
     {
+      "baseline_text_sha256": "5ec23f51c350fa6f8a5ed3d811d164c222bf6235179f848fa011cceefa04eec8",
+      "is_opinion": true,
+      "main_issue": "その他",
+      "post_key": "6531a49bd722420888216bc6ade81a91e690af3ffcde8310a84cc73a14763835",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "5ec23f51c350fa6f8a5ed3d811d164c222bf6235179f848fa011cceefa04eec8",
+        "reason_sha256": "a2f8f5d53ac1072707e11e7a3724b7021afa57c08982cbf73c391a1a4303c37d",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "abolish"
+      }
+    },
+    {
       "baseline_text_sha256": "934c437601ad11833d77bf2815865568f4042ac2d91c556b8bdab2dbe6aee5c2",
       "is_opinion": true,
       "main_issue": "その他",
@@ -6702,6 +7255,25 @@
         "source_file": "data/bike-blue-ticket_opposition_reread.json",
         "source_sha256": "4dd8137e86c98a9cbf33bcbc6449251daefa2f94121fadfa872d832b869241be",
         "bucket": "scope"
+      }
+    },
+    {
+      "baseline_text_sha256": "a37011cf33ccbcd6bd6a552a5bb61aaaf15eead9ed63fce12575b71bf351ee46",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "66b6c8eee399755bfa251573c15d35547d56f2b7da2fa3e06d4f1927a41c4f8a",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "a37011cf33ccbcd6bd6a552a5bb61aaaf15eead9ed63fce12575b71bf351ee46",
+        "reason_sha256": "aeaa0083cb4d3bea8573218ea9f9ea17751aac168a18068164f81eb003559d83",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
       }
     },
     {
@@ -6968,6 +7540,25 @@
         "source_file": "data/bike-blue-ticket_opposition_reread.json",
         "source_sha256": "4dd8137e86c98a9cbf33bcbc6449251daefa2f94121fadfa872d832b869241be",
         "bucket": "abolish"
+      }
+    },
+    {
+      "baseline_text_sha256": "de27b8c37d8a750d8f5938dba780daa8518dbe8187ae190bf22db4bdba46b91f",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "69aa999c7bc6a7636e8c2b82ff212c45ad6e7ef3d9872336b75e701c47fe7bd7",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "de27b8c37d8a750d8f5938dba780daa8518dbe8187ae190bf22db4bdba46b91f",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
       }
     },
     {
@@ -7275,6 +7866,44 @@
       }
     },
     {
+      "baseline_text_sha256": "aa8435d7be4111f85075de9c49a2f45d7ad19a1f3bcbbe3da5c32004a932001f",
+      "is_opinion": true,
+      "main_issue": "取締り強化賛成",
+      "post_key": "6ee32736032be9fee494d35182558c43976945dec716c8ea0b366cd11532389e",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "aa8435d7be4111f85075de9c49a2f45d7ad19a1f3bcbbe3da5c32004a932001f",
+        "reason_sha256": "974bf3343988150d7fb98ba7b2f2476da480e313d2adef046e5dc64249c23999",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "s_shared_responsibility"
+      }
+    },
+    {
+      "baseline_text_sha256": "95fd70957db1fcbf0cbb90cb21b6be55fe9036f16578987c3ae1d0b31fc94d8b",
+      "is_opinion": true,
+      "main_issue": "取締り強化賛成",
+      "post_key": "6f24583a40c5f9747ff0f80a0aa4033aeb885261b974d664a71786e6a995ec92",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "95fd70957db1fcbf0cbb90cb21b6be55fe9036f16578987c3ae1d0b31fc94d8b",
+        "reason_sha256": "311a6f345b23986fece958cefa93210e8adb36d38cd8eabbe5bfa9b69c4cd898",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "s_enforcement_gap"
+      }
+    },
+    {
       "baseline_text_sha256": "3b778c85e4f95ba1aa2899ed6e297ede4d11d730fb888c68568f5fc8aa66ccdc",
       "is_opinion": false,
       "main_issue": "免許制要求",
@@ -7500,6 +8129,25 @@
         "source_file": "data/bike-blue-ticket_editorial-updates/20261011.json",
         "source_sha256": "f1520a6666c0db84b9fe00460405943c25c32eea08b99b708d71e701a6406b9d",
         "bucket": "r_training_required"
+      }
+    },
+    {
+      "baseline_text_sha256": "9d98cb677d62b5cddbbabfa0089f9907fc9937b94de8e7b9a2af20968bc69ca2",
+      "is_opinion": true,
+      "main_issue": "ルール曖昧・不信",
+      "post_key": "727aee1cfe18ac9be60b64074e2abc71d40635112c8d8e2338bcd9b4d4ba6fcb",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "9d98cb677d62b5cddbbabfa0089f9907fc9937b94de8e7b9a2af20968bc69ca2",
+        "reason_sha256": "3d327873106f3b8fe3ceeeaf092b51fc98e8a00b50365332757aad8f5d54e7b7",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "scope"
       }
     },
     {
@@ -8054,6 +8702,25 @@
       }
     },
     {
+      "baseline_text_sha256": "27ab524a84df94e02313b7dfa12c80025b9eb7cd66542b2d0782f2435c2e1be7",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "7a2f40fd18d25fecdfef59bceea44c4e1b5ec57f361a67e1fa14936cbc0c5aa1",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "27ab524a84df94e02313b7dfa12c80025b9eb7cd66542b2d0782f2435c2e1be7",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
       "baseline_text_sha256": "f3a8a95ded0915b372eec82fdf401d3be7e64f5e52d03aaa131eab5e0a5d30f6",
       "is_opinion": true,
       "main_issue": "ルール曖昧・不信",
@@ -8605,6 +9272,63 @@
       }
     },
     {
+      "baseline_text_sha256": "2e27d0256980d47745083b56e8694951840447c4f8b715db2188a77561363f2f",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "8131d2392512b71dd198ba6e20008ee683161f5f298e833405aef5b244b97439",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "2e27d0256980d47745083b56e8694951840447c4f8b715db2188a77561363f2f",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
+      "baseline_text_sha256": "db4c77ebf605b074eeecb4a8e76ab8d79f1ad04d5777613149c2449e4ac4cffd",
+      "is_opinion": true,
+      "main_issue": "取締り強化賛成",
+      "post_key": "819953e45925fabf131ccdc753539e1471aa8842edf429cecc9cc59f34efc725",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "db4c77ebf605b074eeecb4a8e76ab8d79f1ad04d5777613149c2449e4ac4cffd",
+        "reason_sha256": "a64edba3f2f9823698b6c19ad05acebddc8df10a78dbec8809a703e472fc9d63",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "s_stronger_sanctions"
+      }
+    },
+    {
+      "baseline_text_sha256": "82a003b8cb2bb113049a3c8e5b2802f9f62000dcdb624a39abfddd6b9d049ed5",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "81e0667840eb0264b04ad08cd63f848db3c3705e39b3db378636f88ade1f6c89",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "82a003b8cb2bb113049a3c8e5b2802f9f62000dcdb624a39abfddd6b9d049ed5",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
       "baseline_text_sha256": "7654b7a038b805276093f4b95e1196696f846d251f6e5906f13511d3a5c6678b",
       "is_opinion": true,
       "main_issue": "免許制要求",
@@ -9115,6 +9839,25 @@
         "source_file": "data/bike-blue-ticket_editorial-supplement.json",
         "source_sha256": "4254d679d4b7cc548d3bdfa14fa9c4b9b283a7255dac43e3a9191dd1f6fdb1a3",
         "bucket": "place"
+      }
+    },
+    {
+      "baseline_text_sha256": "5e45b9f77e4260b70956ce8032d309af77bd0ba8e2b1b26087ab887256e4fb8c",
+      "is_opinion": true,
+      "main_issue": "その他",
+      "post_key": "89524410950027ad59f4f6a8198af2bc3e9fd3ab1173843a055a882623d4cd79",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "5e45b9f77e4260b70956ce8032d309af77bd0ba8e2b1b26087ab887256e4fb8c",
+        "reason_sha256": "b647d9996224b13a51c467a80a593680a957e32c84fb3623b0f229f893e08363",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "n_burden"
       }
     },
     {
@@ -9688,6 +10431,25 @@
       }
     },
     {
+      "baseline_text_sha256": "4957c4f6d7006d96d841c10c9a75617be1bbe412324ffa7d0e28b983ee33194e",
+      "is_opinion": true,
+      "main_issue": "ルール曖昧・不信",
+      "post_key": "90ba485f039c9ca415d5f009c6d12b24bfd7261f1dfbebdc7c231308b5ffafa2",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "4957c4f6d7006d96d841c10c9a75617be1bbe412324ffa7d0e28b983ee33194e",
+        "reason_sha256": "d115e5c5685e380fee5351922c4a397805038cc9b5842eb5b26d26eea1cc68e9",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "distrust"
+      }
+    },
+    {
       "baseline_text_sha256": "0fd844ce86a9131c02c794740a3c426f3a7298d9762525a8ca4842ecc72e1933",
       "is_opinion": true,
       "main_issue": "インフラ整備優先",
@@ -9780,6 +10542,25 @@
         "source_file": "data/bike-blue-ticket_opposition_reread.json",
         "source_sha256": "4dd8137e86c98a9cbf33bcbc6449251daefa2f94121fadfa872d832b869241be",
         "bucket": "place"
+      }
+    },
+    {
+      "baseline_text_sha256": "76990e729493d16e79c76bbac7899ba8a00a0b6f81dccd8d4937d6d5442b11e2",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "91a782a2ee5388f371d69f7872f1787db2bd81e46882efc5bbf90562982b669e",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "76990e729493d16e79c76bbac7899ba8a00a0b6f81dccd8d4937d6d5442b11e2",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
       }
     },
     {
@@ -9913,6 +10694,25 @@
         "source_file": "data/bike-blue-ticket_editorial-reread-20260906.json",
         "source_sha256": "f293338ab2ab05e83d5cff1b5f4ae4b440c3b1f83ae64248e7c04a3538d145cb",
         "bucket": "n_information"
+      }
+    },
+    {
+      "baseline_text_sha256": "919a5191f1429058466d89c2826c122bb906a996e8614d5c75e39bd709af4c45",
+      "is_opinion": true,
+      "main_issue": "ルール曖昧・不信",
+      "post_key": "94efcc63b77cae2d454d41c32b25dd17278e644b310f68908fabd1d56ddace9f",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "919a5191f1429058466d89c2826c122bb906a996e8614d5c75e39bd709af4c45",
+        "reason_sha256": "d21a8bf4abc3cd6356fa52b10dc30c6355842d7f350ba1658b21b3e4d0f4b1ba",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "distrust"
       }
     },
     {
@@ -10885,6 +11685,25 @@
       }
     },
     {
+      "baseline_text_sha256": "0abaab85aae5dc54fe337c2816555d37634402113af00534e2a97cd4e18af02e",
+      "is_opinion": false,
+      "main_issue": "ルール曖昧・不信",
+      "post_key": "a1ecc07318e7a0d7ad0c2eef2eba0200d98dd3b34d9a0794e85eb1102df8e072",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "0abaab85aae5dc54fe337c2816555d37634402113af00534e2a97cd4e18af02e",
+        "reason_sha256": "27406892f620139816737e116e6f3d319f4ff89538470f04ff803660c828974b",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
       "baseline_text_sha256": "aff8bc20a79ca7a5a7e72286e209ddc86c31ec9d998056ffd58e4da5b0595c35",
       "is_opinion": false,
       "main_issue": "その他",
@@ -11265,6 +12084,25 @@
       }
     },
     {
+      "baseline_text_sha256": "46f152d303da48898024a698327e2577eb8821a5618701d6addc4b3709ae9232",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "a8f511f211b3bc7fad896ef6f945f3f02b48e9f48530fe09e0a2b8f3a9f77a6d",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "46f152d303da48898024a698327e2577eb8821a5618701d6addc4b3709ae9232",
+        "reason_sha256": "94596b0c7d7eb00e551e4e133bb7365bb421345c730b870824df10229e689e97",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
       "post_key": "a9a162865066bed717c6a615c94c1b6633371c6cb51df159a41cc8b344a5bc66",
       "baseline_text_sha256": "4ae930a021bc6aa215e8578bc512bdf450a7f4401d3ba22acf2735db2d4c87dd",
       "main_issue": "その他",
@@ -11414,6 +12252,25 @@
         "source_file": "quality/reviews/2026-11-07-bike-blue-ticket-wave-reading.json",
         "source_sha256": "07e7e8212322b8a7136dfae2c66ce514801d58e0f042b6a30947435488ecf98e",
         "bucket": "n_education"
+      }
+    },
+    {
+      "baseline_text_sha256": "28ad214bd576ea39f60e16cfe274b2ccd1a908d499e7b04f68c58f93e8bc0b83",
+      "is_opinion": true,
+      "main_issue": "取締り強化賛成",
+      "post_key": "abd49205edb106989009d518c24671d336624151b5642ee4e257a180cc7032a0",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "28ad214bd576ea39f60e16cfe274b2ccd1a908d499e7b04f68c58f93e8bc0b83",
+        "reason_sha256": "f3234b39931b96dfd5c1c56d70853b2a9b2aeb9bb82f404e4c4cf47575a454cd",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "s_unspecified_support"
       }
     },
     {
@@ -11664,6 +12521,25 @@
       }
     },
     {
+      "baseline_text_sha256": "87d833752255dd0c1514f9550b992835b242a3a9a5ad894f1b7084dfa7d33a8e",
+      "is_opinion": true,
+      "main_issue": "インフラ整備優先",
+      "post_key": "aee36dc1bcd082cf3ac227b4eec003f9ebaa0fd06bbdea6fd3b2f9167427b377",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "87d833752255dd0c1514f9550b992835b242a3a9a5ad894f1b7084dfa7d33a8e",
+        "reason_sha256": "b4f542281916d3fea00386ef5d42692fc1f0e11425e87ff24e2fde99aed318e2",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "place"
+      }
+    },
+    {
       "post_key": "aefd3b41a7b49fd788a20609d4d5410968770a5663436ee91db45967d6e7d887",
       "baseline_text_sha256": "11a008150641c40ea371a1679a7efdba4f0d5c5a0b2dc92f494d24118dcfbcfc",
       "main_issue": "取締り強化賛成",
@@ -11775,6 +12651,25 @@
         "source_file": "data/bike-blue-ticket_editorial-updates/20260912.json",
         "source_sha256": "b8124685bafbbf30aba70edc07e3151a56d06834217f049935cf6645559d9802",
         "bucket": "r_training_required"
+      }
+    },
+    {
+      "baseline_text_sha256": "7762c9dfe59aa95a643fb02647cdbdccae4691d5535632b642aa616e9b0d08a5",
+      "is_opinion": true,
+      "main_issue": "ルール曖昧・不信",
+      "post_key": "b162f5d4bfbbe1bcf940e69caaf11c34e3e02ef816f44b05b4bdf2bb618435a0",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "7762c9dfe59aa95a643fb02647cdbdccae4691d5535632b642aa616e9b0d08a5",
+        "reason_sha256": "2bfaf909a907c99908a16c0d0413f96369db255eacb94e334ecc24368a3e74f7",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "scope"
       }
     },
     {
@@ -12250,6 +13145,25 @@
         "source_file": "data/bike-blue-ticket_editorial-updates/20260912.json",
         "source_sha256": "b8124685bafbbf30aba70edc07e3151a56d06834217f049935cf6645559d9802",
         "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
+      "baseline_text_sha256": "645c245090411018fb7914218217e0be14017b88e2692f16fcc67cd042be0aed",
+      "is_opinion": true,
+      "main_issue": "インフラ整備優先",
+      "post_key": "ba0a0af8064d18c61e318aafa005a93d119ac816830c48504bb2924fab098ea9",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "645c245090411018fb7914218217e0be14017b88e2692f16fcc67cd042be0aed",
+        "reason_sha256": "76b53f2f49b3e64f608dc17f117b482c7cd1ef6fa8476bb8a0f1b21e999f7f3e",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "place"
       }
     },
     {
@@ -13032,6 +13946,44 @@
       }
     },
     {
+      "baseline_text_sha256": "5b168cc73c25acff50b43c3843915700296e9ce5d0af6e4ff8ad7b2774000794",
+      "is_opinion": true,
+      "main_issue": "その他",
+      "post_key": "c6d682884f6ef5b84150bd7b3b5f8cfea96755a7ded4613ed95d978846c85641",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "5b168cc73c25acff50b43c3843915700296e9ce5d0af6e4ff8ad7b2774000794",
+        "reason_sha256": "1e14d13ea690575f0474cddd932a6424e78425ce1c9f798fbc5a80da67e1db6b",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "ob_safe_compliance"
+      }
+    },
+    {
+      "baseline_text_sha256": "9dff1ed14b9decd196f89d751a4b3a43a2b044a531bde6e47e102b9bc1f37827",
+      "is_opinion": true,
+      "main_issue": "免許制要求",
+      "post_key": "c6e2b0c49751fe95e62f8051fa395d6075a980af2736b7a92c9c7a242dfc3c20",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "9dff1ed14b9decd196f89d751a4b3a43a2b044a531bde6e47e102b9bc1f37827",
+        "reason_sha256": "f814acafd6fbdcdd188dfc154dfc1a00735e8dafd1520d47a3cd102f9a3187a7",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "r_training_required"
+      }
+    },
+    {
       "post_key": "c70526369efec3d6bb44bcb9ee0d28b162450cca2095cc978a9fe0b3c50365bd",
       "baseline_text_sha256": "8f65cf4ed7b9c7eb79dcbbea7a782b7a35971afbc8133503c485ad551afa0d26",
       "main_issue": "その他",
@@ -13390,6 +14342,25 @@
         "source_file": "data/bike-blue-ticket_editorial-updates/20261011.json",
         "source_sha256": "f1520a6666c0db84b9fe00460405943c25c32eea08b99b708d71e701a6406b9d",
         "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
+      "baseline_text_sha256": "b4bf6cc2f3fc96faf2a32bb22840f368424fd7a434f72dc7e469da9cd5143f68",
+      "is_opinion": true,
+      "main_issue": "取締り強化賛成",
+      "post_key": "cadce62be68d30bc89b1685f77ee0b5c3ce040b2ddbaa25479c1577f42ce1889",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "b4bf6cc2f3fc96faf2a32bb22840f368424fd7a434f72dc7e469da9cd5143f68",
+        "reason_sha256": "56da1c00f39ed4a097e10ec688cde82173ce57f1749d53e798bb52d4aabdb1d8",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "s_deterrence"
       }
     },
     {
@@ -14115,6 +15086,25 @@
       }
     },
     {
+      "baseline_text_sha256": "38508d193ea3951826b196758d8001a21107b20462c5f9d25195f6df7f42dfe5",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "d37022104037f2ee63b4d24d9152f708fabe74c44b1b2f9e40949d0eea91ec88",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "38508d193ea3951826b196758d8001a21107b20462c5f9d25195f6df7f42dfe5",
+        "reason_sha256": "ab1e58d172cb98c934adffd186f6c7a472de3e3e156d1b24efe88bd08e15d866",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
       "baseline_text_sha256": "2ff412e1fb6aacaaa51a147e4d30f8a0060233f9dc7b0f4d42b03579685778b4",
       "is_opinion": false,
       "main_issue": "その他",
@@ -14168,6 +15158,25 @@
         "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
         "source_file": "data/bike-blue-ticket_editorial-updates/20261011.json",
         "source_sha256": "f1520a6666c0db84b9fe00460405943c25c32eea08b99b708d71e701a6406b9d",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
+      "baseline_text_sha256": "b5134c57fb6e74dd41d24924ef6b56dc1a179703e362ce740d7d78dec3556d23",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "d4e742107af59637e8c848b1754b90ef371a6f484e2f664e195d1abe83ec71ca",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "b5134c57fb6e74dd41d24924ef6b56dc1a179703e362ce740d7d78dec3556d23",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
         "bucket": "excluded_information_or_off_topic"
       }
     },
@@ -15198,6 +16207,25 @@
       }
     },
     {
+      "baseline_text_sha256": "28fd925902ff0368bcc956bd69271abbe858f22584f35834480258708638f0af",
+      "is_opinion": true,
+      "main_issue": "取締り強化賛成",
+      "post_key": "e193132788098b2529d37f44de4b7e8f34544b8636c009147c9269813ce5c8a7",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "28fd925902ff0368bcc956bd69271abbe858f22584f35834480258708638f0af",
+        "reason_sha256": "4743b7f5764ffaae5faef726d43820d7d70bf1f79d8b1ae0c220f5afeffff86a",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "s_shared_responsibility"
+      }
+    },
+    {
       "baseline_text_sha256": "424f68c3af8b5eb9135a87e30ba5e9fd4e1ce7325f64d034879ccaeea662f876",
       "is_opinion": true,
       "main_issue": "インフラ整備優先",
@@ -15233,6 +16261,25 @@
         "source_file": "data/bike-blue-ticket_editorial-reread-20260906.json",
         "source_sha256": "f293338ab2ab05e83d5cff1b5f4ae4b440c3b1f83ae64248e7c04a3538d145cb",
         "bucket": "n_information"
+      }
+    },
+    {
+      "baseline_text_sha256": "61f71305681eba4090548aadbb1ee69b69ff74a7da2f2a84b636e64291bbd0df",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "e219b94feae45e50ce0be98206e87746f57445fabd6e1074095dcdd0968c192f",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "61f71305681eba4090548aadbb1ee69b69ff74a7da2f2a84b636e64291bbd0df",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
       }
     },
     {
@@ -15366,6 +16413,25 @@
         "source_file": "data/bike-blue-ticket_editorial-reread-20260906.json",
         "source_sha256": "f293338ab2ab05e83d5cff1b5f4ae4b440c3b1f83ae64248e7c04a3538d145cb",
         "bucket": "ob_safe_compliance"
+      }
+    },
+    {
+      "baseline_text_sha256": "93ffb90de661e8d3ddfa6e21d4460afa9c4d5c00c959c4f6f6aea7d8f54446b0",
+      "is_opinion": true,
+      "main_issue": "ルール曖昧・不信",
+      "post_key": "e3a267ce714ffbef66e8928db342fb56b418da55cee9d1e8511a8f17f50469d3",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "93ffb90de661e8d3ddfa6e21d4460afa9c4d5c00c959c4f6f6aea7d8f54446b0",
+        "reason_sha256": "19e0de49f682bb49896a9ce14d4470539823674c433ad5feed79461e7ed76c2b",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "distrust"
       }
     },
     {
@@ -15974,6 +17040,25 @@
         "source_file": "quality/reviews/2026-11-11-bike-blue-ticket-wave-reading.json",
         "source_sha256": "00e2da424167f8821f69863b1bbeaa85c7ed82a17b7204c10cd5964c1f1db047",
         "bucket": "distrust"
+      }
+    },
+    {
+      "baseline_text_sha256": "3396e63c38efe5e78f877e49910cbbf007a509cb14af44d05ddeba88efe061ea",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "eb3ca29b2005b8682ae3f2328ab4e4045c74ddb11a0328b79bb3310d7236d5e7",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "3396e63c38efe5e78f877e49910cbbf007a509cb14af44d05ddeba88efe061ea",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
       }
     },
     {
@@ -16642,6 +17727,25 @@
       }
     },
     {
+      "baseline_text_sha256": "a4d4e62ba4bde187055d5dbff2be6c1189d154f8cbb572563a1cd4153fc523c9",
+      "is_opinion": false,
+      "main_issue": "インフラ整備優先",
+      "post_key": "f29cc12125ba64de2d490d06f5f8fb8287a44d7cd34e64473a84c94053b78d93",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "a4d4e62ba4bde187055d5dbff2be6c1189d154f8cbb572563a1cd4153fc523c9",
+        "reason_sha256": "aeaa0083cb4d3bea8573218ea9f9ea17751aac168a18068164f81eb003559d83",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
       "baseline_text_sha256": "b39ec2258085a419a32e199cffef1fb6d688c9ff3c9365eee9e7e8edf861686b",
       "is_opinion": true,
       "main_issue": "その他",
@@ -16658,6 +17762,25 @@
         "source_file": "quality/reviews/2026-10-23-bike-blue-ticket-wave-reading.json",
         "source_sha256": "265eed0753677828fab92562bbb845cedbf98a3a0faf9fb14c88497560868419",
         "bucket": "ob_policy_process"
+      }
+    },
+    {
+      "baseline_text_sha256": "12760fefd26403a02008b18b519a780d494fd3680aa279adbb369b14f9051186",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "f2e29a742a2e411feda06f045719ec81222361e7b1e1ecc48377775118fb9cc8",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "12760fefd26403a02008b18b519a780d494fd3680aa279adbb369b14f9051186",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
       }
     },
     {
@@ -16794,6 +17917,44 @@
       }
     },
     {
+      "baseline_text_sha256": "163c688ef683d07d4bd869405aac6dd72ffad53d89057f31ab3a5fa477df07f6",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "f5440084eac0aea071f7dab9cbe6757bc52b1e58ab71174cc95ac46059e1e0a1",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "163c688ef683d07d4bd869405aac6dd72ffad53d89057f31ab3a5fa477df07f6",
+        "reason_sha256": "49a5f1e3393073e4881cf59a360e57acec07231eb45950e380e45251e4fd2192",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
+      "baseline_text_sha256": "8a0a322d915675bef5de5bee19ea2f401d0aea78a696be29a9a568fac75eadd1",
+      "is_opinion": true,
+      "main_issue": "取締り強化賛成",
+      "post_key": "f58d30637df39c514a3d017997764a471e4e6b203d0813811ce28a1083e52468",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "8a0a322d915675bef5de5bee19ea2f401d0aea78a696be29a9a568fac75eadd1",
+        "reason_sha256": "eeb38d0c6509e6749ed53d35f86d74d03757dd7fe839284e03684ca8e47c4983",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "s_shared_responsibility"
+      }
+    },
+    {
       "post_key": "f59d1fc530dbe7815dcf75d77fdbafa9da97dfe72ce504f2b08a8be968768ecc",
       "baseline_text_sha256": "efc27a3c87a723e735e2d1075dcebb4bc35fdca1ece0417b53028db8ad61c058",
       "main_issue": "その他",
@@ -16924,6 +18085,25 @@
         "source_file": "quality/reviews/2026-11-11-bike-blue-ticket-wave-reading.json",
         "source_sha256": "00e2da424167f8821f69863b1bbeaa85c7ed82a17b7204c10cd5964c1f1db047",
         "bucket": "scope"
+      }
+    },
+    {
+      "baseline_text_sha256": "611cfa447e5cc2f04f4c340793d2f8525cc931485d0fa874eb6d685a72966fc0",
+      "is_opinion": false,
+      "main_issue": "取締り強化賛成",
+      "post_key": "f733525f9a193c865cf1bc7cb8ae2c1f3fd48f7e2659cfd7ad02ea5c4473b5d8",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "611cfa447e5cc2f04f4c340793d2f8525cc931485d0fa874eb6d685a72966fc0",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
       }
     },
     {
@@ -17345,6 +18525,25 @@
       }
     },
     {
+      "baseline_text_sha256": "7d9ab359a70d3b563aa2fd103039c4d03e9302fb842489b67c08919addd4601d",
+      "is_opinion": false,
+      "main_issue": "その他",
+      "post_key": "fcf056ed1a331da6a75ee41c59402a241768893926564a484fc2197378a8f15e",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "7d9ab359a70d3b563aa2fd103039c4d03e9302fb842489b67c08919addd4601d",
+        "reason_sha256": "b47e72038f492a8365bda3fe1d82d5e19ec119ae32a8ce0ba7e71d0598c1da92",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "excluded_information_or_off_topic"
+      }
+    },
+    {
       "post_key": "fcf7da46d30f121ae1d0e951a4218284075befe973f6cd953dd8e2fd51c2fb48",
       "baseline_text_sha256": "5cdb57ed4472f1dc2b1891c34985646984e2a2fb1cd58bae5a7956d26b973df4",
       "main_issue": "その他",
@@ -17437,6 +18636,25 @@
         "source_file": "data/bike-blue-ticket_editorial-updates/20260912.json",
         "source_sha256": "b8124685bafbbf30aba70edc07e3151a56d06834217f049935cf6645559d9802",
         "bucket": "ob_policy_process"
+      }
+    },
+    {
+      "baseline_text_sha256": "5fcc5b801ff8ba00674c6b035070519d768d09134171885d280a2e6aa5f8c467",
+      "is_opinion": true,
+      "main_issue": "その他",
+      "post_key": "fe0de4147ea43bb12a27b152c8a01f35d6709f366e95b08cb57bf51f0bc4cb15",
+      "review": {
+        "kind": "editorial_body_reread",
+        "evidence_quality": "verified",
+        "read_at": "2026-12-07T12:55:33+09:00",
+        "reviewer_type": "editorial_ai",
+        "reviewer": "Codex（編集担当）＋Claude Sonnet 読み手2名（初回分類を伏せて本文判定）",
+        "method_version": "bike-new-collection-editorial-review-v1",
+        "text_sha256": "5fcc5b801ff8ba00674c6b035070519d768d09134171885d280a2e6aa5f8c467",
+        "reason_sha256": "4efe4c8e32790a25e72d7e781fedf6ccfbad9652e6c41cc143d4d6f495c9c797",
+        "source_file": "data/bike-blue-ticket_editorial-updates/20261207.json",
+        "source_sha256": "1a2318ce64a4e7fe94a0b8a26a6705d5565186c07d58800893851cd32bae8c42",
+        "bucket": "n_effects"
       }
     },
     {
