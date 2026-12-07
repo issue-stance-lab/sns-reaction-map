@@ -484,7 +484,9 @@ class RedesignCandidateTests(unittest.TestCase):
         summary.decompose()
         original_related = self.src.select_one("#related-topics")
         self.assertEqual(related.get_text(), original_related.get_text())
-        self.assertEqual(related.select(".related-grid a"), original_related.select(".related-grid a"))
+        for selector in (".related-grid a", ".related-grid img"):
+            self.assertEqual([item.attrs for item in related.select(selector)],
+                             [item.attrs for item in original_related.select(selector)])
         self.assertEqual(str(self.s.select_one("#related-theme-tracking")), str(self.src.select_one("#related-theme-tracking")))
         top_footer = BeautifulSoup((ROOT / "docs/index.html").read_text(encoding="utf-8"), "html.parser").select_one("body > footer")
         self.assertEqual(self.s.select_one("body > footer"), top_footer)
