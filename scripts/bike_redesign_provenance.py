@@ -73,6 +73,8 @@ def _stance_numbers(node, stances: list[dict], counts: dict[str, int], where: st
 
 
 def verified_selectors(source: str, root: Path) -> dict[str, str]:
+    from scripts.theme_height_folds import verify_fold_count
+
     root = Path(root)
     soup = BeautifulSoup(source, "html.parser")
     public = json.loads((root / PUBLIC).read_text(encoding="utf-8"))
@@ -91,6 +93,17 @@ def verified_selectors(source: str, root: Path) -> dict[str, str]:
               for label in (planet.get("sub_issues") or {})}
     common = _strings({k: v for k, v in reading.items() if k != "issues"})
     result: dict[str, str] = {}
+
+    for section, items, label in (
+        ("#theme-articles", ".theme-list-fold > ul > li", "このテーマの解説記事"),
+        ("#related-topics", ".theme-list-fold > .related-grid a", "あわせて読めるテーマ"),
+        ("#bop-fines", ".bop-fines__list > li", "違反別の反則金"),
+        (".bop-answer--after", ".bop-steps > li", "青切符を受け取ってからの手続き"),
+        (".bop-foot", ".bop-foot__links > li", "制度を確認した資料"),
+    ):
+        selector = f"{section} .theme-list-fold > summary"
+        if verify_fold_count(soup, selector, label, len(soup.select(f"{section} {items}"))):
+            result[selector] = "同じ折りたたみ内の一覧と照合した件数"
 
     # 冒頭の件数欄：立場の合計（公開JSONの論点×立場を足し直す）と論点別件数
     totals: Counter = Counter()
@@ -140,6 +153,9 @@ def verified_selectors(source: str, root: Path) -> dict[str, str]:
         # 理由区分：再読データの明細を数え直す（区分の件数と、区分ごとの立場）
         rr = reread.get(label)
         if rr:
+            bucket_count = len(rr["buckets"])
+            if verify_fold_count(panel, ".fr-reasons > .theme-list-fold > summary", "投稿に挙がった理由", bucket_count):
+                allowed.add(bucket_count)
             for bid, bucket in rr["buckets"].items():
                 items = [i for i in rr["items"] if i["bucket"] == bid]
                 _check(len(items) == int(bucket["count"]), f"{iid} の理由 {bid} の集計と明細")

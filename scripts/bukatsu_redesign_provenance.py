@@ -122,6 +122,8 @@ def verified_selectors_v2(source, root):
     from pathlib import Path
     base = _v2_tools()
     _check, _fmt, _numbers, _band, _norm = base._check, base._fmt, base._numbers, base._band, base._norm
+    from scripts.theme_height_folds import verify_fold_count
+
     root = Path(root)
     soup = BeautifulSoup(source, "html.parser")
     public = json.loads((root / V2_PUBLIC).read_text(encoding="utf-8"))
@@ -138,6 +140,15 @@ def verified_selectors_v2(source, root):
     common = base._strings({k: v for k, v in reading.items() if k != "issues"})
     trend = _v2_trend_panels(source)
     result = {}
+
+    for section, items, label in (
+        ("#theme-articles", ".theme-list-fold > ul > li", "このテーマの解説記事"),
+        ("#related-topics", ".theme-list-fold > .related-grid a", "あわせて読めるテーマ"),
+        ("#bko-steps", ".bko-steps__list > li", "改革の日程と節目"),
+    ):
+        selector = f"{section} .theme-list-fold > summary"
+        if verify_fold_count(soup, selector, label, len(soup.select(f"{section} {items}"))):
+            result[selector] = "同じ折りたたみ内の一覧と照合した件数"
 
     # 冒頭の件数欄：立場の合計（公開JSONの論点×立場を足し直す）・論点別件数・収集件数
     totals = Counter()
@@ -177,6 +188,9 @@ def verified_selectors_v2(source, root):
         allowed.update(by.values())
         rr = reread.get(label)
         if rr:
+            bucket_count = len(rr["buckets"])
+            if verify_fold_count(panel, ".fr-reasons > .theme-list-fold > summary", "投稿に挙がった理由", bucket_count):
+                allowed.add(bucket_count)
             for bid, bucket in rr["buckets"].items():
                 items = [i for i in rr["items"] if i["bucket"] == bid]
                 _check(len(items) == int(bucket["count"]), f"{iid} の理由 {bid} の集計と明細")

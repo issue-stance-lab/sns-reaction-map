@@ -43,3 +43,13 @@ FOLD_CSS = """
   outline-offset: 2px;
 }
 """
+
+
+def verify_fold_count(scope: Tag, selector: str, label: str, count: int) -> bool:
+    summary = scope.select_one(selector)
+    if summary is None:
+        return False  # 折りたたみ追加前の検査用HTMLにも対応する
+    expected = f"{label} {count}件"
+    if summary.get_text(strip=True) != expected:
+        raise ValueError(f"折りたたみの見出しが一覧の件数と違います（期待値 {expected}）")
+    return True
