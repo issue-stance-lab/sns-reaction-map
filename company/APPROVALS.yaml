@@ -3404,3 +3404,25 @@ items:
       補足の data/bike-blue-ticket_issues-reread.json のSHA-256は cab186b288f5c8dfd949a43768079c9a203c69307ae555c1e2617b19d23d7d1d。
       窓口のクロードが共通再読台帳の出所指紋の更新を承認した。差分は sources にある data/bike-blue-ticket_issues-reread.json のSHA-256の1値のみ。
       補足の data/verification/reread/bike-blue-ticket.json のSHA-256は 3c021dc725708f9981fbf5e50180e2fd831b86bb0c0238d1a811c928ba0b6eaf。
+
+  - id: approval-20261207-task-109
+    department: engineering-data
+    action: website_publication
+    summary: 部活動と自転車の青切符のスマホ表示を短くする
+    reason: 幅375pxで両候補が13,000px以下となり、本文とリンクの照合で削除が0件だったため
+    risks:
+      - 補足一覧を読むには見出しを開く操作が必要になる
+    recommendation: approve
+    evidence:
+      - ".staging/task-109/bukatsu/build-manifest.json"
+      - ".staging/task-109/bike/build-manifest.json"
+      - tasks/task-109.md
+    status: approved
+    requested_at: "2026-12-07"
+    decided_at: "2026-12-07"
+    decision_note: >-
+      承認者は大澤。2026-11-26の既存テーマの更新・公開の委任に基づき、窓口のクロードの承認指示を記録した。
+      部活動の候補SHA-256は 7bd8f3ca2d74fb0f01d5a4db80ee1302e50e2604ee5979000d04923841c70931。
+      部活動の全文・印刷版の候補SHA-256は 8a4ab4d7224775519d54ad9c42b7d09e2a6ae037193cdcb84cb230dd08d9425c。
+      自転車の青切符の候補SHA-256は 42c5d24b28bd0e16a54748558a46b1d51d91e087a4d8f566cf036485df168613。
+      憲法改正と皇室典範の収集期限超過は12月10日の検索比較まで許容する。両テーマの公開ページは変更しない。

@@ -601,6 +601,8 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str
         head += [_block(source, name) for name in INTEGRATIONS]
     head.append("</head>")
 
+    from theme_height_folds import FOLD_CSS, fold, fold_band, fold_reasons
+
     body_soup = BeautifulSoup(body, "html.parser")
     opening_section = body_soup.select_one("div.bko-page > section.bko")
     if opening_section is None:
@@ -621,6 +623,10 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str
     compact = d["cfg"]["compact"]
     _classroom(body_soup)
     head.insert(head.index("</head>"), _faq_json_ld(body_soup, d["faq_jsonld"]))
+    schedule = body_soup.select_one(".bko-steps__list")
+    fold([schedule], "改革の日程と節目", len(schedule.select(":scope > li")))
+    fold_reasons(body_soup)
+    head.insert(head.index("</head>"), "<style>" + FOLD_CSS + "</style>")
     body_html = str(body_soup)
     if "../../../docs/" in body_html or "試作" in BeautifulSoup(body_html, "html.parser").get_text():
         raise ValueError("試作用の相対パスか「試作」の語が残っています")
@@ -646,11 +652,12 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str
     page += _header() + "\n<main>\n"
     page += (body_html[:background_at] + _trend_band(trend, panels, compact) + "\n"
              + _vote_section(src) + "\n" + body_html[background_at:])
-    page += _articles_band(root)
+    page += fold_band(_articles_band(root), "#theme-articles > ul", ":scope > li", "このテーマの解説記事")
     # 作り方と詳細データは、他の新デザインと同じく1つの折りたたみに入れる
     page += (f'<details class="cap-band cap-fold cap-method" id="cap-method"><summary>{escape(compact["method_fold"])}</summary>'
              '<div class="cap-trust">' + trust + "</div>\n" + _detail(src, d) + "</details>\n")
-    page += str(_band(src, "#related-topics", "次に読むテーマ", "cap-related")) + "\n</main>\n"
+    page += fold_band(str(_band(src, "#related-topics", "次に読むテーマ", "cap-related")),
+                      ".related-grid", "a", "あわせて読めるテーマ") + "\n</main>\n"
     page += str(_one(src, "body > footer", "フッター")) + "\n"
     # 次に読むテーマのクリック計測（GA4 の related_theme_click）。元HTMLのスクリプトを文字どおり引き継ぐ
     page += str(_one(src, "script#related-theme-tracking", "次に読むテーマの計測")) + "\n"

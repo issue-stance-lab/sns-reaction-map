@@ -105,8 +105,11 @@ const wideOf = page => page.evaluate(() => document.documentElement.scrollWidth 
       await page.locator(`${R} .fr-tabs`).scrollIntoViewIfNeeded();
       await shot(page, `reading-1-${name}.png`);
       const panel = page.locator('[data-issue-panel][data-selected]');
+      const reasonFold = panel.locator('.fr-reasons > .theme-list-fold > summary');
+      await reasonFold.focus();
+      await reasonFold.press('Enter');
       const rowsR = panel.locator('.fr-reasons li.fr-reason');
-      assert.equal(await panel.locator('.fr-reasons > .fr-reason-list li.fr-reason').count(), 4, `${name}: 理由一覧が4件ではありません`);
+      assert.equal(await panel.locator('.fr-reasons > .theme-list-fold > .fr-reason-list li.fr-reason').count(), 4, `${name}: 理由一覧が4件ではありません`);
       await rowsR.nth(1).locator('a').click();
       const shownR = await panel.locator('.fr-reason-detail').evaluateAll(as => as.filter(a => a.offsetHeight > 0).map(a => a.dataset.reason));
       assert.deepEqual(shownR, [await rowsR.nth(1).getAttribute('data-reason')], `${name}: 選んだ理由の説明だけが出ていません`);
@@ -115,6 +118,7 @@ const wideOf = page => page.evaluate(() => document.documentElement.scrollWidth 
       await panel.locator('.fr-reason-detail[data-on] .fr-next a').click();
       const shownN = await panel.locator('.fr-reason-detail').evaluateAll(as => as.filter(a => a.offsetHeight > 0).map(a => a.dataset.reason));
       assert.deepEqual(shownN, [await rowsR.nth(2).getAttribute('data-reason')], `${name}: 「次の理由」で次の理由へ移りません`);
+      await reasonFold.click();
       // 理由が未公開の2論点（住む地域で差が出る・その他）は「未公開」と書く
       for (const id of [`${P}kakusa`, `${P}sonota`]) {
         await page.locator(`${R} .fr-tab[data-issue-id="${id}"]`).click();

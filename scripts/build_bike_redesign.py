@@ -73,10 +73,10 @@ ALIASES = {
     "bike-age-answer-title": "bop-age",
     "bike-age-answer-body": "bop-age",
     "bike-fine-title": "bop-fines",
-    "bike-fine-search": "bop-fines",
-    "bike-fine-count": "bop-fines",
-    "bike-fine-list": "bop-fines",
-    "bike-fine-empty": "bop-fines",
+    "bike-fine-search": "bop-fines-list",
+    "bike-fine-count": "bop-fines-list",
+    "bike-fine-list": "bop-fines-list",
+    "bike-fine-empty": "bop-fines-list",
     "bike-faq-title": "bop-faq",
     "bike-faq-sidewalk": "bop-faq-sidewalk",
     "bike-faq-signal": "bop-faq-signal",
@@ -516,6 +516,8 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str
         head += [_block(source, name) for name in INTEGRATIONS]
     head.append("</head>")
 
+    from theme_height_folds import FOLD_CSS, fold, fold_band, fold_reasons
+
     body_soup = BeautifulSoup(body, "html.parser")
     opening_section = body_soup.select_one("div.bop-page > section.bop")
     if opening_section is None:
@@ -536,6 +538,18 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str
     _classroom(body_soup)
     faq = _faq_json_ld(body_soup)
     head.insert(head.index("</head>"), faq)
+    fines = body_soup.select_one(".bop-answer--fines")
+    fine_controls = fines.select(
+        ":scope > label, :scope > input, :scope > .bop-fines__chips, "
+        ":scope > .bop-fines__count, :scope > .bop-fines__list, :scope > .bop-fines__empty"
+    )
+    fold(fine_controls, "違反別の反則金", len(fines.select(".bop-fines__list > li")))["id"] = "bop-fines-list"
+    payment_steps = body_soup.select_one(".bop-steps")
+    fold([payment_steps], "青切符を受け取ってからの手続き", len(payment_steps.select(":scope > li")))
+    opening_sources = body_soup.select_one(".bop-foot__links")
+    fold([opening_sources], "制度を確認した資料", len(opening_sources.select(":scope > li")))
+    fold_reasons(body_soup)
+    head.insert(head.index("</head>"), "<style>" + FOLD_CSS + "</style>")
     body_html = str(body_soup)
     if "../../../docs/" in body_html:
         raise ValueError("試作用の相対パスが残っています")
@@ -562,10 +576,11 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str
     page += (body_html[:background_at] + _tide_band(tide_html, tide, d, compact) + "\n"
              + _vote_section(src, compact["vote_lead"]) + "\n" + body_html[background_at:])
     # 作り方と詳細データは、部活動・生成AI・憲法と同じく1つの折りたたみに入れる（作り方は元HTMLのまま）
-    page += _articles_band(root)
+    page += fold_band(_articles_band(root), "#theme-articles > ul", ":scope > li", "このテーマの解説記事")
     page += (f'<details class="cap-band cap-fold cap-method" id="cap-method"><summary>{escape(compact["method_fold"])}</summary>'
              '<div class="cap-trust">' + trust + "</div>\n" + _detail(src) + "</details>\n")
-    page += str(_band(src, "#related-topics", "次に読むテーマ", "cap-related")) + "\n</main>\n"
+    page += fold_band(str(_band(src, "#related-topics", "次に読むテーマ", "cap-related")),
+                      ".related-grid", "a", "あわせて読めるテーマ") + "\n</main>\n"
     page += str(_one(src, "body > footer", "フッター")) + "\n"
     # 次に読むテーマのクリック計測（GA4 の related_theme_click）。元HTMLのスクリプトを文字どおり引き継ぐ
     page += str(_one(src, "script#related-theme-tracking", "次に読むテーマの計測")) + "\n"
