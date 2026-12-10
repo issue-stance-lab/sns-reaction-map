@@ -3450,3 +3450,28 @@ items:
       あだ名禁止ページの読み上げ説明・母数の表示修正（候補一覧の外のコミット）も承認に含む。
       窓口のクロードが、data/constitutional-amendment_issues-reread.json の wave_2026_12_10.evidence_sha256 と
       再読台帳の sources の指紋を実際の値へ直すことを承認した。
+
+  - id: approval-20261210-seo-week1
+    department: engineering-data
+    action: website_publication
+    summary: 検索対策の第1週分（薄いページの検索対象外・統合、更新日の修正、このサイトについての改訂、関連リンク）を公開する
+    reason: 検索への登録が1ページまで減ったため、載る見込みのない薄いページは統合か検索対象外にし、直したページから再登録を依頼するという大澤さんの2026-12-10の指示に基づく
+    risks:
+      - 統合した5ページの旧URLは0秒の自動移動になる（GitHub Pagesでは301を返せない）
+      - 登録が戻る保証はない
+    recommendation: approve
+    evidence:
+      - "調査/2026-12-10_検索に載らない原因.md（共有フォルダー、リポジトリ外）の4-1〜4-3"
+    status: approved
+    requested_at: "2026-12-10"
+    decided_at: "2026-12-10"
+    decision_note: >-
+      承認者は大澤。2026-12-10の運用変更の指示で、窓口のクロードがこの記録を指示した。
+      窓口のクロードが、次の検査・テストの変更を承認した。
+      (1) test_image_policy: 画像制作方針がsitemapにある確認を、sitemapに無くnoindexがある確認に変える
+      （検索対象外にする指示と逆の期待だったため）。
+      (2) test_build_articles: 記事の更新日の固定期待値を、テーマの公開データの更新日から計算した値にする
+      （件数を差し込む記事の中身はデータ更新日に変わるのに、更新日が10月17日のままだったため）。
+      (3) theme-seo.json に本文を直した日 pageModified を足し、sitemapのlastmodをデータ更新日との遅い方にする。
+      validate_theme_seo.py は厳密一致のまま、未来の日付を拒否する（本文だけを直した日がsitemapに出なかったため）。
+      収集期限超過の定例更新はこの作業に含めない。

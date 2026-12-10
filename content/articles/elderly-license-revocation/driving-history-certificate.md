@@ -11,6 +11,7 @@ order: 3
 asserts:
   - "{{issue:自主返納支援:中立・情報}} > {{issue:自主返納支援:条件付き賛成}}"
   - "{{issue:自主返納支援:中立・情報}} > {{issue:自主返納支援:義務化賛成}}"
+noindex: true
 sources:
   - name: 警察庁「運転免許証の自主返納について」
     url: https://www.npa.go.jp/policies/application/license_renewal/jishuhennou.html

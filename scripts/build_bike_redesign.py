@@ -459,7 +459,7 @@ def _articles_band(root: Path) -> str:
     """記事で詳しく読む：content/articles/bike-blue-ticket の記事への入口（scripts/build_articles.py の theme_entry_band）。"""
     sys.path.insert(0, str(ROOT / "scripts"))
     from build_articles import theme_entry_band  # noqa: PLC0415
-    return theme_entry_band("bike-blue-ticket", "おかしいと言われる理由・歩道・ヘルメット・ながらスマホ・免許制を、1本ずつまとめました", root)
+    return theme_entry_band("bike-blue-ticket", "賛否の理由と免許制、歩道・ヘルメット・スマホ・傘の扱いをまとめました", root)
 
 
 def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str:

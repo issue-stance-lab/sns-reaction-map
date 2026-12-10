@@ -35,6 +35,8 @@ SRC_DIR = ROOT / "content" / "articles"
 OUT_DIR = ROOT / "docs" / "articles"
 PUBLIC_THEMES = ROOT / "data" / "public" / "themes"
 THEME_SEO = ROOT / "configs" / "theme-seo.json"
+# 統合した記事の旧URL（from の記事は移動の案内ページだけを残す）
+REDIRECTS_NAME = "redirects.yaml"
 OUT_PREFIX = "articles"
 # 原稿を置かないフォルダー（下書き置き場）
 SKIP_DIRS = {"drafts"}
@@ -100,11 +102,12 @@ def _stance_class(stance_id: str) -> str:
     raise BuildError(f"知らない立場IDです: {stance_id}（build_articles.py の STANCE_ROLES に足す）")
 
 
-def load_theme(theme_id: str) -> ThemeData:
-    path = PUBLIC_THEMES / f"{theme_id}.json"
-    if not path.is_file():
-        raise BuildError(f"公開データがありません: {rel(path)}")
-    data = json.loads(path.read_text(encoding="utf-8"))
+def load_theme(theme_id: str, data: dict[str, Any] | None = None) -> ThemeData:
+    if data is None:
+        path = PUBLIC_THEMES / f"{theme_id}.json"
+        if not path.is_file():
+            raise BuildError(f"公開データがありません: {rel(path)}")
+        data = json.loads(path.read_text(encoding="utf-8"))
     seo = {t["id"]: t for t in json.loads(THEME_SEO.read_text(encoding="utf-8"))["themes"]}
     if theme_id not in seo:
         raise BuildError(f"configs/theme-seo.json に {theme_id} がありません")
@@ -234,6 +237,7 @@ class Article:
     link_answer: str = ""  # その下に出す1行の答え
 
     related_issues: list[str] = field(default_factory=list)
+    noindex: bool = False  # 検索対象外（ページは残し、サイトマップに載せない）
 
     @property
     def url(self) -> str:
@@ -308,6 +312,7 @@ def load_article(path: Path) -> Article:
         link_label=_short(meta, "link_label", 18, slug),
         link_answer=_short(meta, "link_answer", 32, slug),
         related_issues=related_issues,
+        noindex=meta.get("noindex") is True,
     )
 
 
@@ -323,6 +328,50 @@ def load_articles(src_dir: Path | None = None) -> list[Article]:
         raise BuildError(f"slug が重複しています: {sorted(duplicated)}")
     # order は同じテーマの中での並び（テーマページ・トップ・あわせて読むの順。小さいほど先）
     return sorted(articles, key=lambda a: (a.theme, a.order, a.published_on, a.slug))
+
+
+def load_redirects() -> list[dict[str, str]]:
+    """統合した記事の移動先。from は消した記事の slug、to は docs/ からの相対パス（#付きも可）。"""
+    path = SRC_DIR / REDIRECTS_NAME
+    if not path.is_file():
+        return []
+    rows = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    slugs = {a.slug for a in load_articles()}
+    for row in rows:
+        if not re.fullmatch(r"[a-z0-9-]+", str(row.get("from") or "")) or not row.get("to"):
+            raise BuildError(f"redirects の書き方が違います: {row!r}")
+        if row["from"] in slugs:
+            raise BuildError(f"redirects の from に、原稿が残っています: {row['from']}")
+        target = str(row["to"]).split("#", 1)[0]
+        if target.startswith(f"{OUT_PREFIX}/"):
+            if Path(target).stem not in slugs:
+                raise BuildError(f"redirects の移動先の記事がありません: {row['to']}")
+        elif not (ROOT / "docs" / target).is_file():
+            raise BuildError(f"redirects の移動先がありません: {row['to']}")
+    return rows
+
+
+def render_redirect(to: str, site: dict[str, Any]) -> str:
+    """0秒で移動する案内ページ。GitHub Pages では301を返せないため、移動先を canonical に指定する。"""
+    canonical = site["site_url"].rstrip("/") + "/" + to.split("#", 1)[0]
+    path, mark, anchor = to.partition("#")
+    href = path.removeprefix(f"{OUT_PREFIX}/") if path.startswith(f"{OUT_PREFIX}/") else f"../{path}"
+    tail = mark + anchor
+    return f"""<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ページを移動しました｜SNS反応まっぷ</title>
+  <link rel="canonical" href="{html.escape(canonical)}">
+  <script>location.replace({json.dumps(href)} + location.search + {json.dumps(tail)});</script>
+  <meta http-equiv="refresh" content="0; url={html.escape(href + tail)}">
+</head>
+<body>
+<p>この記事はほかのページにまとめました。<a href="{html.escape(href + tail)}">移動先のページを読む</a></p>
+</body>
+</html>
+"""
 
 
 # ---------------------------------------------------------------- Markdown（使う書き方だけ）
@@ -615,7 +664,16 @@ def footer_html() -> str:
     return '<footer class="footer"><p>© 2026 SNS反応まっぷ — ' + " · ".join(links) + "</p></footer>"
 
 
-def head_html(*, title: str, description: str, canonical: str, image: str, json_ld: list[dict[str, Any]]) -> str:
+ROBOTS_NOINDEX = '\n  <meta name="robots" content="noindex">'
+
+
+def modified_on(article: Article, theme: ThemeData) -> date:
+    """ページの中身が変わった日。件数はテーマの公開データから差し込むので、データ更新の日も数える。"""
+    return max(article.updated_on, theme.updated_on)
+
+
+def head_html(*, title: str, description: str, canonical: str, image: str, json_ld: list[dict[str, Any]],
+              noindex: bool = False) -> str:
     esc = html.escape
     ld = "\n".join(
         '<script type="application/ld+json">\n' + json.dumps(item, ensure_ascii=False, indent=2) + "\n</script>"
@@ -628,7 +686,7 @@ def head_html(*, title: str, description: str, canonical: str, image: str, json_
   <meta name="google-site-verification" content="m7TnCK7r49LynKemf0lmuJkzY4MoTTHDFgL3fW2bPlc" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)}｜SNS反応まっぷ</title>
-  <meta name="description" content="{esc(description)}">
+  <meta name="description" content="{esc(description)}">{ROBOTS_NOINDEX if noindex else ""}
   <link rel="canonical" href="{esc(canonical)}">
   <meta property="og:site_name" content="SNS反応まっぷ">
   <meta property="og:type" content="article">
@@ -689,7 +747,7 @@ def render_article(article: Article, theme: ThemeData, siblings: list[Article], 
             "image": [image],
             "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
             "datePublished": article.published_on.isoformat(),
-            "dateModified": article.updated_on.isoformat(),
+            "dateModified": modified_on(article, theme).isoformat(),
             "author": org,
             "publisher": org,
         },
@@ -730,15 +788,15 @@ def render_article(article: Article, theme: ThemeData, siblings: list[Article], 
         body_html = lead + end + opening_links + toc_html + remaining
         toc_html = ""
     dates = f"公開 {jp_date(article.published_on)}"
-    if article.updated_on != article.published_on:
-        dates += f"・更新 {jp_date(article.updated_on)}"
+    if modified_on(article, theme) != article.published_on:
+        dates += f"・更新 {jp_date(modified_on(article, theme))}"
     period = jp_period(theme.period_start, theme.period_end)
     sources = "".join(
         f'<li><a href="{html.escape(s.url)}" target="_blank" rel="noopener">{html.escape(s.name)}</a>'
         f" <small>（{jp_date(s.checked_on)}確認）</small></li>"
         for s in article.sources
     )
-    return f"""{head_html(title=article.title, description=description, canonical=canonical, image=image, json_ld=json_ld)}
+    return f"""{head_html(title=article.title, description=description, canonical=canonical, image=image, json_ld=json_ld, noindex=article.noindex)}
 <body data-article="{article.slug}">
 <header class="site-bar article-chrome"><a class="brand" href="../">SNS反応まっぷ</a><nav><a href="index.html">記事一覧</a><a href="../{theme.url}" data-article-link="theme-nav">テーマのページ</a></nav></header>
 <main class="article-wrap">
@@ -860,6 +918,20 @@ def theme_entry_band(theme: str, lead: str, root: Path | None = None) -> str:
             "</section>\n" + entry_script(theme) + "\n")
 
 
+def theme_section(path: Path, public: dict[str, Any], anchor: str) -> str:
+    """テーマページの本文に置く手書きの欄（統合した記事の移し先）。表と差し込みの書き方は記事と同じ。"""
+    _, front, body = path.read_text(encoding="utf-8").split("---\n", 2)
+    meta = yaml.safe_load(front)
+    theme_id = public["theme_id"]
+    theme = load_theme(theme_id, public)
+    holder = Article(slug=path.stem, theme=theme_id, title=meta["title"], description="", published_on=theme.updated_on,
+                     updated_on=theme.updated_on, body=body, asserts=meta.get("asserts") or [], sources=[], path=path)
+    check_asserts(holder, theme)
+    inner, _toc = markdown_to_html(fill(body.strip(), theme), theme, holder)
+    return (f'<section class="panel cap-band theme-section" id="{anchor}">'
+            f'<div class="panel-title"><h2>{html.escape(meta["title"])}</h2></div>\n{inner}\n</section>\n')
+
+
 def build() -> dict[Path, str]:
     """出力パス -> 中身。ディスクには書かない。"""
     articles = load_articles()
@@ -871,17 +943,20 @@ def build() -> dict[Path, str]:
         outputs[OUT_DIR / f"{article.slug}.html"] = render_article(article, themes[article.theme], siblings, site)
     if articles:
         outputs[OUT_DIR / "index.html"] = render_index(articles, themes, site)
+    for row in load_redirects():
+        outputs[OUT_DIR / f"{row['from']}.html"] = render_redirect(row["to"], site)
     return outputs
 
 
 def article_pages() -> list[tuple[str, str]]:
     """サイトマップに載せる (docs/ からの相対パス, lastmod)。generate_seo_assets.py と
     validate_theme_seo.py が同じ一覧を使う（サイトマップと検査の食い違いを作らない）。"""
-    articles = load_articles()
+    articles = [a for a in load_articles() if not a.noindex]
     if not articles:
         return []
-    pages = [(a.url, a.updated_on.isoformat()) for a in articles]
-    pages.append((f"{OUT_PREFIX}/index.html", max(a.updated_on for a in articles).isoformat()))
+    themes = {theme_id: load_theme(theme_id) for theme_id in {a.theme for a in articles}}
+    pages = [(a.url, modified_on(a, themes[a.theme]).isoformat()) for a in articles]
+    pages.append((f"{OUT_PREFIX}/index.html", max(day for _, day in pages)))
     return sorted(pages)
 
 

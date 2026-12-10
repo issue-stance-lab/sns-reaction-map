@@ -42,6 +42,12 @@ def normalize_base_url(site_url: str) -> str:
     return cleaned.rstrip("/") + "/"
 
 
+def theme_lastmod(theme: dict[str, Any]) -> str:
+    """サイトマップの lastmod。データの更新日（dateModified）と、本文だけを直した日（pageModified）の遅い方。"""
+    days = [date.fromisoformat(str(theme[key])) for key in ("dateModified", "pageModified") if theme.get(key)]
+    return max(days).isoformat()
+
+
 def page_entries(
     config: dict[str, Any],
     theme_seo: dict[str, Any],
@@ -60,7 +66,7 @@ def page_entries(
             case_urls.add(value)
 
     seo_dates = {
-        str(theme["url"]): str(theme["dateModified"])
+        str(theme["url"]): theme_lastmod(theme)
         for theme in theme_seo.get("themes") or []
     }
     if case_urls != set(seo_dates):

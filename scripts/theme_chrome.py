@@ -73,4 +73,30 @@ def render_theme_chrome(page: str, public: dict, root: Path) -> str:
         r'(</main>\s*)<footer\b.*?</footer>',
         lambda m: m[1] + render_footer(cfg, themes).rstrip(), page, count=1, flags=re.S,
     )
-    return page
+    return _add_crosslinks(page, public["theme_id"], root)
+
+
+def _add_crosslinks(page: str, theme_id: str, root: Path) -> str:
+    """背景の欄のすぐ下に、関係するテーマ・記事への文中リンクを置く（configs/theme-links.json）。"""
+    path = root / "configs/theme-links.json"
+    sentences = json.loads(path.read_text(encoding="utf-8")).get(theme_id) if path.is_file() else None
+    if not sentences:
+        return page
+    found = re.search(r'<section\b[^>]*\bclass="(?:fb|kb)"[^>]*>', page)
+    if not found:
+        raise ValueError(f"関連リンクを置く背景の欄がありません: {theme_id}")
+    start = found.start()
+    depth = 0
+    for match in re.finditer(r"<(/?)section\b[^>]*>", page[start:]):
+        depth += -1 if match[1] else 1
+        if depth == 0:
+            end = start + match.end()
+            break
+    else:
+        raise ValueError(f"背景の欄の閉じタグがありません: {theme_id}")
+    body = "".join(
+        "<p>" + re.sub(r"\[([^\]]+)\]\(([^)]+)\)", lambda m: f'<a href="{m[2]}">{m[1]}</a>', escape(s, quote=False)) + "</p>"
+        for s in sentences
+    )
+    block = f'\n<aside class="theme-crosslinks" aria-label="関連するページ">{body}</aside>'
+    return page[:end] + block + page[end:]

@@ -443,7 +443,7 @@ def _articles_band(root: Path) -> str:
     """記事で詳しく読む：content/articles/elderly-license-revocation の記事への入口（scripts/build_articles.py の theme_entry_band）。"""
     sys.path.insert(0, str(ROOT / "scripts"))
     from build_articles import theme_entry_band  # noqa: PLC0415
-    return theme_entry_band("elderly-license-revocation", "義務化の賛否・親が拒むとき・運転経歴証明書・地方の移動手段などを、1本ずつまとめました", root)
+    return theme_entry_band("elderly-license-revocation", "義務化の賛否、親が拒むときと田舎の移動手段、運転経歴証明書などをまとめました", root)
 
 
 def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str:
