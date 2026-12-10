@@ -185,7 +185,7 @@ def _apply_tide(root: Path, page: Path, current_wave: Path, current_date: str) -
     # 立場と論点で数える対象が違うので、母数はタブごとに分けて書く
     base["sample_scopes"] = {
         "stance": "3つの立場のいずれかに分けた意見",
-        "issue": "5つの論点のいずれかに分けた意見",
+        "issue": "「中立・情報」と「その他」を除く論点に分けた意見",
     }
     base["note"] = (
         f"比較対象：{base['prev_label']}収集分のうち意見投稿／"
