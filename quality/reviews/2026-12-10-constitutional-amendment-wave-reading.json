@@ -1,19 +1,19 @@
 {
  "theme": "constitutional-amendment",
  "run_id": "20261210_104545",
- "read_at": "2026-12-10T11:20:13+09:00",
+ "read_at": "2026-12-10T11:27:36+09:00",
  "method": "2026-12-10 定期収集（10/9の新ルール・新論点チェック付き）: 今回の新規投稿全件を、読み手2名が自動分類を見ずに本文で意見判定・論点・立場・理由区分・要約・新論点候補を付け、読み手どうしと自動分類（deepseek-v4.1-flash）を突き合わせた。食い違いは編集担当が本文を読んで確定。判断できない投稿は意見外として残す。意見外も本文確認済み。",
  "reviewer_type": "editorial_ai",
  "reviewer": "編集担当AI＋独立した読み手2名（自動分類を伏せて本文判定）",
  "count": 228,
- "opinions": 172,
- "auto_agreed": 139,
+ "opinions": 184,
+ "auto_agreed": 145,
  "readers_agreed": 193,
  "new_issue_check": {
   "rule": "その他が今回の意見の5%超、または同じ趣旨が20件以上で新論点候補として検討",
-  "opinions": 172,
+  "opinions": 184,
   "other_count": 12,
-  "other_share": 0.07,
+  "other_share": 0.065,
   "candidates": {
    "参院の選挙制度": 1,
    "同性婚・家族": 2,
@@ -734,7 +734,7 @@
    "readers_agreed": true,
    "auto_agreed": false,
    "new_issue_candidate": "",
-   "note": "特定の人への中傷的表現あり｜特定個人への中傷的表現あり｜編集担当が確定"
+   "note": "同文の連投｜特定の人への中傷的表現あり｜特定個人への中傷的表現あり｜編集担当が確定"
   },
   {
    "tweet_id": "2130802757003296877",
@@ -753,18 +753,18 @@
   },
   {
    "tweet_id": "2130802102763192604",
-   "is_opinion": false,
-   "main_issue": "緊急事態条項",
-   "stance": "中立",
-   "bucket": null,
-   "exclude_reason": "not_opinion_candidate",
+   "is_opinion": true,
+   "main_issue": "情報・議論の質",
+   "stance": "慎重・反対",
+   "bucket": "info-speakers",
+   "exclude_reason": "",
    "summary": "改憲反対の団体を批判する人物は信用できないと非難",
    "reason_sha256": "a80b250fb4e5f638fd1cf5ce15517b4caaf484a80e33b295d7d86fb69edb5536",
    "text_sha256": "e0ccf0783c7290169d3cdd7f3e9ba6298386921b11e2a997dda619fe176a9066",
    "readers_agreed": true,
    "auto_agreed": false,
    "new_issue_candidate": "",
-   "note": "同文の投稿（今回の44番と同じ文面）。1件として数えるため意見外｜特定の人への批判的ハッシュタグあり｜特定の個人への中傷的表現あり｜編集担当が確定"
+   "note": "同文の連投｜特定の人への批判的ハッシュタグあり｜特定の個人への中傷的表現あり｜編集担当が確定"
   },
   {
    "tweet_id": "2130798946801123379",
@@ -1353,18 +1353,18 @@
   },
   {
    "tweet_id": "2130823828721045581",
-   "is_opinion": false,
-   "main_issue": "9条・自衛隊",
-   "stance": "中立",
-   "bucket": null,
-   "exclude_reason": "not_opinion_candidate",
-   "summary": "現政権下の改憲に強く反対しリレーを依頼(二)",
-   "reason_sha256": "76a2f901ddc24c4864e8552e0afd87d37482d66f361c5498008d7108e203eb10",
+   "is_opinion": true,
+   "main_issue": "改憲全般",
+   "stance": "慎重・反対",
+   "bucket": "political-trust",
+   "exclude_reason": "",
+   "summary": "現政権の不穏な動きの下での改憲に反対(二)",
+   "reason_sha256": "6e788a1fcab71223f3b9eb96b66a49ce4efe8d3fd5aa883c4c19e6e55ba6e7a2",
    "text_sha256": "2650516df15d34b55f09f8fe418885603b014c7ea614342320f14c55f83569d5",
    "readers_agreed": false,
    "auto_agreed": false,
    "new_issue_candidate": "",
-   "note": "同文の投稿（今回の82番と同じ文面）。1件として数えるため意見外｜同文の連投｜署名風の定型文。同文の連投｜編集担当が確定"
+   "note": "同文の連投｜署名風の定型文。同文の連投｜編集担当が確定"
   },
   {
    "tweet_id": "2130823683140882558",
@@ -1443,18 +1443,18 @@
   },
   {
    "tweet_id": "2130810654349226091",
-   "is_opinion": false,
-   "main_issue": "9条・自衛隊",
-   "stance": "中立",
-   "bucket": null,
-   "exclude_reason": "not_opinion_candidate",
+   "is_opinion": true,
+   "main_issue": "改憲全般",
+   "stance": "慎重・反対",
+   "bucket": "political-trust",
+   "exclude_reason": "",
    "summary": "現政権下の改憲に反対し拡散を依頼(一)",
    "reason_sha256": "a4550a7e6f208317266a905853e0c293c0a0cfcc123a7e127c55fe5be109521f",
    "text_sha256": "249c7239f3a365219aebe6248a84b534c65db2f224364e49d16ea7b262693279",
    "readers_agreed": true,
    "auto_agreed": false,
    "new_issue_candidate": "",
-   "note": "同文の投稿（今回の82番と同じ文面）。1件として数えるため意見外｜同文の連投｜同文の連投・拡散依頼の定型文｜編集担当が確定"
+   "note": "同文の連投｜同文の連投・拡散依頼の定型文｜編集担当が確定"
   },
   {
    "tweet_id": "2130802439242859001",
@@ -1473,18 +1473,18 @@
   },
   {
    "tweet_id": "2130797653739135384",
-   "is_opinion": false,
-   "main_issue": "9条・自衛隊",
-   "stance": "中立",
-   "bucket": null,
-   "exclude_reason": "not_opinion_candidate",
+   "is_opinion": true,
+   "main_issue": "改憲全般",
+   "stance": "慎重・反対",
+   "bucket": "political-trust",
+   "exclude_reason": "",
    "summary": "現政権下の改憲に反対し拡散を依頼(二)",
    "reason_sha256": "2a18128f5c85139ff2cc6697b1425db02db859cf2072c8a95f23c0e969e065b9",
    "text_sha256": "ea42bb64da9bcf342d0d5fe75009233598710852325843189e6306c132c799b4",
    "readers_agreed": true,
    "auto_agreed": false,
    "new_issue_candidate": "",
-   "note": "同文の投稿（今回の82番と同じ文面）。1件として数えるため意見外｜同文の連投｜同文の連投・拡散依頼の定型文｜編集担当が確定"
+   "note": "同文の連投｜同文の連投・拡散依頼の定型文｜編集担当が確定"
   },
   {
    "tweet_id": "2130789368411693098",
@@ -1529,7 +1529,7 @@
    "readers_agreed": true,
    "auto_agreed": true,
    "new_issue_candidate": "",
-   "note": "編集担当が確定"
+   "note": "同文の連投｜編集担当が確定"
   },
   {
    "tweet_id": "2130782824328507791",
@@ -1683,18 +1683,18 @@
   },
   {
    "tweet_id": "2130726951182828025",
-   "is_opinion": false,
-   "main_issue": "9条・自衛隊",
-   "stance": "中立",
-   "bucket": null,
-   "exclude_reason": "not_opinion_candidate",
+   "is_opinion": true,
+   "main_issue": "改憲全般",
+   "stance": "慎重・反対",
+   "bucket": "political-trust",
+   "exclude_reason": "",
    "summary": "現政権下の改憲に反対し拡散を依頼(三)",
    "reason_sha256": "1386aeef57f1e12ef9c0ab08b75cbc8e642de40387a059c4b37f567c17601266",
    "text_sha256": "80b9f3d342e1d473418e5fa587ff2311c19d0d013d0efe840a178f0178a58091",
    "readers_agreed": true,
    "auto_agreed": false,
    "new_issue_candidate": "",
-   "note": "同文の投稿（今回の82番と同じ文面）。1件として数えるため意見外｜同文の連投｜同文の連投・拡散依頼の定型文｜編集担当が確定"
+   "note": "同文の連投｜同文の連投・拡散依頼の定型文｜編集担当が確定"
   },
   {
    "tweet_id": "2130718689230278718",
@@ -1994,7 +1994,7 @@
    "readers_agreed": false,
    "auto_agreed": true,
    "new_issue_candidate": "",
-   "note": "複数の論点を含む｜編集担当が確定"
+   "note": "同文の連投｜複数の論点を含む｜編集担当が確定"
   },
   {
    "tweet_id": "2130776525394133314",
@@ -2163,18 +2163,18 @@
   },
   {
    "tweet_id": "2130686731427123564",
-   "is_opinion": false,
+   "is_opinion": true,
    "main_issue": "改憲全般",
-   "stance": "中立",
-   "bucket": null,
-   "exclude_reason": "not_opinion_candidate",
+   "stance": "慎重・反対",
+   "bucket": "debate-conditions",
+   "exclude_reason": "",
    "summary": "改憲は改悪、緊急事態条項も9条明記も不要(一)",
    "reason_sha256": "2a502971565b79532fb1a954fe2d65e7564548261866c57ab19eb37984e35f7c",
    "text_sha256": "d7b99c5d6f52943f12acc62451f86fe9a3f7b6b0cf3a01c5acb1c1cee3040c1e",
    "readers_agreed": true,
-   "auto_agreed": false,
+   "auto_agreed": true,
    "new_issue_candidate": "",
-   "note": "ハッシュタグ付き同文の連投。署名・拡散の定型文｜同文の投稿（今回の128番と同じ文面）。1件として数えるため意見外｜同文の連投｜編集担当が確定"
+   "note": "ハッシュタグ付き同文の連投。署名・拡散の定型文｜同文の連投｜編集担当が確定"
   },
   {
    "tweet_id": "2130686332645331208",
@@ -2193,33 +2193,33 @@
   },
   {
    "tweet_id": "2130684136352547046",
-   "is_opinion": false,
+   "is_opinion": true,
    "main_issue": "改憲全般",
-   "stance": "中立",
-   "bucket": null,
-   "exclude_reason": "not_opinion_candidate",
+   "stance": "慎重・反対",
+   "bucket": "debate-conditions",
+   "exclude_reason": "",
    "summary": "改憲は改悪、緊急事態条項も9条明記も不要(二)",
    "reason_sha256": "bbb52a85a9b4de1a0cf74e0055c7c3ba414e30234f950f5c9c185654efebf35a",
    "text_sha256": "d7b99c5d6f52943f12acc62451f86fe9a3f7b6b0cf3a01c5acb1c1cee3040c1e",
    "readers_agreed": true,
-   "auto_agreed": false,
+   "auto_agreed": true,
    "new_issue_candidate": "",
-   "note": "ハッシュタグ付き同文の連投。署名・拡散の定型文｜同文の投稿（今回の128番と同じ文面）。1件として数えるため意見外｜同文の連投｜編集担当が確定"
+   "note": "ハッシュタグ付き同文の連投。署名・拡散の定型文｜同文の連投｜編集担当が確定"
   },
   {
    "tweet_id": "2130684054299369740",
-   "is_opinion": false,
+   "is_opinion": true,
    "main_issue": "改憲全般",
-   "stance": "中立",
-   "bucket": null,
-   "exclude_reason": "not_opinion_candidate",
+   "stance": "慎重・反対",
+   "bucket": "debate-conditions",
+   "exclude_reason": "",
    "summary": "改憲は改悪、緊急事態条項も9条明記も不要(三)",
    "reason_sha256": "cd2d8c3eb063eed362d1927e461498a9e0dd0bd1a99703cf2338eb0f5295b2b1",
    "text_sha256": "d7b99c5d6f52943f12acc62451f86fe9a3f7b6b0cf3a01c5acb1c1cee3040c1e",
    "readers_agreed": true,
-   "auto_agreed": false,
+   "auto_agreed": true,
    "new_issue_candidate": "",
-   "note": "ハッシュタグ付き同文の連投。署名・拡散の定型文｜同文の投稿（今回の128番と同じ文面）。1件として数えるため意見外｜同文の連投｜編集担当が確定"
+   "note": "ハッシュタグ付き同文の連投。署名・拡散の定型文｜同文の連投｜編集担当が確定"
   },
   {
    "tweet_id": "2130683773322948630",
@@ -2298,18 +2298,18 @@
   },
   {
    "tweet_id": "2130675808075460850",
-   "is_opinion": false,
+   "is_opinion": true,
    "main_issue": "改憲全般",
-   "stance": "中立",
-   "bucket": null,
-   "exclude_reason": "not_opinion_candidate",
+   "stance": "慎重・反対",
+   "bucket": "debate-conditions",
+   "exclude_reason": "",
    "summary": "改憲は改悪、緊急事態条項も9条明記も不要(四)",
    "reason_sha256": "e358b4e9a21fb9a2f3aa2d591c33e7cf8a30290c061e8760ac6b726eac9d83bc",
    "text_sha256": "d7b99c5d6f52943f12acc62451f86fe9a3f7b6b0cf3a01c5acb1c1cee3040c1e",
    "readers_agreed": true,
-   "auto_agreed": false,
+   "auto_agreed": true,
    "new_issue_candidate": "",
-   "note": "ハッシュタグ付き同文の連投。署名・拡散の定型文｜同文の投稿（今回の128番と同じ文面）。1件として数えるため意見外｜同文の連投｜編集担当が確定"
+   "note": "ハッシュタグ付き同文の連投。署名・拡散の定型文｜同文の連投｜編集担当が確定"
   },
   {
    "tweet_id": "2130841336110825782",
@@ -2853,18 +2853,18 @@
   },
   {
    "tweet_id": "2130816225450262904",
-   "is_opinion": false,
+   "is_opinion": true,
    "main_issue": "緊急事態条項",
-   "stance": "中立",
-   "bucket": null,
-   "exclude_reason": "not_opinion_candidate",
+   "stance": "慎重・反対",
+   "bucket": "em-war",
+   "exclude_reason": "",
    "summary": "緊急事態条項は徴兵制と人権侵害を招くので反対(二)",
    "reason_sha256": "ce083f6ea1771e4813f4ce3b0e4149ae1da8d02f59b78b4d195a4cfd59ce81c2",
    "text_sha256": "4b87abb3834e6d2fc0eb13f97962a8c9c2382e8a10e577ce593654cc64c61647",
    "readers_agreed": true,
-   "auto_agreed": false,
+   "auto_agreed": true,
    "new_issue_candidate": "",
-   "note": "同文の投稿（今回の185番と同じ文面）。1件として数えるため意見外｜同文の連投｜編集担当が確定"
+   "note": "同文の連投｜編集担当が確定"
   },
   {
    "tweet_id": "2130815673593131433",
@@ -3059,7 +3059,7 @@
    "readers_agreed": true,
    "auto_agreed": true,
    "new_issue_candidate": "",
-   "note": "署名の定型文｜署名の定型文。同文の連投｜編集担当が確定"
+   "note": "同文の連投｜署名の定型文｜署名の定型文。同文の連投｜編集担当が確定"
   },
   {
    "tweet_id": "2130567800196648963",
@@ -3303,18 +3303,18 @@
   },
   {
    "tweet_id": "2130210713268609324",
-   "is_opinion": false,
+   "is_opinion": true,
    "main_issue": "国民投票・広告",
-   "stance": "中立",
-   "bucket": null,
-   "exclude_reason": "not_opinion_candidate",
+   "stance": "慎重・反対",
+   "bucket": "ref-integrity",
+   "exclude_reason": "",
    "summary": "高市内閣の国民投票は公正にならず法を撤回すべき(二)",
    "reason_sha256": "a0ccb8725a015b2b88ed18dd6b57ec70c46945354e0ae6959ddcab4176d1d456",
    "text_sha256": "005f8ea86de46524fdc4df9ec5ddd6e15ea6191ddf9b0f626978f2b239d20630",
    "readers_agreed": true,
-   "auto_agreed": false,
+   "auto_agreed": true,
    "new_issue_candidate": "",
-   "note": "同文の投稿（今回の199番と同じ文面）。1件として数えるため意見外｜署名の定型文｜署名の定型文。同文の連投｜編集担当が確定"
+   "note": "同文の連投｜署名の定型文｜署名の定型文。同文の連投｜編集担当が確定"
   },
   {
    "tweet_id": "2130199667971625206",
@@ -3423,18 +3423,18 @@
   },
   {
    "tweet_id": "2130073092399751301",
-   "is_opinion": false,
+   "is_opinion": true,
    "main_issue": "国民投票・広告",
-   "stance": "中立",
-   "bucket": null,
-   "exclude_reason": "not_opinion_candidate",
+   "stance": "手続き重視",
+   "bucket": "ref-threshold",
+   "exclude_reason": "",
    "summary": "最低投票率がなく少数の賛成で改憲が成立する恐れ",
    "reason_sha256": "b79e74213ad102b6a0a4884f8d2932c687930876d25f05680c51384c95a84c2b",
    "text_sha256": "f140b6101202a5d3e93a041f28dc975b06d006f7757b81972036297365120922",
    "readers_agreed": true,
    "auto_agreed": false,
    "new_issue_candidate": "",
-   "note": "同文の投稿（今回の97番と同じ文面）。1件として数えるため意見外｜編集担当が確定"
+   "note": "同文の連投｜編集担当が確定"
   },
   {
    "tweet_id": "2130069297460576297",
