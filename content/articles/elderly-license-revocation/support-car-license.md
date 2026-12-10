@@ -13,6 +13,7 @@ asserts:
   - "{{issue:適性検査強化:条件付き賛成}} > {{issue:適性検査強化:義務化反対}}"
   - "{{issue:適性検査強化:条件付き賛成}} > {{issue:適性検査強化:中立・情報}}"
   - "{{pct:義務化・事故防止:義務化賛成}} > {{pct:適性検査強化:義務化賛成}}"
+noindex: true
 sources:
   - name: 警察庁「サポートカー限定免許について」
     url: https://www.npa.go.jp/policies/application/license_renewal/support_car.html

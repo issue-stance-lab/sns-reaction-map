@@ -75,3 +75,12 @@
   .theme-site-header .main-nav{gap:6px}
   .theme-site-header .main-nav a{font-size:12px}
 }
+
+/* テーマページの本文中の関連リンク（configs/theme-links.json）と、記事から移した欄 */
+.theme-crosslinks{width:min(1180px,calc(100% - 32px));margin:0 auto 40px;padding:14px 18px;border-left:4px solid #2f6fdf;background:#fff;box-sizing:border-box;font-size:15px;line-height:1.8}
+.theme-crosslinks p{margin:4px 0}
+.theme-section h3{margin:22px 0 8px;font-size:17px}
+.theme-section p,.theme-section li{line-height:1.8}
+.theme-section .table-wrap{overflow-x:auto}
+.theme-section table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px;line-height:1.6}
+.theme-section th,.theme-section td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}

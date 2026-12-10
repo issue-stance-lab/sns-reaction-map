@@ -318,7 +318,15 @@ def _articles_band(root: Path) -> str:
     """記事で詳しく読む：content/articles/bukatsu-chiiki の記事への入口（scripts/build_articles.py の theme_entry_band）。"""
     sys.path.insert(0, str(ROOT / "scripts"))
     from build_articles import theme_entry_band  # noqa: PLC0415
-    return theme_entry_band("bukatsu-chiiki", "費用・問題点・賛否の理由・市ごとの違いを、1本ずつまとめました", root)
+    return theme_entry_band("bukatsu-chiiki", "費用・問題点・市ごとの違いを、1本ずつまとめました", root)
+
+
+def _opinions_band(root: Path, public: dict) -> str:
+    """統合した記事「反対・賛成の理由」の欄（旧記事の転送先 #opinions）。本文は configs/bukatsu-chiiki-opinions.md。
+    本文の言い切り（asserts）が公開データと合わなくなったら生成を止める。"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_articles import theme_section  # noqa: PLC0415
+    return theme_section(root / "configs" / "bukatsu-chiiki-opinions.md", public, "opinions")
 
 
 def _detail(src: BeautifulSoup, d: dict) -> str:
@@ -652,6 +660,7 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str
     page += _header() + "\n<main>\n"
     page += (body_html[:background_at] + _trend_band(trend, panels, compact) + "\n"
              + _vote_section(src) + "\n" + body_html[background_at:])
+    page += _opinions_band(Path(root), d["public"])
     page += fold_band(_articles_band(root), "#theme-articles > ul", ":scope > li", "このテーマの解説記事")
     # 作り方と詳細データは、他の新デザインと同じく1つの折りたたみに入れる
     page += (f'<details class="cap-band cap-fold cap-method" id="cap-method"><summary>{escape(compact["method_fold"])}</summary>'
