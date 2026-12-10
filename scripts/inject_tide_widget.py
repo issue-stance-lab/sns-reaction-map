@@ -280,7 +280,11 @@ def generate_tide_section(theme: dict, prev_data: list, cur_data: list) -> str:
             raise RuntimeError("tide JS mode update not found")
         generic_js = generic_js.replace(
             headline_update,
-            headline_update + '\n    root.querySelector(".tide-slope-svg desc").textContent = root.querySelector(`[data-tide-sample="${mode}"]`).textContent;',
+            headline_update
+            + '\n    root.querySelector(".tide-slope-svg desc").textContent = root.querySelector(`[data-tide-sample="${mode}"]`).textContent;'
+            # 狭い画面ではグラフ(SVG)を隠して一覧を出すので、一覧側の読み上げ説明もタブに合わせる。
+            + '\n    mobileRows.setAttribute("role", "group");'
+            + '\n    mobileRows.setAttribute("aria-label", root.querySelector(`[data-tide-sample="${mode}"]`).textContent);',
         )
 
     html = f"""<section class="update-dashboard" aria-label="世論の潮目"><!-- TIDE_CARD_START -->
@@ -348,6 +352,9 @@ def _load_generic_js() -> str:
     # constitutional の IIFE クローズ })(); を除去（外側の IIFE は generate_tide_section が追加）
     if body.endswith("})();"):
         body = body[:-5].rstrip()
+    # 原型の憲法改正ページ自体がタブごとの母数を持つので、そのテーマ固有の行は引き継がない
+    # （引き継ぐと、母数の文を持たないテーマで実行時エラーになり、再生成のたびに行が増える）。
+    body = re.sub(r'\n[^\n]*(?:\[data-tide-sample=|mobileRows\.setAttribute\()[^\n]*', "", body)
     return body
 
 

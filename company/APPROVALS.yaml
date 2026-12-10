@@ -3426,3 +3426,27 @@ items:
       部活動の全文・印刷版の候補SHA-256は 8a4ab4d7224775519d54ad9c42b7d09e2a6ae037193cdcb84cb230dd08d9425c。
       自転車の青切符の候補SHA-256は 42c5d24b28bd0e16a54748558a46b1d51d91e087a4d8f566cf036485df168613。
       憲法改正と皇室典範の収集期限超過は12月10日の検索比較まで許容する。両テーマの公開ページは変更しない。
+
+  - id: approval-20261210-constitutional-amendment-refresh
+    department: engineering-data
+    action: website_publication
+    summary: 憲法改正論議の12月10日収集分を公開し、憲法改正とあだ名禁止の比較グラフの説明・母数をタブ別にする
+    reason: 独立の再監査が ready_for_ceo で、取得228件・意見184件・累計意見3,125件の指紋と件数が一致したため
+    risks:
+      - 分類モデルが前回と違う（deepseek-v4.1-flash）。比較は両回とも本文確認後の分類で行う
+      - 今回の「その他」は6.5%で5%を超えたが、同じ趣旨が20件に届かず新論点は作らない
+      - 事実確認の主張と制度の一次資料は今回照合し直していない
+    recommendation: approve
+    evidence:
+      - ".staging/refresh/constitutional-amendment/20261210_104545/promotion-manifest.json"
+      - quality/reviews/2026-12-10-constitutional-amendment-refresh-review.md
+      - "調査/2026-12-10_憲法改正_品質監査.md（共有フォルダー、リポジトリ外）"
+    status: approved
+    requested_at: "2026-12-10"
+    decided_at: "2026-12-10"
+    decision_note: >-
+      承認者は大澤。2026-11-26の既存テーマの更新・公開の委任に基づき、窓口のクロードの承認指示を記録した。
+      manifest_sha256 は 694a951dd43c917ea3ce4891c0d5f1d0fe4e94a8147b9086411c20e455c876d1。
+      あだ名禁止ページの読み上げ説明・母数の表示修正（候補一覧の外のコミット）も承認に含む。
+      窓口のクロードが、data/constitutional-amendment_issues-reread.json の wave_2026_12_10.evidence_sha256 と
+      再読台帳の sources の指紋を実際の値へ直すことを承認した。

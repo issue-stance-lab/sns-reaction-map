@@ -128,14 +128,13 @@ def _label(value: str) -> str:
     return f"{int(month)}月{int(day)}日"
 
 
-def _apply_tide(root: Path, page: Path, current_wave: Path, current_date: str) -> None:
+def _apply_tide(root: Path, page: Path, current_wave: Path, current_date: str, final_path: Path) -> None:
     sys.path.insert(0, str(root / "scripts"))
     from inject_tide_widget import (  # type: ignore[import-not-found]
         THEMES,
         _load_tide_css,
         generate_tide_section,
         inject_into_html,
-        load_classified,
     )
 
     base = next(item for item in THEMES if item["slug"] == TIDE_SLUG).copy()
@@ -144,23 +143,26 @@ def _apply_tide(root: Path, page: Path, current_wave: Path, current_date: str) -
         raise FileNotFoundError(f"今回更新回がありません: {current_wave}")
     base["prev_label"] = _label(previous_date)
     base["cur_label"] = _label(current_date)
+    # 論点タブは「その他」を数えないので、母数はタブごとに分けて書く
+    base["sample_scopes"] = {"stance": "意見", "issue": "「その他」を除く6論点の意見"}
     base["note"] = (
         f"比較対象：{base['prev_label']}収集分のうち意見投稿／"
         f"{base['cur_label']}収集分のうち意見投稿。同じ検索語セットで取得した投稿をAIで分類しています。"
         "サンプルの構成比の変化であり、同じ人の意見が移動したことや世論全体の変化を示すものではありません。"
     )
-    previous = load_classified(
-        previous_path,
-        base["use_relevance_filter"],
-        base.get("exclude_stances"),
-        base.get("exclude_issues"),
-    )
-    current = load_classified(
-        current_wave,
-        base["use_relevance_filter"],
-        base.get("exclude_stances"),
-        base.get("exclude_issues"),
-    )
+    # 比較は本文確認後の最終分類で数える。保存回の classified.json は自動分類のままなので、
+    # 投稿の集合だけを保存回から取り、分類は累積候補（本文確認を適用済み）から取る。
+    final = {
+        str(row["tweet_id"]): row["classification"]
+        for row in json.loads(final_path.read_text(encoding="utf-8"))
+    }
+
+    def reviewed(wave_path: Path) -> list[dict]:
+        ids = [str(row["tweet_id"]) for row in json.loads(wave_path.read_text(encoding="utf-8"))]
+        rows = [final[tweet_id] for tweet_id in ids]
+        return [c for c in rows if c.get("is_relevant") and c.get("is_opinion")]
+
+    previous, current = reviewed(previous_path), reviewed(current_wave)
     if not previous or not current:
         raise ValueError(
             f"潮目の比較対象が0件です（前回{len(previous)}件 / 今回{len(current)}件）"
@@ -250,10 +252,10 @@ def build(root: Path, stage: Path, current_date: str) -> dict[Path, Path]:
 
     before_vote = vote_fingerprint(current_page.read_text(encoding="utf-8"))
     _run_builder(root, candidate, current_page, first_page)
-    _apply_tide(root, first_page, current_wave, current_date)
+    _apply_tide(root, first_page, current_wave, current_date, candidate)
     _apply_connected_display(root, first_page)
     _run_builder(root, candidate, first_page, second_page)
-    _apply_tide(root, second_page, current_wave, current_date)
+    _apply_tide(root, second_page, current_wave, current_date, candidate)
     _apply_connected_display(root, second_page)
 
     if _digest(first_page) != _digest(second_page):
