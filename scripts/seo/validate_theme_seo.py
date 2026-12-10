@@ -9,15 +9,19 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin, urlparse
+from zoneinfo import ZoneInfo
 
 import yaml
 from bs4 import BeautifulSoup
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from generate_seo_assets import theme_lastmod  # noqa: E402  lastmod の決め方は生成器と共有する
 REQUIRED_PAGE_TOKENS = (
     "G-K10S4YCZFH",
     "ca-pub-2542211932832864",
@@ -276,8 +280,12 @@ def main() -> int:
             f"missing={sorted(expected_sitemap - sitemap_paths)}, "
             f"extra={sorted(sitemap_paths - expected_sitemap)}"
         )
+    today = datetime.now(ZoneInfo("Asia/Tokyo")).date()
+    for theme in themes:
+        if theme.get("pageModified") and date.fromisoformat(theme["pageModified"]) > today:
+            errors.append(f"{theme['id']}: pageModified is in the future: {theme['pageModified']}")
     expected_dates = fixed_pages | {
-        theme["url"]: theme["dateModified"]
+        theme["url"]: theme_lastmod(theme)
         for theme in themes
     }
     for page, expected_date in expected_dates.items():

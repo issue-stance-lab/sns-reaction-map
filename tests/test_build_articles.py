@@ -137,8 +137,10 @@ class ArticleBuildTest(unittest.TestCase):
     def test_sitemap_pages_include_index(self) -> None:
         self.write("a-test", "本文。\n")
         pages = dict(build_articles.article_pages())
-        self.assertEqual(pages["articles/a-test.html"], "2026-10-17")
-        self.assertEqual(pages["articles/index.html"], "2026-10-17")
+        # 件数はテーマの公開データから差し込むので、記事の中身が変わる日は原稿の更新日とデータ更新日の遅い方。
+        expected = max("2026-10-17", PUBLIC["updated_on"])
+        self.assertEqual(pages["articles/a-test.html"], expected)
+        self.assertEqual(pages["articles/index.html"], expected)
 
     def test_link_label_is_required_and_short(self) -> None:
         text = "---\n" + BASE_META.format(slug="a-test").replace("link_label: テストの問い？", "link_label: " + "長" * 19) + "---\n本文。\n"

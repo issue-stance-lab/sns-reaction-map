@@ -40,12 +40,11 @@ class ImagePolicyTests(unittest.TestCase):
                 missing.append(page.name)
         self.assertEqual([], missing, f"画像制作方針へのリンクがありません: {missing}")
 
-    def test_policy_is_in_sitemap(self):
+    def test_policy_is_excluded_from_search(self):
+        # 2026-12-10の指示で検索対象外。ページと各ページからのリンクは残す（approval-20261210-seo-week1）。
         sitemap = (DOCS / "sitemap.xml").read_text(encoding="utf-8")
-        self.assertIn(
-            "https://sns-reaction-map.jp/image-policy.html",
-            sitemap,
-        )
+        self.assertNotIn("https://sns-reaction-map.jp/image-policy.html", sitemap)
+        self.assertIn('<meta name="robots" content="noindex">', POLICY.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":
