@@ -2084,7 +2084,7 @@ try {
     </svg>
   </div>
   <div class="tide-mobile-rows" data-tide-mobile aria-label="前回と今回の構成比"></div>
-  <p class="tide-widget-note">比較対象：10月18日収集分のうち意見投稿／11月19日収集分のうち意見投稿。サンプル数が少ないため傾向の参考程度にご覧ください。</p>
+  <p class="tide-widget-note"><span data-tide-sample="stance">立場タブは3つの立場のいずれかに分けた意見を集計します（前回8件、今回11件）。</span><span data-tide-sample="issue">論点タブは5つの論点のいずれかに分けた意見を集計します（前回13件、今回12件）。</span>比較対象：10月18日収集分のうち意見投稿／11月19日収集分のうち意見投稿。サンプル数が少ないため傾向の参考程度にご覧ください。</p>
 </section>
 <script>
 (() => {
@@ -2176,6 +2176,9 @@ try {
       button.setAttribute("aria-pressed", String(selected));
     });
     headline.textContent = datasets[mode].headline;
+    root.querySelector(".tide-slope-svg desc").textContent = root.querySelector(`[data-tide-sample="${mode}"]`).textContent;
+    mobileRows.setAttribute("role", "group");
+    mobileRows.setAttribute("aria-label", root.querySelector(`[data-tide-sample="${mode}"]`).textContent);
     animate();
   }
 

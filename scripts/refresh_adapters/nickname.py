@@ -182,6 +182,11 @@ def _apply_tide(root: Path, page: Path, current_wave: Path, current_date: str) -
         raise FileNotFoundError(f"今回更新回がありません: {current_wave}")
     base["prev_label"] = _label(previous_date)
     base["cur_label"] = _label(current_date)
+    # 立場と論点で数える対象が違うので、母数はタブごとに分けて書く
+    base["sample_scopes"] = {
+        "stance": "3つの立場のいずれかに分けた意見",
+        "issue": "5つの論点のいずれかに分けた意見",
+    }
     base["note"] = (
         f"比較対象：{base['prev_label']}収集分のうち意見投稿／"
         f"{base['cur_label']}収集分のうち意見投稿。サンプル数が少ないため傾向の参考程度にご覧ください。"
