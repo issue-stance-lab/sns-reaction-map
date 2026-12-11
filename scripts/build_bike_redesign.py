@@ -462,6 +462,13 @@ def _articles_band(root: Path) -> str:
     return theme_entry_band("bike-blue-ticket", "賛否の理由と免許制、歩道・ヘルメット・スマホ・傘の扱いをまとめました", root)
 
 
+def _findings_band(root: Path, public: dict) -> str:
+    """集計で分かった3つ（投票の下）。本文は configs/bike-blue-ticket-findings.md。言い切りがデータと合わなくなったら生成を止める。"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_articles import theme_section  # noqa: PLC0415
+    return theme_section(root / "configs" / "bike-blue-ticket-findings.md", public, "findings")
+
+
 def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str:
     if MARKER in source:
         raise ValueError("新デザインのページは入力にできません。data/page-sources の元HTMLを渡してください。")
@@ -574,7 +581,7 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str
         page += '<p class="cap-preview">公開前の確認用ページ（投票は送信されません）</p>\n'
     page += _header() + "\n<main>\n"
     page += (body_html[:background_at] + _tide_band(tide_html, tide, d, compact) + "\n"
-             + _vote_section(src, compact["vote_lead"]) + "\n" + body_html[background_at:])
+             + _vote_section(src, compact["vote_lead"]) + "\n" + _findings_band(Path(root), d["public"]) + body_html[background_at:])
     # 作り方と詳細データは、部活動・生成AI・憲法と同じく1つの折りたたみに入れる（作り方は元HTMLのまま）
     page += fold_band(_articles_band(root), "#theme-articles > ul", ":scope > li", "このテーマの解説記事")
     page += (f'<details class="cap-band cap-fold cap-method" id="cap-method"><summary>{escape(compact["method_fold"])}</summary>'

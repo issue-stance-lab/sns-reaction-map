@@ -1,88 +1,89 @@
 ---
 slug: bukatsu-chiiki-cities
 theme: bukatsu-chiiki
-title: 部活動の地域移行は市でどう違う？政令市20市の時期と進み方
-description: 部活動の地域移行がいつから、どんな形で進むのかを、政令指定都市20市の公式資料（2026年9月時点）で比べられます。休日から始める市と平日も一度に切り替える市の違い、国も認める地域格差、SNSで語られている中身、自分の市の資料の見方が分かります。
+title: 部活動の地域移行はいつから？政令市20市比較表
+description: 部活動の地域移行がいつから、どんな形で進むのかを、政令指定都市20市の公式資料（2026年12月11日確認）で比べた表です。休日の切り替えを始めた市の数、平日の扱い、国も認める地域格差、SNSで語られている中身が分かります。
 published_on: 2026-10-17
-updated_on: 2026-10-17
+updated_on: 2026-12-11
 link_label: 市によってどう違う？
 link_answer: 神戸は平日も休日も移行、名古屋は休日から
 order: 4
+answer_first: true
 asserts:
   - "{{issue:地域格差:慎重・反対}} > {{issue:地域格差:移行支持}}"
 sources:
   - name: 札幌市「札幌らしい部活動の地域展開に向けた取組」
     url: https://www4.city.sapporo.jp/scg/task/post-050.html
-    checked_on: 2026-09-23
-  - name: 仙台市教育委員会「仙台市部活動地域展開の基本的な計画（素案）」
-    url: https://www.city.sendai.jp/hokentaiku/bukatsu/documents/siryou2_7.pdf
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
+  - name: 仙台市教育委員会「仙台市部活動地域展開の基本的な計画（中間案）」（令和8年10月）
+    url: https://www.city.sendai.jp/hokentaiku/bukatsu/documents/siryou2_8.pdf
+    checked_on: 2026-12-11
   - name: さいたま市「令和8年度施政方針」
     url: https://www.city.saitama.lg.jp/006/003/003/002/p127942.html
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 千葉市教育委員会「部活動地域展開に関する令和8年度の取組み」
     url: https://www.city.chiba.jp/kyoiku/gakkokyoiku/hokentaiiku/tiikiikou/tiikiikou_r8torikumijoukyou.html
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 横浜市教育委員会「部活動地域移行に係る実践研究業務委託」仕様書（令和6年度）
     url: https://www.city.yokohama.lg.jp/business/nyusatsu/kakukukyoku/2024/itaku/kyoiku/R6bukatsu4gatsu.files/0026_20240417.pdf
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 川崎市教育委員会「川崎市立学校における部活動の取組について」
     url: https://www.city.kawasaki.jp/880/page/0000148397.html
-    checked_on: 2026-09-23
-  - name: 相模原市「休日部活動の地域展開」（相模原市休日部活動地域展開方針（案））
+    checked_on: 2026-12-11
+  - name: 相模原市「相模原市休日部活動地域展開方針」
     url: https://www.city.sagamihara.kanagawa.jp/kankou/sports/1026689/1032839.html
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 新潟市「新潟市の中学生のための地域クラブ活動」
     url: https://www.city.niigata.lg.jp/kosodate/ngt-chiikiiko/chiikiclubkatsudo.html
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 新潟市「地域クラブ活動」説明資料
     url: https://www.city.niigata.lg.jp/kosodate/ngt-chiikiiko/chiikiclubkatsudo.files/chiikikurabu-setsumei.pdf
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 静岡市「しずおか地域クラブ活動」
     url: https://www.city.shizuoka.lg.jp/s2934/s013110.html
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 浜松市「休日の部活動の地域展開」
     url: https://www.city.hamamatsu.shizuoka.jp/renkei/tiikitenkai.html
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 名古屋市教育委員会「名古屋市における土・日曜日のクラブ活動の実施方針」
     url: https://www.city.nagoya.jp/kodomo/schools/1027693/1016802/1016898/1016899/1016914.html
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 京都市教育委員会「京都市学校部活動地域展開実施計画」
     url: https://www.city.kyoto.lg.jp/kyoiku/page/0000355478.html
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 大阪市教育委員会「部活動の地域展開事業」
     url: https://www.city.osaka.lg.jp/kyoiku/page/0000659661.html
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 堺市教育委員会「部活動の取組等」（2026年7月21日更新）
     url: https://www.city.sakai.lg.jp/kosodate/kyoiku/gakko/112.html
-    checked_on: 2026-10-17
+    checked_on: 2026-12-11
   - name: 堺市「堺市における部活動のあり方の課題整理と解決に向けた具体的取組について」
     url: https://www.city.sakai.lg.jp/kosodate/kyoiku/gakko/112.files/torikumi.pdf
-    checked_on: 2026-10-17
+    checked_on: 2026-12-11
   - name: 神戸市「部活動の地域展開」（コベカツ）
     url: https://www.city.kobe.lg.jp/a33992/bukatus/chiikiikou.html
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 岡山市「部活動地域展開（岡山市立中・義務教育学校）」
     url: https://www.city.okayama.jp/kankou/0000049035.html
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 広島市「令和8年度当初予算主要事業」
     url: https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/047/939/2026020603.pdf
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 広島市「休日部活動の地域移行に関する令和7年度報告」
     url: https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/008/979/r7houkokusyo.pdf
-    checked_on: 2026-09-23
-  - name: 北九州市「北九州市部活動地域移行推進計画（最終案）」
-    url: https://www.city.kitakyushu.lg.jp/files/001129444.pdf
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
+  - name: 北九州市「北九州市部活動地域展開推進計画」を策定しました（令和7年5月策定）
+    url: https://www.city.kitakyushu.lg.jp/kyouiku/03200068.html
+    checked_on: 2026-12-11
   - name: 福岡市議会 令和5年9月6日 会議録
     url: https://gikai.city.fukuoka.lg.jp/wp-content/uploads/2023/10/R05.09.06.htm
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 福岡市教育委員会「部活動」
     url: https://www.city.fukuoka.lg.jp/kyoiku-iinkai/seitosido/ed/bukatudou.html
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 熊本市「熊本市立中学校における新しい学校部活動の在り方」
     url: https://www.city.kumamoto.jp/kiji00371692/index.html
-    checked_on: 2026-09-23
+    checked_on: 2026-12-11
   - name: 文部科学省（スポーツ庁・文化庁）「部活動改革及び地域クラブ活動の推進等に関する総合的なガイドライン」（令和7年12月）
     url: https://www.mext.go.jp/sports/content/20251226-spt_oripara-000046627_00234.pdf
     checked_on: 2026-10-14
@@ -95,61 +96,58 @@ sources:
   - name: スポーツ庁「地域クラブ活動における創設・運営ガイドブック」（令和8年3月25日公表）p.77
     url: https://www.mext.go.jp/sports/content/20260325-spt_oripara-000048484_001.pdf
     checked_on: 2026-08-31
+  - name: 京都市教育委員会「各指定都市等の状況」（令和8年10月時点の比較資料）
+    url: https://www.city.kyoto.lg.jp/kyoiku/cmsfiles/contents/0000359/359879/siryo2-2.pdf
+    checked_on: 2026-12-11
+  - name: 岡山市「推進方針【概要版】」
+    url: https://www.city.okayama.jp/kankou/cmsfiles/contents/0000049/49035/R8gaiyou.pdf
+    checked_on: 2026-12-11
+  - name: 熊本市「熊本市立中学校における新しい学校部活動の在り方（概要版）」
+    url: https://www.city.kumamoto.jp/kiji00371692/3_71692_509525_up_i3ny36xi.pdf
+    checked_on: 2026-12-11
 related_issues:
   - bukatsu-chiiki-kakusa
   - bukatsu-chiiki-seido
 ---
 
-国は2026〜2031年度の6年間を「改革実行期間」として部活動の地域移行を進めていますが、**始め方は市ごとに大きく違います**。神戸市は2026年9月に平日も休日も地域クラブへ切り替え、名古屋市は休日から先に移しました。札幌市は、2026年9月に確認した時点で方針をまだ策定していません。
+政令指定都市20市の公式資料を数えると、**休日の部活動を市全体で地域の活動へ切り替え始めたのは4市**でした。新潟、名古屋、浜松、神戸の4市です。ほかに8市が切り替える時期を計画や案に示し、7市は時期を確認できませんでした。熊本市は学校の部活動を続ける方針です（2026年12月11日確認）。
 
-国は[ガイドライン](https://www.mext.go.jp/sports/content/20251226-spt_oripara-000046627_00234.pdf)で、休日の部活動を2031年度までに原則すべて地域へ展開することを目標にしています。平日は2026〜2028年度のあいだに国が検証し、その後の中間評価で改めて方針を決めるとしています。市ごとの方針が大きく分かれるのも、この**平日の扱い**です。
+## 政令市20市の部活動地域移行はいつから？比較表
 
-## 部活動の地域移行、政令市の進め方は5つの型に分かれる
-
-20市の公式資料を、休日と平日の切り替え方で分けると、おおよそ次の5つになります。
-
-- 平日も休日も一度に切り替えるのは、神戸市（2026年9月）、静岡市（2027年9月）、京都市（2028年9月以降）です。新潟市も2026年4月から両方を地域クラブ中心にしましたが、部活動を続ける学校もあります。
-- 休日から先に移すのは、名古屋市、浜松市、堺市、北九州市です。このうち名古屋・浜松・堺は、平日の部活動を続けると明記しています。
-- さいたま市、千葉市、横浜市、川崎市、大阪市、岡山市、広島市、福岡市は、モデル事業や実証で確かめている段階です。
-- 札幌市、仙台市、相模原市は、方針や計画を作っている途中です。
-- 熊本市は、学校の部活動を続けたまま、指導の体制を変える道を選びました。
-
-同時に切り替える理由を公式ページにはっきり書いているのが静岡市です。静岡市は当初、休日を2026年度の夏までに移し、平日は2030年度までに移す予定でした。その予定を2025年1月に改め、2027年9月に平日と休日を同時に切り替えることにしました。
-
-市が挙げる理由は、平日と休日で指導者や運営団体が分かれると、指導方針や事故のときの責任があいまいになることです。
-
-浜松市は休日を原則として地域クラブへ移しますが、受け皿が整わない部活動は、部活動指導員による学校の部活動をいったん挟みます。地域の受け皿がそろうまで、子どもの活動の場を学校に残しておく作りです。
-
-熊本市は、外部の有識者による検討委員会の答申を受けて、2025年3月に学校の部活動を続ける方針を決めました。教員と、指導を希望する地域の人が指導を担い、指導者全員に適正な対価を払う前提です。子どもの活動の機会と、続けられる学校の部活動の両方を方針に掲げています。
-
-## 政令市20市の部活動地域移行はいつから？市別の一覧
-
-下の表は、20市の公式ページと公式PDFに書かれている内容です（2026年9月23日時点、堺市は10月17日時点）。相模原市は確認した時点で方針案への意見を募っていて、その後の決定は表に入っていません。
-
-| 市 | 休日 | 平日 | いまの段階 |
+| 市と状況 | 休日 | 平日 | 確認日 |
 |---|---|---|---|
-| 札幌市 | 2031年度までに地域が支える形へ転換が必要とする | 確認できず | 方針は未策定と市が明記 |
-| 仙台市 | 2029年度2学期を目途に部活動をやめる案 | 当面は部活動を継続 | 計画の素案（2026年8月） |
-| さいたま市 | モデル校で検証し、全校実施を目指す | 確認できず | モデル検証 |
-| 千葉市 | 2026年9月〜2027年3月にモデル事業 | 確認できず | モデル事業（参加費は月額1,000円） |
-| 横浜市 | 2024年度に4校・7部活動で試行 | 確認できず | 実践研究。全市の方針は確認できず |
-| 川崎市 | 拠点校に外部指導者を派遣して検証 | 確認できず | 学校の部活動を残しながら実証 |
-| 相模原市 | 休日の展開方針を案として公表 | 確認できず | 案への意見募集（9月15日〜10月15日） |
-| 新潟市 | 2026年4月から部活動なし | 最長16時45分まで。部活動のない学校もある | 地域クラブ中心へ本格始動 |
-| 静岡市 | 2027年9月に転換 | 休日と同時に転換 | 運営団体を公募 |
-| 浜松市 | 2026年9月から原則「はまクル」へ | 部活動を継続 | 2026年9月5日に開始 |
-| 名古屋市 | 2025年10月から「土日クラブ活動」 | 当面継続 | 休日の実施方針（2025年7月） |
-| 京都市 | 2028年9月以降に部活動を廃止 | 同じく廃止し「放課後活動」へ | 実施計画（2026年7月）。2027年度までは準備 |
-| 大阪市 | 確認できず | 確認できず | 2023〜2026年度のモデル研究 |
-| 堺市 | 2026年度から段階的に。2031年度までにすべて地域クラブへ | 工夫して継続 | 取組方針を公表 |
-| 神戸市 | 2026年9月から「コベカツ」 | 休日と同時に開始 | 部活動は2026年8月末で終了 |
-| 岡山市 | まず休日から | すぐには全廃しない | 推進方針（2026年3月）。2028年度までモデル試行 |
-| 広島市 | 全中学校へモデルを拡大 | 確認できず | 2026年度は64校95クラブ |
-| 北九州市 | 2027年度から部活動は休みとし、地域クラブ等へ | 確認できず | 推進計画（最終案） |
-| 福岡市 | 2023年度に運動部のモデルを4部活へ拡大 | 確認できず | 全市の計画は確認できず |
-| 熊本市 | 学校の部活動を継続 | 学校の部活動を継続 | 方針（2025年3月）。指導者全員に対価 |
+| [新潟](https://www.city.niigata.lg.jp/kosodate/ngt-chiikiiko/chiikiclubkatsudo.html) 開始済み | 2026年4月から地域クラブ中心 | 学校の判断（16:45まで） | 12/11 |
+| [名古屋](https://www.city.nagoya.jp/kodomo/schools/1027693/1016802/1016898/1016899/1016914.html) 開始済み | 2025年10月から「土日クラブ活動」（大会参加などを除き部活動なし） | 当面は継続 | 12/11 |
+| [浜松](https://www.city.hamamatsu.shizuoka.jp/renkei/tiikitenkai.html) 開始済み | 2026年9月から原則「はまクル」 | まず休日から段階的に移行 | 12/11 |
+| [神戸](https://www.city.kobe.lg.jp/a33992/bukatus/chiikiikou.html) 開始済み | 2026年9月から「コベカツ」 | 休日と同時に開始 | 12/11 |
+| [仙台](https://www.city.sendai.jp/hokentaiku/bukatsu/documents/siryou2_8.pdf) 時期を表示（中間案） | 2029年度2学期を目途に学校の部活動を行わない | 当面は継続 | 12/11 |
+| [横浜](https://www.city.kyoto.lg.jp/kyoiku/cmsfiles/contents/0000359/359879/siryo2-2.pdf) 時期を表示 | 2031年度までの移行を目指す（京都市の比較資料） | 確認できず | 12/11 |
+| [相模原](https://www.city.sagamihara.kanagawa.jp/kankou/sports/1026689/1032839.html) 時期を表示 | 2027年9月から拠点化、2029年9月から原則一斉に地域クラブへ | まず休日から段階的に移行（京都市の比較資料） | 12/11 |
+| [静岡](https://www.city.shizuoka.lg.jp/s2934/s013110.html) 時期を表示 | 2027年9月に「しずおか地域クラブ活動」を本格実施 | 休日と同時に切り替え | 12/11 |
+| [京都](https://www.city.kyoto.lg.jp/kyoiku/page/0000355478.html) 時期を表示 | 2028年9月以降に部活動を廃止し「京クラ」へ | 同じく廃止し「放課後活動」も実施 | 12/11 |
+| [堺](https://www.city.sakai.lg.jp/kosodate/kyoiku/gakko/112.files/torikumi.pdf) 時期を表示 | 2031年度までにすべて認定地域クラブ活動へ | 工夫して継続 | 12/11 |
+| [岡山](https://www.city.okayama.jp/kankou/cmsfiles/contents/0000049/49035/R8gaiyou.pdf) 時期を表示 | 少なくとも2031年度9月以降は休日の部活動を行わない | 可能なところから | 12/11 |
+| [北九州](https://www.city.kitakyushu.lg.jp/kyouiku/03200068.html) 時期を表示 | 2027年9月から休日の部活動を行わない | まず休日から段階的に移行 | 12/11 |
+| [熊本](https://www.city.kumamoto.jp/kiji00371692/index.html) 学校で継続 | 学校の部活動を続け、2027年度から指導体制を変える | 学校の部活動を継続 | 12/11 |
+| [札幌](https://www4.city.sapporo.jp/scg/task/post-050.html) 時期未確認 | 方針は未策定と市が明記 | 確認できず | 12/11 |
+| [さいたま](https://www.city.saitama.lg.jp/006/003/003/002/p127942.html) 時期未確認 | モデル校で検証し、全校実施を目指す | 確認できず | 12/11 |
+| [千葉](https://www.city.chiba.jp/kyoiku/gakkokyoiku/hokentaiiku/tiikiikou/tiikiikou_r8torikumijoukyou.html) 時期未確認 | 2026年9月〜2027年3月に一部の部でモデル事業。2027年度の開始時期は未定 | 部活動として継続（京都市の比較資料） | 12/11 |
+| [川崎](https://www.city.kawasaki.jp/880/page/0000148397.html) 時期未確認 | 検討中（京都市の比較資料） | 確認できず | 12/11 |
+| [大阪](https://www.city.osaka.lg.jp/kyoiku/page/0000659661.html) 時期未確認 | モデル研究中で、市の方向性は検討中 | 確認できず | 12/11 |
+| [広島](https://www.city.hiroshima.lg.jp/_res/projects/default_project/_page_/001/047/939/2026020603.pdf) 時期未確認 | モデル事業を拡大（2026年度は64校95クラブ） | 確認できず | 12/11 |
+| [福岡](https://gikai.city.fukuoka.lg.jp/wp-content/uploads/2023/10/R05.09.06.htm) 時期未確認 | 当面は学校部活動の地域連携を推進（京都市の比較資料） | 確認できず | 12/11 |
 
-休日の切り替えだけでも、名古屋市の2025年10月から仙台市の素案にある2029年度2学期まで、4年ほどの開きがあります。
+市名から、確かめた公式資料を開けます。確認日は2026年の月と日です。「開始済み」は、市全体で休日の活動を地域の活動へ移し始めた市です。一部の学校や部で試すモデル事業は、開始済みに数えていません。「時期を表示」には、確定前の中間案を示す仙台市も含みます。
+
+## 部活動の地域移行、政令市で違うのは時期と平日の扱い
+
+国は2026〜2031年度の6年間を「改革実行期間」としています。[ガイドライン](https://www.mext.go.jp/sports/content/20251226-spt_oripara-000046627_00234.pdf)の目標は、休日の部活動を期間内に原則すべて地域へ展開することです。平日は2026〜2028年度のあいだに国が検証し、中間評価で改めて方針を決めるとしています。
+
+休日の切り替えは、名古屋市の2025年10月が表の中で最も早く、堺市や岡山市の目標は2031年度です。6年ほどの開きがあります。
+
+平日まで一度に切り替えるのは神戸市（2026年9月）と静岡市（2027年9月）です。京都市も2028年9月以降に平日と休日の部活動を廃止する計画です。静岡市は当初、平日を2030年度までに移す予定でしたが、2025年1月に同時の切り替えへ改めました。平日と休日で指導者や運営団体が分かれると、指導方針や事故のときの責任があいまいになるという理由です。
+
+浜松市は、地域の受け皿が整わない部活動について、部活動指導員による学校の部活動をいったん挟みます。熊本市は外部の有識者による検討委員会の答申を受けて学校の部活動を続け、指導者に対価を払う体制へ変える方針です。
 
 ## 部活動の地域移行で市ごとに開く地域格差は国も認めている
 
@@ -214,6 +212,6 @@ related_issues:
 
 ### 政令市の一覧でまだ確認できていないこと
 
-堺市以外の19市は2026年9月23日時点の内容で、その後の更新は反映していません。さいたま・横浜・川崎・大阪・福岡などの各市は、市全体をいつ切り替えるのかを公式資料で確認できていません。大会の交通費や宿泊費の補助は、20市とも資料で確かめられていない項目です。
+札幌・さいたま・千葉・川崎・大阪・広島・福岡の7市は、市全体をいつ切り替えるのかを公式資料で確認できていません。横浜市の目標年度などは、京都市が公表している各指定都市の比較資料で確かめました。この資料は2026年10月時点の整理で、未確定の内容も含むと注記されています。大会の交通費や宿泊費の補助は、20市とも資料で確かめられていない項目です。
 
 神戸市のように会費がクラブごとに決まる市では、実際の金額は各クラブの案内で見る必要があります。

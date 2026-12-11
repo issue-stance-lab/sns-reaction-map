@@ -4,10 +4,11 @@ theme: bike-blue-ticket
 title: 自転車の青切符はおかしい？賛否と免許制の声
 description: 自転車の青切符を「おかしい」「理不尽」と感じる人と、賛成する人は何を理由にしているのか。Xの投稿を論点別に分け、ノルマや点数稼ぎの疑いと、免許制を求める声は、警察庁などの原文で確かめられた範囲を添えて整理します。
 published_on: 2026-10-17
-updated_on: 2026-12-10
+updated_on: 2026-12-11
 link_label: 青切符はおかしい？批判と賛成の理由
 link_answer: 批判の中心は、道が整う前に罰が来たこと
 order: 1
+answer_first: true
 asserts:
   - "{{issue:取締り強化賛成:賛成（取締り強化支持）}} > {{issue:取締り強化賛成:反対（インフラ・制度優先）}}"
   - "{{issue:インフラ整備優先:反対（インフラ・制度優先）}} > {{issue:インフラ整備優先:どちらでもない}}"
@@ -24,19 +25,19 @@ asserts:
 sources:
   - name: 警察庁 自転車ポータルサイト「自転車の新しい制度」
     url: https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html
-    checked_on: 2026-10-17
+    checked_on: 2026-12-11
   - name: 警察庁 自転車ポータルサイト「取締りについて」
     url: https://www.npa.go.jp/bureau/traffic/bicycle/portal/control.html
-    checked_on: 2026-10-17
+    checked_on: 2026-12-11
   - name: 警察庁 自転車ポータルサイト「よくある質問」
     url: https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html
-    checked_on: 2026-10-17
-  - name: 警察庁交通局交通企画課「自転車に対する交通反則通告制度導入後１月間の運用状況について」（令和8年5月14日）
-    url: https://www.npa.go.jp/news/release/2026/20260514.pdf
-    checked_on: 2026-10-17
+    checked_on: 2026-12-11
+  - name: 警察庁交通局交通企画課「自転車に対する交通反則通告制度導入後１月間の運用状況について」（令和8年5月14日。元のページは開けないため保存版）
+    url: https://web.archive.org/web/20261020222343/https://www.npa.go.jp/news/release/2026/20260514.pdf
+    checked_on: 2026-12-11
   - name: 大阪府「自転車への交通反則通告制度（青切符）導入について」
     url: https://www.pref.osaka.lg.jp/o130080/kotsukeikaku/anzentaisaku/jitennsyanhenokoutuuhannsokutukokuseidodounyuu.html
-    checked_on: 2026-10-17
+    checked_on: 2026-12-11
   - name: 総務省「交通安全対策特別交付金制度の概要」
     url: https://www.soumu.go.jp/main_content/000317383.pdf
     checked_on: 2026-10-17
@@ -68,6 +69,21 @@ related_issues:
 ---
 
 自転車の青切符を「おかしい」と感じる投稿でよく語られているのは、2点です。走れる道が整っていないのに罰だけ先に来たこと、そしてルールが分かりにくいこと。取締りそのものへの批判より、この2点が目に付きます。一方で、危険な運転が減るなら賛成という投稿もあります。
+
+## 「理不尽」と言われやすい場面と、制度の事実
+
+| 場面 | 制度の事実（12月11日確認） |
+|---|---|
+| 車道が怖くて歩道を走った | 原則は車道です。13歳未満、70歳以上、身体の不自由な人、標識がある場合、車道が危険な状況では歩道を通れます。単に歩道を通っただけなら原則は指導警告の扱い（[よくある質問](https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html)） |
+| 雨の日に傘を差した | 傘差し運転は青切符の対象になる違反に入っています。大阪府の例では反則金5,000円です（[大阪府](https://www.pref.osaka.lg.jp/o130080/kotsukeikaku/anzentaisaku/jitennsyanhenokoutuuhannsokutukokuseidodounyuu.html)） |
+| イヤホンをして走った | イヤホンをすること自体は直ちに違反ではありません。禁止されているのは、必要な音や声が聞こえない状態での運転（[よくある質問](https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html)） |
+| 取り付けたスマホを見た | 画面の注視は禁止です。交通の危険を生じさせると赤切符の対象で、生じさせていなければ取締りは受けないと説明されています（[よくある質問](https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html)） |
+| 指導警告を何度も受けた | 複数回受けただけで処分されることはありません（[よくある質問](https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html)） |
+| 車の免許の点数が心配 | 点数は付きません。重大な事故や飲酒運転などでは、免許が停止される場合があります（[よくある質問](https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html)） |
+| 違反の指摘に納得できない | 反則金を納めないと刑事手続に移ります（[新しい制度](https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html)） |
+| その場で反則金を求められた | 警察官が現場で反則金を受け取ることはありません（[よくある質問](https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html)） |
+
+実際に違反になるかは状況で変わります。この表は個別の取締りが正しいかを判断するものではありません。
 
 2026年4月1日から、16歳以上の自転車の運転者に青切符（交通反則通告制度）が使われるようになりました。ここでは、反対と賛成の理由をXの投稿から整理します。「ノルマ」「点数稼ぎ」という疑いについては、警察庁の資料と国会の会議録で確かめられた範囲を書きます。
 
@@ -168,7 +184,7 @@ LUUP（電動キックボード）などの免許不要の乗り物は野放し�
 
 - 基本は現場での指導警告。悪質・危険な違反が検挙の対象（警察庁「取締りについて」）
 - 指導警告を複数回受けても、それだけで処分されるわけではない（警察庁「よくある質問」）
-- 導入後1か月の青切符の告知は2,147件、指導警告票の交付は135,855件（[警察庁の運用状況](https://www.npa.go.jp/news/release/2026/20260514.pdf)）
+- 導入後1か月の青切符の告知は2,147件、指導警告票の交付は135,855件（[警察庁の運用状況](https://web.archive.org/web/20261020222343/https://www.npa.go.jp/news/release/2026/20260514.pdf)）
 
 同じ資料は、告知の内訳を指定場所一時不停止846件、携帯電話使用713件、信号無視298件などと示しています。参考値として令和7年中の月平均検挙件数4,268件（青切符の対象になった違反種別に限る）も載っていますが、2つをどう比べるのかは書かれていません。
 

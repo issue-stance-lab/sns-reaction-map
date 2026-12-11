@@ -238,6 +238,7 @@ class Article:
 
     related_issues: list[str] = field(default_factory=list)
     noindex: bool = False  # 検索対象外（ページは残し、サイトマップに載せない）
+    answer_first: bool = False  # 冒頭の表（答え）を、論点の入口と目次より先に置く
 
     @property
     def url(self) -> str:
@@ -313,6 +314,7 @@ def load_article(path: Path) -> Article:
         link_answer=_short(meta, "link_answer", 32, slug),
         related_issues=related_issues,
         noindex=meta.get("noindex") is True,
+        answer_first=meta.get("answer_first") is True,
     )
 
 
@@ -772,7 +774,8 @@ def render_article(article: Article, theme: ThemeData, siblings: list[Article], 
         unknown = set(article.related_issues) - set(theme.issue_ids)
         if unknown:
             raise BuildError(f"{article.slug}: テーマに無い論点IDです: {sorted(unknown)}")
-        lead, end, remaining = body_html.partition("</p>")
+        # answer_first の記事は、最初の表までを入口より先に出す
+        lead, end, remaining = body_html.partition("</table></div>" if article.answer_first else "</p>")
         if not body_html.startswith("<p>") or not end:
             raise BuildError(f"{article.slug}: 関連論点の前に短い回答の段落が必要です")
         links = "".join(
