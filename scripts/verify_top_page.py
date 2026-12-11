@@ -9,6 +9,7 @@ from datetime import date
 from pathlib import Path
 
 try:
+    from . import first_view
     from .sync_portal_stats import (
         INDEX_HTML,
         ROOT,
@@ -19,6 +20,7 @@ try:
         replacement_specs,
     )
 except ImportError:  # python3 scripts/verify_top_page.py
+    import first_view  # type: ignore[no-redef]
     from sync_portal_stats import (  # type: ignore[no-redef]
         INDEX_HTML,
         ROOT,
@@ -162,6 +164,22 @@ def _topic_card_extra_counts(body: str, theme: str) -> tuple[int, int] | None:
     return int(match.group(1).replace(",", "")), int(match.group(2))
 
 
+def _split_first_view(html: str, themes: dict, root: Path) -> tuple[str, bool]:
+    """(最初の1画面を除いた HTML, 再生成と一致したか)。ブロックが無いページはそのまま検査する。"""
+    match = first_view.BLOCK_RE.search(html)
+    if not match:
+        return html, True
+    config = first_view.load(root)
+    theme = config["top_theme"]
+    page = (root / themes[theme]["html"]).read_text(encoding="utf-8")
+    expected = (first_view.START + "\n" + first_view.render(root, theme, page, top=True) + "\n"
+                + first_view.render_around(root, theme, first_view.recent_items(root, themes)) + "\n"
+                + first_view.END + "\n")
+    if match.group(0) != expected:
+        return html, False
+    return html[:match.start()] + html[match.end():], True
+
+
 def verify_top_page(
     root: Path = ROOT,
     themes_path: Path = THEMES_YAML,
@@ -198,8 +216,18 @@ def verify_top_page(
             lines.append(f"NG  {label:<24} {matches}件マッチ（値不一致）")
             failures += 1
 
+    # 最初の1画面は注目テーマの公開データから丸ごと生成する。再生成と1字も違わないことを確かめたうえで、
+    # 手書きの数字を探す3つの検査（件数・古い日付・割合）からは外す（法律の税率や収集開始日が入るため）
+    unmanaged_html, first_view_ok = _split_first_view(html, themes, root)
+    lines.extend(["", "=== 最初の1画面 ==="])
+    if first_view_ok:
+        lines.append("OK  公開データからの再生成と一致")
+    else:
+        lines.append("NG  最初の1画面が公開データからの再生成と違う（scripts/build_top_page.py を実行する）")
+        failures += 1
+
     lines.extend(["", "=== 件数の網羅検査 ==="])
-    unmanaged_counts = _unmanaged_count_labels(html)
+    unmanaged_counts = _unmanaged_count_labels(unmanaged_html)
     dynamic_delta_has_id = (
         "fn.id=countEl.id.replace('topic-count-','topic-delta-')" in html
     )
@@ -392,7 +420,7 @@ def verify_top_page(
         lines.append(f"OK  イベント連動収集: {', '.join(event_driven)}")
 
     lines.extend(["", "=== 禁止表示 ==="])
-    content_markup = _content_markup(html)
+    content_markup = _content_markup(unmanaged_html)
     forbidden = (
         ("「割れ度」なし", "割れ度"),
         ("「公開テーマの分類比率」なし", "公開テーマの分類比率"),
@@ -405,7 +433,7 @@ def verify_top_page(
         else:
             lines.append(f"OK  {label}")
 
-    old_dates = _outdated_dates(html, stats["today"])
+    old_dates = _outdated_dates(unmanaged_html, stats["today"])
     if old_dates:
         lines.append(f"NG  30日以上前の日付を含む要素なし: {', '.join(old_dates)}")
         failures += 1

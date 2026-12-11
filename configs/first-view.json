@@ -1,0 +1,1256 @@
+{
+ "_about": "最初の1画面（問い→図→SNSの割合→投票→両側の理由）の文言と対応。scripts/first_view.py が読む。件数と割合はここに書かず公開データから作る。expect_reason は理由区分の見出しで、データ更新で一番多い区分が変わると生成が止まる。require の値が変わると図を外して生成し、テストが落ちる（図の事実を確かめ直す）。vote の並びは保存先の番号なので入れ替えない（supabase/functions/cast-vote の選択肢数と一致させる）。",
+ "top_theme": "consumption-tax-cut",
+ "chips": [
+  "consumption-tax-cut",
+  "elderly-license-revocation",
+  "fukushuto",
+  "constitutional-amendment",
+  "school-nickname-ban"
+ ],
+ "themes": {
+  "consumption-tax-cut": {
+   "chip": "消費税はいつから何%？",
+   "short": "消費税減税",
+   "question": "食料品の消費税は、<br/><em>いつから何%</em>になる？",
+   "status": {
+    "badge": "まだ成立前",
+    "dashed": true,
+    "text": "法案は国会で審議中",
+    "checked_on": "2026-12-11"
+   },
+   "require": [
+    [
+     "configs/consumption-tax-cut-opening.json",
+     "law.enacted_on",
+     null
+    ],
+    [
+     "configs/consumption-tax-cut-opening.json",
+     "law.start_on",
+     "2027-04-01"
+    ],
+    [
+     "configs/consumption-tax-cut-opening.json",
+     "law.end_on",
+     "2029-03-31"
+    ],
+    [
+     "configs/consumption-tax-cut-opening.json",
+     "rates.special.total",
+     "1"
+    ],
+    [
+     "configs/consumption-tax-cut-opening.json",
+     "rates.reduced.total",
+     "8"
+    ]
+   ],
+   "figure": {
+    "type": "steps",
+    "aria": "今は8%。法案が成立すれば2027年4月から2029年3月まで1%。その後は8%に戻る",
+    "steps": [
+     {
+      "big": "8%",
+      "label": "今"
+     },
+     {
+      "big": "1%",
+      "label": "2027年4月〜29年3月",
+      "dashed": true,
+      "highlight": true
+     },
+     {
+      "big": "8%",
+      "label": "29年4月〜"
+     }
+    ],
+    "note": "点線は法案が成立した場合の税率です。外食と酒は10%のまま。"
+   },
+   "stances": [
+    {
+     "label_in_data": "減税推進",
+     "label": "減税推進",
+     "color": "yes"
+    },
+    {
+     "label_in_data": "条件付き賛成・政府案に不満",
+     "label": "条件付き賛成",
+     "color": "cond"
+    },
+    {
+     "label_in_data": "減税反対・慎重",
+     "label": "反対・慎重",
+     "color": "no"
+    },
+    {
+     "label_in_data": "中立・情報",
+     "label": "中立・情報",
+     "color": "mid"
+    }
+   ],
+   "vote": [
+    {
+     "label": [
+      "減税",
+      "推進"
+     ],
+     "against": [
+      "no"
+     ]
+    },
+    {
+     "label": [
+      "条件付き",
+      "賛成"
+     ],
+     "against": [
+      "no"
+     ]
+    },
+    {
+     "label": [
+      "反対・",
+      "慎重"
+     ],
+     "against": [
+      "yes"
+     ]
+    },
+    {
+     "label": [
+      "まだ",
+      "決めない"
+     ],
+     "against": []
+    }
+   ],
+   "reasons": {
+    "title": "下げて暮らしは楽になる？ 両側の一番多い理由",
+    "issue": "effect",
+    "note": "効果を語った{issue_total}件を編集部が読み直した区分です。",
+    "exclude": [],
+    "sides": [
+     {
+      "key": "yes",
+      "stance": "減税推進",
+      "tag": "減税推進",
+      "expect_reason": "効果あり・生活支援につながる",
+      "head": "効果がある。生活の支えになる",
+      "text": "下がった分は家計に届く。食費の割合が高い人や年金で暮らす人ほど助かる。"
+     },
+     {
+      "key": "no",
+      "stance": "減税反対・慎重",
+      "tag": "反対・慎重",
+      "expect_reason": "効果なし・逆効果や財源懸念",
+      "head": "効果がない。逆効果や財源が心配",
+      "text": "値上げが続けば減税分は消える。店が値段を据え置けば届かない。"
+     }
+    ]
+   },
+   "related": [
+    "fukushuto",
+    "constitutional-amendment",
+    "koshitsu-tenpakai"
+   ]
+  },
+  "elderly-license-revocation": {
+   "chip": "免許返納は何歳から？",
+   "short": "高齢者の免許返納",
+   "question": "免許返納は、<br/><em>何歳から</em>しないといけない？",
+   "status": {
+    "badge": "年齢の決まりなし",
+    "text": "全国一律の返納年齢はありません",
+    "checked_on": "2026-12-06"
+   },
+   "require": [
+    [
+     "configs/elderly-license-revocation-opening.json",
+     "ages.marks.1.age",
+     70
+    ],
+    [
+     "configs/elderly-license-revocation-opening.json",
+     "ages.marks.2.age",
+     75
+    ]
+   ],
+   "figure": {
+    "type": "flow",
+    "aria": "自主返納はいつでも。70歳以上は更新時に高齢者講習、75歳以上は認知機能検査",
+    "steps": [
+     {
+      "big": "いつでも",
+      "label": "相談・自主返納"
+     },
+     {
+      "big": "70歳〜",
+      "label": "更新時に講習"
+     },
+     {
+      "big": "75歳〜",
+      "label": "更新時に認知機能検査"
+     }
+    ],
+    "note": "70歳と75歳は返納の期限ではありません。検査などが変わる節目です。"
+   },
+   "stances": [
+    {
+     "label_in_data": "義務化賛成",
+     "label": "義務化賛成",
+     "color": "yes"
+    },
+    {
+     "label_in_data": "条件付き賛成",
+     "label": "条件付き賛成",
+     "color": "cond"
+    },
+    {
+     "label_in_data": "義務化反対",
+     "label": "義務化反対",
+     "color": "no"
+    },
+    {
+     "label_in_data": "中立・情報",
+     "label": "中立・情報",
+     "color": "mid"
+    }
+   ],
+   "vote": [
+    {
+     "label": [
+      "義務化",
+      "賛成"
+     ],
+     "against": [
+      "no"
+     ]
+    },
+    {
+     "label": [
+      "条件付き",
+      "賛成"
+     ],
+     "against": [
+      "no"
+     ]
+    },
+    {
+     "label": [
+      "義務化",
+      "反対"
+     ],
+     "against": [
+      "yes"
+     ]
+    },
+    {
+     "label": [
+      "まだ",
+      "決めない"
+     ],
+     "against": []
+    }
+   ],
+   "reasons": {
+    "title": "年齢で義務にすべき？ 両側の一番多い理由",
+    "issue": null,
+    "note": "年齢の義務化をめぐる理由は、どの論点で語られても合わせて数えています。",
+    "exclude": [
+     "趣旨不明・免許返納と無関係な内容（罵倒コピペ・重複投稿を含む）",
+     "趣旨不明・免許返納と無関係な内容"
+    ],
+    "sides": [
+     {
+      "key": "yes",
+      "stance": "義務化賛成",
+      "tag": "義務化賛成",
+      "expect_reason": "具体的な危険運転・事故の目撃に対する怒り",
+      "head": "危ない運転や事故を見た",
+      "text": "逆走や踏み間違いを見聞きすると、返納を求めたくなる。"
+     },
+     {
+      "key": "no",
+      "stance": "義務化反対",
+      "tag": "義務化反対",
+      "expect_reason": "生活必需・代替手段がない（買い物・通院など）",
+      "head": "車がないと暮らせない",
+      "text": "買い物や通院に車が欠かせず、返納すると生活が立ち行かない。"
+     }
+    ]
+   },
+   "related": [
+    "bike-blue-ticket",
+    "bukatsu-chiiki",
+    "consumption-tax-cut"
+   ]
+  },
+  "bike-blue-ticket": {
+   "chip": "青切符は何歳から？",
+   "short": "自転車の青切符",
+   "question": "自転車の青切符は、<br/><em>何歳から・いくら</em>？",
+   "status": {
+    "badge": "実施中",
+    "text": "2026年4月1日から対象は16歳以上",
+    "checked_on": "2026-10-12"
+   },
+   "require": [
+    [
+     "configs/bike-blue-ticket-opening.json",
+     "age.default",
+     "16plus"
+    ],
+    [
+     "configs/bike-blue-ticket-opening.json",
+     "fines.items.0.amount",
+     12000
+    ],
+    [
+     "configs/bike-blue-ticket-opening.json",
+     "fines.items.2.amount",
+     6000
+    ],
+    [
+     "configs/bike-blue-ticket-opening.json",
+     "fines.items.4.amount",
+     5000
+    ]
+   ],
+   "figure": {
+    "type": "flow",
+    "aria": "主な反則金は、携帯電話を持って使うと1万2000円、信号無視は6000円、一時不停止は5000円",
+    "steps": [
+     {
+      "big": "12,000円",
+      "label": "携帯電話を持って使う"
+     },
+     {
+      "big": "6,000円",
+      "label": "信号無視"
+     },
+     {
+      "big": "5,000円",
+      "label": "一時停止しない"
+     }
+    ],
+    "note": "主な例で、全部ではありません。違反すれば必ず交付されるという意味でもありません。"
+   },
+   "stances": [
+    {
+     "label_in_data": "賛成（取締り強化支持）",
+     "label": "賛成",
+     "color": "yes"
+    },
+    {
+     "label_in_data": "反対（インフラ・制度優先）",
+     "label": "反対",
+     "color": "no"
+    },
+    {
+     "label_in_data": "どちらでもない",
+     "label": "どちらでもない",
+     "color": "mid"
+    }
+   ],
+   "vote": [
+    {
+     "label": [
+      "取締り",
+      "賛成"
+     ],
+     "against": [
+      "no"
+     ]
+    },
+    {
+     "label": [
+      "反対・",
+      "整備が先"
+     ],
+     "against": [
+      "yes"
+     ]
+    },
+    {
+     "label": [
+      "どちらでも",
+      "ない"
+     ],
+     "against": []
+    },
+    {
+     "label": [
+      "まだ",
+      "決めない"
+     ],
+     "against": []
+    }
+   ],
+   "reasons": {
+    "title": "取締りは強めるべき？ 両側の一番多い理由",
+    "issue": null,
+    "note": "取締りへの賛否の理由は論点をまたぐため、全部を合わせて数えました。",
+    "exclude": [],
+    "sides": [
+     {
+      "key": "yes",
+      "stance": "賛成（取締り強化支持）",
+      "tag": "賛成",
+      "expect_reason": "導入後も違反が残り取締りの実効性を求める",
+      "head": "違反がまだ減っていない",
+      "text": "信号無視やながらスマホが残っている。実際に取り締まってほしい。"
+     },
+     {
+      "key": "no",
+      "stance": "反対（インフラ・制度優先）",
+      "tag": "反対",
+      "expect_reason": "制度そのものに反対",
+      "head": "制度そのものに反対",
+      "text": "導入をやめてほしい。反対の署名への呼びかけが多くを占めます。"
+     }
+    ]
+   },
+   "related": [
+    "elderly-license-revocation",
+    "bukatsu-chiiki",
+    "consumption-tax-cut"
+   ]
+  },
+  "bukatsu-chiiki": {
+   "chip": "部活の地域移行はいつから？",
+   "short": "部活動の地域移行",
+   "question": "部活動の地域移行は、<br/><em>いつから</em>？",
+   "status": {
+    "badge": "実行期間の前期",
+    "text": "開始時期は地域ごとに違います",
+    "checked_on": "2026-10-14"
+   },
+   "require": [
+    [
+     "configs/bukatsu-chiiki-opening.json",
+     "period.zenki_from",
+     "2026-04-01"
+    ],
+    [
+     "configs/bukatsu-chiiki-opening.json",
+     "period.kouki_from",
+     "2029-04-01"
+    ],
+    [
+     "configs/bukatsu-chiiki-opening.json",
+     "period.kouki_to",
+     "2032-03-31"
+    ]
+   ],
+   "figure": {
+    "type": "flow",
+    "aria": "2023から2025年度は改革推進期間、2026から2028年度は実行期間の前期でいまここ、2029から2031年度は後期の予定",
+    "steps": [
+     {
+      "big": "23〜25",
+      "label": "改革推進期間"
+     },
+     {
+      "big": "26〜28",
+      "label": "前期（いま）",
+      "highlight": true
+     },
+     {
+      "big": "29〜31",
+      "label": "後期（予定）",
+      "dashed": true
+     }
+    ],
+    "note": "年度の区切り。国は、休日の部活動を期間内に原則すべて地域に移すことを目指しています。"
+   },
+   "stances": [
+    {
+     "label_in_data": "移行支持",
+     "label": "移行支持",
+     "color": "yes"
+    },
+    {
+     "label_in_data": "条件付き・改善要求",
+     "label": "条件付き",
+     "color": "cond"
+    },
+    {
+     "label_in_data": "慎重・反対",
+     "label": "慎重・反対",
+     "color": "no"
+    },
+    {
+     "label_in_data": "中立・情報",
+     "label": "中立・情報",
+     "color": "mid"
+    }
+   ],
+   "vote": [
+    {
+     "label": [
+      "移行",
+      "支持"
+     ],
+     "against": [
+      "no"
+     ]
+    },
+    {
+     "label": [
+      "条件付き"
+     ],
+     "against": []
+    },
+    {
+     "label": [
+      "慎重・",
+      "反対"
+     ],
+     "against": [
+      "yes"
+     ]
+    },
+    {
+     "label": [
+      "まだ",
+      "決めない"
+     ],
+     "against": []
+    }
+   ],
+   "reasons": {
+    "title": "部活動の意味は？ 両側の一番多い理由",
+    "issue": "kyoiku",
+    "note": "教育的意義と機会を語った{issue_total}件の読み直しによる区分です。",
+    "exclude": [
+     "上のどれにも当てはまらない",
+     "その他"
+    ],
+    "sides": [
+     {
+      "key": "yes",
+      "stance": "移行支持",
+      "tag": "移行支持",
+      "expect_reason": "部活動の意義を疑う",
+      "head": "部活の意義を疑う",
+      "text": "勉強の時間が削られた、強制がつらかった。学校の外で続ければよい。"
+     },
+     {
+      "key": "no",
+      "stance": "慎重・反対",
+      "tag": "慎重・反対",
+      "expect_reason": "入り口と居場所が失われる",
+      "head": "子どもの居場所がなくなる",
+      "text": "気軽に始める入り口や放課後の居場所が失われるのが心配。"
+     }
+    ]
+   },
+   "related": [
+    "school-nickname-ban",
+    "henoko-student-accident",
+    "consumption-tax-cut"
+   ]
+  },
+  "constitutional-amendment": {
+   "chip": "憲法改正はどう決まる？",
+   "short": "憲法改正論議",
+   "question": "憲法改正は、<br/><em>どう決まる</em>？",
+   "status": {
+    "badge": "まだ発議前",
+    "dashed": true,
+    "text": "国会は改正を発議していません",
+    "checked_on": "2026-11-29"
+   },
+   "require": [
+    [
+     "configs/constitutional-amendment-opening.json",
+     "procedure.current_step",
+     "draft"
+    ]
+   ],
+   "figure": {
+    "type": "flow",
+    "aria": "国会が衆参それぞれ総議員の3分の2以上で発議し、60日から180日以内に国民投票、過半数の賛成で承認。まだ発議はされていない",
+    "steps": [
+     {
+      "big": "発議",
+      "label": "衆参の3分の2以上",
+      "dashed": true
+     },
+     {
+      "big": "国民投票",
+      "label": "60〜180日以内",
+      "dashed": true
+     },
+     {
+      "big": "承認",
+      "label": "賛成が過半数",
+      "dashed": true
+     }
+    ],
+    "note": "点線は、まだ行われていない手続きです。"
+   },
+   "stances": [
+    {
+     "label_in_data": "改正推進",
+     "label": "改正推進",
+     "color": "yes"
+    },
+    {
+     "label_in_data": "手続き重視",
+     "label": "手続き重視",
+     "color": "cond"
+    },
+    {
+     "label_in_data": "慎重・反対",
+     "label": "慎重・反対",
+     "color": "no"
+    },
+    {
+     "label_in_data": "中立",
+     "label": "中立",
+     "color": "mid"
+    }
+   ],
+   "vote": [
+    {
+     "label": [
+      "改正",
+      "推進"
+     ],
+     "against": [
+      "no"
+     ]
+    },
+    {
+     "label": [
+      "手続き",
+      "重視"
+     ],
+     "against": []
+    },
+    {
+     "label": [
+      "慎重・",
+      "反対"
+     ],
+     "against": [
+      "yes"
+     ]
+    },
+    {
+     "label": [
+      "まだ",
+      "決めない"
+     ],
+     "against": []
+    }
+   ],
+   "reasons": {
+    "title": "9条をどうする？ 両側の一番多い理由",
+    "issue": "article9",
+    "note": "9条・自衛隊を語った{issue_total}件の読み直しによる区分です。",
+    "exclude": [],
+    "sides": [
+     {
+      "key": "yes",
+      "stance": "改正推進",
+      "tag": "改正推進",
+      "expect_reason": "抑止力・防衛力と国を守る方法",
+      "head": "抑止力を高める必要がある",
+      "text": "周辺国の動きに備え、戦争を防ぐためにも自衛隊を明記したい。"
+     },
+     {
+      "key": "no",
+      "stance": "慎重・反対",
+      "tag": "慎重・反対",
+      "expect_reason": "戦争・徴兵・権利制限への懸念",
+      "head": "戦争や権利の制限が心配",
+      "text": "戦争に加わる国になり、徴兵や言論の統制につながりかねない。"
+     }
+    ]
+   },
+   "related": [
+    "koshitsu-tenpakai",
+    "fukushuto",
+    "consumption-tax-cut"
+   ]
+  },
+  "fukushuto": {
+   "chip": "副首都はどこに？",
+   "short": "副首都法案",
+   "question": "副首都は、<br/><em>どこに、いつ</em>決まる？",
+   "status": {
+    "badge": "指定先は未定",
+    "dashed": true,
+    "text": "指定の時期は示されていません",
+    "checked_on": "2026-11-15"
+   },
+   "require": [
+    [
+     "configs/fukushuto-opening.json",
+     "law.enacted_on",
+     "2026-07-24"
+    ],
+    [
+     "configs/fukushuto-opening.json",
+     "law.enforcement_on",
+     "2026-10-30"
+    ],
+    [
+     "configs/fukushuto-opening.json",
+     "law.enforcement_confirmed_on",
+     "2026-11-15"
+    ]
+   ],
+   "figure": {
+    "type": "flow",
+    "aria": "2026年7月に法律が成立し10月に施行。道府県の申出と国の指定はまだ",
+    "steps": [
+     {
+      "big": "成立",
+      "label": "2026年7月"
+     },
+     {
+      "big": "施行",
+      "label": "10月30日"
+     },
+     {
+      "big": "申出",
+      "label": "道府県から",
+      "dashed": true
+     },
+     {
+      "big": "指定",
+      "label": "国が決める",
+      "dashed": true
+     }
+    ],
+    "note": "点線は、まだ行われていない手続きです。"
+   },
+   "stances": [
+    {
+     "label_in_data": "法案賛成・推進",
+     "label": "賛成・推進",
+     "color": "yes"
+    },
+    {
+     "label_in_data": "法案反対",
+     "label": "反対",
+     "color": "no"
+    },
+    {
+     "label_in_data": "中立・情報",
+     "label": "中立・情報",
+     "color": "mid"
+    }
+   ],
+   "vote": [
+    {
+     "label": [
+      "賛成・",
+      "推進"
+     ],
+     "against": [
+      "no"
+     ]
+    },
+    {
+     "label": [
+      "反対"
+     ],
+     "against": [
+      "yes"
+     ]
+    },
+    {
+     "label": [
+      "まだ",
+      "決めない"
+     ],
+     "against": []
+    }
+   ],
+   "reasons": {
+    "title": "防災の備えになる？ 両側の一番多い理由",
+    "issue": "disaster-preparedness",
+    "note": "防災・災害を語った{issue_total}件の読み直しによる区分です。",
+    "exclude": [],
+    "sides": [
+     {
+      "key": "yes",
+      "stance": "法案賛成・推進",
+      "tag": "賛成",
+      "expect_reason": "一極集中は危ないのでバックアップが要る",
+      "head": "一極集中は危ない",
+      "text": "首都直下地震で東京が止まれば国全体が困る。備えが要る。"
+     },
+     {
+      "key": "no",
+      "stance": "法案反対",
+      "tag": "反対",
+      "expect_reason": "南海トラフで同時に被災するので大阪は向かない",
+      "head": "大阪は一緒に被災する",
+      "text": "南海トラフや活断層を考えると、東京の代わりにならない。"
+     }
+    ]
+   },
+   "related": [
+    "constitutional-amendment",
+    "consumption-tax-cut",
+    "koshitsu-tenpakai"
+   ]
+  },
+  "koshitsu-tenpakai": {
+   "chip": "皇室典範で何が変わった？",
+   "short": "皇室典範改正",
+   "question": "皇室典範の改正で、<br/><em>何が変わった</em>？",
+   "status": {
+    "badge": "施行済み",
+    "text": "2026年10月24日に施行",
+    "checked_on": "2026-11-16"
+   },
+   "require": [
+    [
+     "configs/koshitsu-tenpakai-opening.json",
+     "law.enforcement_on",
+     "2026-10-24"
+    ],
+    [
+     "configs/koshitsu-tenpakai-opening.json",
+     "law.enforcement_confirmed_on",
+     "2026-11-16"
+    ]
+   ],
+   "figure": {
+    "type": "flow",
+    "aria": "女性皇族は結婚後も皇族。旧11宮家の男系男子は条件付きで養子にできる。皇位継承は男系男子のまま",
+    "steps": [
+     {
+      "big": "残る",
+      "label": "女性皇族は結婚後も皇族"
+     },
+     {
+      "big": "養子",
+      "label": "旧11宮家の男系男子（条件付き）"
+     },
+     {
+      "big": "変わらず",
+      "label": "皇位は男系男子"
+     }
+    ],
+    "note": "女性天皇・女系天皇は、どちらも認めていません。"
+   },
+   "stances": [
+    {
+     "label_in_data": "今回案全体を支持",
+     "label": "全体を支持",
+     "color": "yes"
+    },
+    {
+     "label_in_data": "全体評価は条件付き",
+     "label": "条件付き",
+     "color": "cond"
+    },
+    {
+     "label_in_data": "今回案全体に反対",
+     "label": "全体に反対",
+     "color": "no"
+    },
+    {
+     "label_in_data": "今回案全体は未表明",
+     "label": "賛否は書かず",
+     "color": "mid"
+    },
+    {
+     "label_in_data": "全体評価を読み取れない",
+     "label": "読み取れず",
+     "color": "unclear"
+    }
+   ],
+   "vote": [
+    {
+     "label": [
+      "今回の改正",
+      "を支持"
+     ],
+     "against": [
+      "no"
+     ]
+    },
+    {
+     "label": [
+      "条件付き"
+     ],
+     "against": []
+    },
+    {
+     "label": [
+      "今回の改正",
+      "に反対"
+     ],
+     "against": [
+      "yes"
+     ]
+    },
+    {
+     "label": [
+      "まだ",
+      "決めない"
+     ],
+     "against": []
+    }
+   ],
+   "reasons": {
+    "title": "旧宮家からの養子は？ 両側の一番多い理由",
+    "issue": "former-royal-adoption",
+    "note": "旧宮家の養子を語った{issue_total}件のうち、改正全体への賛否を書いた投稿の区分です。",
+    "exclude": [],
+    "sides": [
+     {
+      "key": "yes",
+      "stance": "今回案全体を支持",
+      "tag": "支持",
+      "expect_reason": "今回案全体への評価",
+      "head": "男系の継承を守れる",
+      "text": "旧宮家の男系男子を養子に迎えれば、皇位の男系継承を保てる。"
+     },
+     {
+      "key": "no",
+      "stance": "今回案全体に反対",
+      "tag": "反対",
+      "expect_reason": "今回案全体への評価",
+      "head": "血縁が遠く、納得できない",
+      "text": "旧宮家とは血縁が遠い。皇室の形が変わり、税の負担も心配。"
+     }
+    ]
+   },
+   "related": [
+    "constitutional-amendment",
+    "fukushuto",
+    "consumption-tax-cut"
+   ]
+  },
+  "school-nickname-ban": {
+   "chip": "あだ名禁止は決まり？",
+   "short": "学校のあだ名禁止",
+   "question": "学校のあだ名禁止は、<br/><em>全国の決まり</em>なの？",
+   "status": {
+    "badge": "国の定めなし",
+    "text": "学校ごとの運用です",
+    "checked_on": "2026-10-13"
+   },
+   "require": [
+    [
+     "configs/school-nickname-ban-opening.json",
+     "answers.0.key",
+     "rule"
+    ]
+   ],
+   "figure": {
+    "type": "sentence",
+    "text": "法律・国の基本方針・生徒指導提要の本文に、「あだ名」「さん付け」の語はありませんでした。",
+    "note": "導入している学校の数は、国の統計が見つかりません。"
+   },
+   "stances": [
+    {
+     "label_in_data": "禁止支持",
+     "label": "禁止支持",
+     "color": "yes"
+    },
+    {
+     "label_in_data": "条件付き・個別対応",
+     "label": "条件付き",
+     "color": "cond"
+    },
+    {
+     "label_in_data": "一律禁止に反対",
+     "label": "一律禁止に反対",
+     "color": "no"
+    },
+    {
+     "label_in_data": "中立・情報",
+     "label": "中立・情報",
+     "color": "mid"
+    }
+   ],
+   "vote": [
+    {
+     "label": [
+      "禁止",
+      "支持"
+     ],
+     "against": [
+      "no"
+     ]
+    },
+    {
+     "label": [
+      "条件付き"
+     ],
+     "against": []
+    },
+    {
+     "label": [
+      "一律禁止",
+      "に反対"
+     ],
+     "against": [
+      "yes"
+     ]
+    },
+    {
+     "label": [
+      "まだ",
+      "決めない"
+     ],
+     "against": []
+    }
+   ],
+   "reasons": {
+    "title": "禁止は必要？ 両側の一番多い理由",
+    "issue": null,
+    "note": "投稿が少ないテーマのため、論点を分けずに一番多い理由を選びました。",
+    "exclude": [],
+    "sides": [
+     {
+      "key": "yes",
+      "stance": "禁止支持",
+      "tag": "禁止支持",
+      "expect_reason": "嫌な呼び名を避けるための禁止",
+      "head": "嫌な呼び名を避けられる",
+      "text": "呼ばれたくない名前で呼ばれるのは嫌だ。"
+     },
+     {
+      "key": "no",
+      "stance": "一律禁止に反対",
+      "tag": "一律禁止に反対",
+      "expect_reason": "禁止への違和感・過剰管理",
+      "head": "決めすぎではないか",
+      "text": "呼び方まで学校が決めるのはやりすぎ。"
+     }
+    ]
+   },
+   "related": [
+    "bukatsu-chiiki",
+    "henoko-student-accident",
+    "bike-blue-ticket"
+   ]
+  },
+  "henoko-student-accident": {
+   "chip": "辺野古の事故で何が分かった？",
+   "short": "辺野古の転覆事故",
+   "question": "辺野古の転覆事故、<br/><em>何が分かっている</em>？",
+   "status": {
+    "badge": "調査中",
+    "dashed": true,
+    "text": "事故の調査報告書は未公表",
+    "checked_on": "2026-11-26"
+   },
+   "require": [
+    [
+     "configs/henoko-student-accident-opening.json",
+     "report.published_on",
+     null
+    ]
+   ],
+   "figure": {
+    "type": "sentence",
+    "text": "2026年3月16日、辺野古沖で研修旅行中の高校生らを乗せた船2隻が転覆し、生徒1名と船長1名が亡くなりました。",
+    "note": "事故の原因は、まだ公表されていません。"
+   },
+   "stances": [
+    {
+     "label_in_data": "文科省判断を支持",
+     "label": "判断を支持",
+     "color": "yes"
+    },
+    {
+     "label_in_data": "文科省判断に反発",
+     "label": "判断に反発",
+     "color": "no"
+    },
+    {
+     "label_in_data": "論点を切り分ける",
+     "label": "別の問題を語る",
+     "color": "other"
+    },
+    {
+     "label_in_data": "中立・情報共有",
+     "label": "中立・情報",
+     "color": "mid"
+    }
+   ],
+   "vote": [
+    {
+     "label": [
+      "文科省の",
+      "判断を支持"
+     ],
+     "against": [
+      "no"
+     ]
+    },
+    {
+     "label": [
+      "判断に",
+      "反発"
+     ],
+     "against": [
+      "yes"
+     ]
+    },
+    {
+     "label": [
+      "別の問題",
+      "を重く見る"
+     ],
+     "against": []
+    },
+    {
+     "label": [
+      "まだ",
+      "決めない"
+     ],
+     "against": []
+    }
+   ],
+   "reasons": {
+    "title": "政治的中立は？ 両側の一番多い理由",
+    "issue": "neutrality",
+    "note": "政治的中立を語った{issue_total}件のうち、文科省の判断への賛否を書いた投稿の区分です。",
+    "exclude": [],
+    "sides": [
+     {
+      "key": "yes",
+      "stance": "文科省判断を支持",
+      "tag": "判断を支持",
+      "expect_reason": "政治活動と学校教育の境界",
+      "head": "政治活動との境目が問題",
+      "text": "抗議に使う船に生徒を乗せたのは、教育ではなく政治への接触だ。"
+     },
+     {
+      "key": "no",
+      "stance": "文科省判断に反発",
+      "tag": "判断に反発",
+      "expect_reason": "比較する場面でも同じ基準を求める",
+      "head": "同じ基準を当てはめて",
+      "text": "中立を言うなら、自衛隊や米軍基地での体験にも同じ基準を。"
+     }
+    ]
+   },
+   "related": [
+    "bukatsu-chiiki",
+    "school-nickname-ban",
+    "constitutional-amendment"
+   ]
+  },
+  "ai-copyright": {
+   "chip": "AI学習は著作権侵害？",
+   "short": "生成AIと著作権",
+   "question": "生成AIは、<br/><em>どこから著作権侵害</em>？",
+   "status": {
+    "badge": "確定判例は未確認",
+    "dashed": true,
+    "text": "文化庁の考え方をもとにしています",
+    "checked_on": "2026-10-11"
+   },
+   "require": [],
+   "figure": {
+    "type": "flow",
+    "aria": "AI生成物は、元の作品に似ていて、かつ元の作品をもとにした場合に侵害になりうる",
+    "steps": [
+     {
+      "big": "似ている",
+      "label": "類似性"
+     },
+     {
+      "big": "もとにした",
+      "label": "依拠性"
+     },
+     {
+      "big": "侵害",
+      "label": "両方なら、なりうる"
+     }
+    ],
+    "note": "学習のための利用は原則許諾不要（著作権法30条の4）。権利者の利益を不当に害する場合は対象外。"
+   },
+   "stances": [
+    {
+     "label_in_data": "推進・活用支持",
+     "label": "推進・活用支持",
+     "color": "yes"
+    },
+    {
+     "label_in_data": "規制・制限強化支持",
+     "label": "規制・制限支持",
+     "color": "no"
+    },
+    {
+     "label_in_data": "中立・情報",
+     "label": "中立・情報",
+     "color": "mid"
+    }
+   ],
+   "vote": [
+    {
+     "label": [
+      "活用を",
+      "支持"
+     ],
+     "against": [
+      "no"
+     ]
+    },
+    {
+     "label": [
+      "規制を",
+      "強めたい"
+     ],
+     "against": [
+      "yes"
+     ]
+    },
+    {
+     "label": [
+      "まだ",
+      "決めない"
+     ],
+     "against": []
+    }
+   ],
+   "reasons": {
+    "title": "無断学習は問題？ 両側の一番多い理由",
+    "issue": "learning-data",
+    "note": "学習データを語った{issue_total}件の読み直しによる区分です。",
+    "exclude": [
+     "その他（感想・論争への意見など）"
+    ],
+    "sides": [
+     {
+      "key": "yes",
+      "stance": "推進・活用支持",
+      "tag": "推進・活用支持",
+      "expect_reason": "学習は問題なく、出力で判断すべき",
+      "head": "出力で判断すべき",
+      "text": "学習では作品を保存していない。侵害かは出てきた物で判断する。"
+     },
+     {
+      "key": "no",
+      "stance": "規制・制限強化支持",
+      "tag": "規制支持",
+      "expect_reason": "許諾のない学習そのものを問題にする",
+      "head": "無断の学習が問題",
+      "text": "作者の許しを得ずに作品を学ばせること自体がおかしい。"
+     }
+    ]
+   },
+   "related": [
+    "bukatsu-chiiki",
+    "consumption-tax-cut",
+    "fukushuto"
+   ]
+  }
+ }
+}

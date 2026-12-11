@@ -668,6 +668,11 @@ def check_theme(theme: str, theme_data: dict[str, Any], *, verbose: bool = False
             except (ValueError, KeyError, OSError) as exc:
                 raise ProvenanceError(str(exc)) from exc
             verified_regions += [(selector_regions(text, [selector]), reason) for selector, reason in found.items()]
+            try:
+                found = import_module("scripts.first_view").verified_selectors(text, ROOT, theme)
+            except (ValueError, KeyError, OSError, SystemExit) as exc:
+                raise ProvenanceError(str(exc)) from exc
+            verified_regions += [(selector_regions(text, [selector]), reason) for selector, reason in found.items()]
         verified_scope_counts = set()
         if theme == "bukatsu-chiiki" and doc_name == str(html_path.relative_to(ROOT)):
             from scripts.trend_count_provenance import BUKATSU_ISSUE_SCOPE, _PANELS

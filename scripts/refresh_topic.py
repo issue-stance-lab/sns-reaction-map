@@ -1117,7 +1117,7 @@ def prepare_public_candidate_bundle(
         Path("data/public/catalog.json"),
         Path("docs/data/catalog.json"),
         Path("docs/llms.txt"),
-        Path("docs/index.html"), Path("docs/sitemap.xml"), Path("docs/robots.txt"),
+        Path("docs/index.html"), Path("docs/first-view-recent.json"), Path("docs/sitemap.xml"), Path("docs/robots.txt"),
         *[Path("data/public/themes") / path.name for path in sorted((candidate_root / "data/public/themes").glob("*.json"))],
         *[Path("docs/data/themes") / path.name for path in sorted((candidate_root / "docs/data/themes").glob("*.json"))],
         *adapter_targets.keys(),
@@ -1371,7 +1371,7 @@ def prepare_public_candidate_bundle_multi(
         Path("data/public/catalog.json"),
         Path("docs/data/catalog.json"),
         Path("docs/llms.txt"),
-        Path("docs/index.html"), Path("docs/sitemap.xml"), Path("docs/robots.txt"),
+        Path("docs/index.html"), Path("docs/first-view-recent.json"), Path("docs/sitemap.xml"), Path("docs/robots.txt"),
         *[Path("data/public/themes") / path.name for path in sorted((candidate_root / "data/public/themes").glob("*.json"))],
         *[Path("docs/data/themes") / path.name for path in sorted((candidate_root / "docs/data/themes").glob("*.json"))],
     ]

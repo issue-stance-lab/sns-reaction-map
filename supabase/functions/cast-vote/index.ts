@@ -15,6 +15,18 @@ const TOPIC_CHOICES: Record<string, number> = {
   "koshitsu-tenpakai-issue-stance-v2": 24,
   "school-nickname-ban-issue-stance-v1": 18,
   "takaichi-issue-stance-v1": 15,
+  // 最初の1画面の投票（立場を直接選ぶ1回の回答）。論点×立場の集計とは別に数える。
+  // 数は configs/first-view.json の vote の数と一致させる（tests/test_first_view.py）。
+  "ai-copyright-stance-v1": 3,
+  "bike-blue-ticket-stance-v1": 4,
+  "bukatsu-chiiki-stance-v1": 4,
+  "constitutional-amendment-stance-v1": 4,
+  "consumption-tax-cut-stance-v1": 4,
+  "elderly-license-revocation-stance-v1": 4,
+  "fukushuto-stance-v1": 3,
+  "henoko-student-accident-stance-v1": 4,
+  "koshitsu-tenpakai-stance-v1": 4,
+  "school-nickname-ban-stance-v1": 4,
 };
 
 function corsHeaders(request: Request): HeadersInit {
