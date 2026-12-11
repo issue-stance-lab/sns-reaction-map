@@ -557,6 +557,13 @@ def _full_link() -> str:
             '<span>すべての論点・理由・資料を、スクリプトなしで続けて読める版です。</span></p>')
 
 
+def _findings_band(root: Path, public: dict) -> str:
+    """集計で分かった3つ（投票の下）。本文は configs/bukatsu-chiiki-findings.md。言い切りがデータと合わなくなったら生成を止める。"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from build_articles import theme_section  # noqa: PLC0415
+    return theme_section(root / "configs" / "bukatsu-chiiki-findings.md", public, "findings")
+
+
 def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str:
     if MARKER in source:
         raise ValueError("新デザインのページは入力にできません。data/page-sources の元HTMLを渡してください。")
@@ -659,7 +666,7 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str
         page += '<p class="cap-preview">公開前の確認用ページ（投票は送信されません）</p>\n'
     page += _header() + "\n<main>\n"
     page += (body_html[:background_at] + _trend_band(trend, panels, compact) + "\n"
-             + _vote_section(src) + "\n" + body_html[background_at:])
+             + _vote_section(src) + "\n" + _findings_band(Path(root), d["public"]) + body_html[background_at:])
     page += _opinions_band(Path(root), d["public"])
     page += fold_band(_articles_band(root), "#theme-articles > ul", ":scope > li", "このテーマの解説記事")
     # 作り方と詳細データは、他の新デザインと同じく1つの折りたたみに入れる

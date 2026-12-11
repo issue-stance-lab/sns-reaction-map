@@ -762,6 +762,11 @@ body.bukatsu-layout .panel-title h2,body.bukatsu-layout .article-trust-heading h
 .cap-articles .cap-articles-all{margin:12px 0 0;font-size:14px}
 @media(max-width:760px){.cap-articles ul{grid-template-columns:1fr}.cap-articles li a{font-size:14.5px}}
 
+/* このサイトの集計で分かったこと・統合した記事の欄 */
+.theme-section h3{margin:18px 0 6px;font-size:17px;line-height:1.5}
+.theme-section p,.theme-section li{line-height:1.8}
+.theme-section a{padding:8px 0;font-weight:700}
+
 /* TREND_CARD_START */
 .update-dashboard{padding:18px min(4vw,40px) 34px;background:var(--bg)}
 .trend-card{max-width:1180px;margin:18px auto 0;padding:26px 28px;border:1px solid #d9e2ef;border-radius:20px;background:#fff;box-shadow:0 16px 40px rgba(18,35,64,.09);color:var(--ink)}
@@ -998,6 +1003,16 @@ body.bukatsu-layout .panel-title h2,body.bukatsu-layout .article-trust-heading h
 
 
 
+<section class="panel cap-band theme-section" id="findings"><div class="panel-title"><h2>地域展開への意見は、何の話になると割れる？</h2></div>
+<p>2026年6月27日〜12月6日に集めたXの公開投稿のうち、意見と判定した2,089件を数えて分かったことです。</p>
+<h3>いちばん多い話題は先生の働き方</h3>
+<p>「教員の働き方」は659件で、意見全体の31.5%でした。この話題では移行支持が309件、慎重・反対が50件です。</p>
+<h3>子どもの機会の話では、慎重な声の割合が上がる</h3>
+<p>「教育的意義・機会」の376件では、慎重・反対が125件でした。割合は33.2%です。意見全体の18.2%より高い割合です。移行支持は125件でした。</p>
+<h3>指導者とお金の話では「条件付き」が支持を上回る</h3>
+<p>「受け皿・指導者」では、条件付き・改善要求が80件、移行支持が59件です。「費用・家庭負担」でも70件と42件で、条件を付ける声が多くなりました。</p>
+<p>件数は投稿した人の中での内訳で、世論調査ではありません。市ごとの時期は<a href="articles/bukatsu-chiiki-cities.html">政令市20市の比較表</a>、会費は<a href="articles/bukatsu-chiiki-cost.html">費用の記事</a>で確かめられます。</p>
+</section>
 <section aria-labelledby="fb-title" class="fb" data-phase="zenki" id="bukatsu-chiiki-background">
 <p class="fr-eyebrow">背景を開いて読む</p><h2 id="fb-title">部活動の地域展開の仕組みと、これまでの流れ</h2>
 <p class="fr-lead">見出しを押すと中身が開きます。制度の説明は国の資料で確かめた範囲に限り、SNSの意見とは分けて書きました。</p>
@@ -1020,7 +1035,7 @@ body.bukatsu-layout .panel-title h2,body.bukatsu-layout .article-trust-heading h
 </section>
 <aside aria-label="関連するページ" class="theme-crosslinks"><p>学校の中の決まりごとでは、<a href="school-nickname-ban-reaction-map.html">小学校のあだ名禁止をめぐる意見</a>も読めます。</p><p>引率や事故の責任に関心があれば、<a href="henoko-student-accident-reaction-map.html">辺野古の高校生死亡事故で問われた学校の安全管理</a>もあわせて確かめてください。</p></aside>
 <section class="panel cap-band theme-section" id="opinions"><div class="panel-title"><h2>部活動の地域移行に反対・賛成する理由は？</h2></div>
-<p>当サイトが集めたXの投稿では、移行を支持する理由の中心は先生の働き方でした。慎重・反対の投稿が最も多く挙げたのは、子どもが部活動で得てきた機会や学びが減るという心配です。投稿した人の意見を読み分けたもので、世論調査ではありません。</p>
+<p>投稿が挙げた理由を、立場ごとに読み分けました。</p>
 <h3>反対する人は何を心配している？</h3>
 <ul><li>学校で始める機会と居場所が減る。 友達に誘われて気軽に始める入り口がなくなることや、演劇部や吹奏楽部、競技人口の少ない種目が地域では成り立ちにくいことが挙がりました。部活動そのものをやめるべきだという反対も含まれていました</li><li>指導者が見つかるのか。 謝礼や時給が低いままでは集まらないという見方や、事故や不祥事のとき誰が責任を持つのかという不安がありました</li><li>月謝と送迎を家庭が背負えるか。 払える家の子だけが続けられる習い事に近づくことや、活動場所が遠くなることが心配されています</li><li>進め方への不信。 計画が固まらないまま急ぐことや、責任だけを地域に移すやり方への反発が見られます</li></ul>
 <h3>賛成する人は何を変えたい？</h3>
@@ -1028,12 +1043,9 @@ body.bukatsu-layout .panel-title h2,body.bukatsu-layout .article-trust-heading h
 <h3>「条件付き」の人は何を求めている？</h3>
 <ul><li>お金では、月会費の公費補助、苦しい家庭への支援、国の交付金が終わったあとの財源</li><li>指導者では、時給や謝礼を上げる予算と、資格や経験の基準</li><li>責任の分担では、引率や事故対応、保護者対応を先生に残さない決まり</li><li>学校に部活動を残す場合は、顧問への残業代や手当</li></ul>
 <p>誰が払うかについては、条件付きの投稿どうしでも考えが割れています。</p>
-<h3>メリットとデメリットは？</h3>
-<p>同じ変化が、見る人によって逆の評価を受けています。</p>
-<div class="table-wrap"><table><thead><tr><th scope="col">変わること</th><th scope="col">メリットとして挙がる点</th><th scope="col">デメリットとして挙がる点</th></tr></thead><tbody><tr><td>指導が先生から地域の指導者へ移る</td><td>先生の休日や授業準備の時間が戻る</td><td>引き受け手が足りず、安い待遇が地域の大人に移るだけになりかねない</td></tr><tr><td>活動の場が学校の外へ移る</td><td>専門の指導者や、学校になかった種目に出会える</td><td>友達に誘われて気軽に始める入り口が減る</td></tr><tr><td>学校単位から地域単位になる</td><td>生徒が少ない学校でも活動を続けられる</td><td>活動場所が遠くなり、送迎が家庭の負担になる</td></tr><tr><td>参加に会費がかかる</td><td>指導者に対価が払われる</td><td>払えない家庭の子が続けにくくなる</td></tr><tr><td>責任を負う人が変わる</td><td>事故や引率の責任を先生だけが背負わずに済む</td><td>事故や不祥事のとき、誰が責任を持つのか見えにくい</td></tr></tbody></table></div>
 <p>先生の負担で部活動が支えられてきたことは、賛成側も反対側も前提として書いています。分かれるのは、その負担をどこへ移すか、移した先で子どもの機会を守れるかという点です。</p>
 </section>
-<section class="panel cap-band cap-articles" id="theme-articles"><div class="panel-title"><h2>記事で詳しく読む</h2><span>費用・問題点・市ごとの違いを、1本ずつまとめました</span></div><section class="theme-list-fold full-section"><h3>このテーマの解説記事 4件</h3><ul><li><a data-article-entry="theme" href="articles/bukatsu-chiiki-cost.html">部活動の地域移行で親の費用負担はいくら？会費・送迎・保険</a></li><li><a data-article-entry="theme" href="articles/bukatsu-chiiki-problems.html">部活動の地域移行の問題点は？進まない理由を国の調査で確認</a></li><li><a data-article-entry="theme" href="articles/bukatsu-chiiki-cities.html">部活動の地域移行は市でどう違う？政令市20市の時期と進み方</a></li><li><a data-article-entry="theme" href="articles/kobe-katsu.html">コベカツとは？神戸市の部活動地域移行の会費・仕組みと反応</a></li></ul></section><p class="cap-articles-all"><a data-article-entry="theme" href="articles/index.html">記事の一覧へ</a></p></section>
+<section class="panel cap-band cap-articles" id="theme-articles"><div class="panel-title"><h2>記事で詳しく読む</h2><span>費用・問題点・市ごとの違いを、1本ずつまとめました</span></div><section class="theme-list-fold full-section"><h3>このテーマの解説記事 4件</h3><ul><li><a data-article-entry="theme" href="articles/bukatsu-chiiki-cost.html">部活動の地域移行で親の費用負担はいくら？会費・送迎・保険</a></li><li><a data-article-entry="theme" href="articles/bukatsu-chiiki-problems.html">部活動の地域移行の問題点は？進まない理由を国の調査で確認</a></li><li><a data-article-entry="theme" href="articles/bukatsu-chiiki-cities.html">部活動の地域移行はいつから？政令市20市比較表</a></li><li><a data-article-entry="theme" href="articles/kobe-katsu.html">コベカツの内申点・交通費・会費は？神戸市の部活動地域移行</a></li></ul></section><p class="cap-articles-all"><a data-article-entry="theme" href="articles/index.html">記事の一覧へ</a></p></section>
 
 <section class="cap-band cap-fold cap-method full-section" id="cap-method"><h3>集め方・分類のしかたと、全体の件数表</h3><div class="cap-trust"><!-- ARTICLE_TRUST_START -->
 <aside aria-labelledby="article-trust-title" class="article-trust">
