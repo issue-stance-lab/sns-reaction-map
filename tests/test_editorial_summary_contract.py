@@ -41,7 +41,7 @@ class EditorialSummaryContractTest(unittest.TestCase):
             summary = json.loads(path.read_text(encoding="utf-8"))["editorial_summary"]
             self.assertIn(summary["status"], {"complete", "not_started"}, path.stem)
             seen += 1
-        self.assertEqual(seen, 10)
+        self.assertEqual(seen, 11)
 
     def test_numbers_come_from_the_canonical_data(self) -> None:
         data = theme_json("bukatsu-chiiki")

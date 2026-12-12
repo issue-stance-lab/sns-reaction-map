@@ -30,9 +30,9 @@ class ClaimVerdictTest(unittest.TestCase):
         self.assertEqual(set(counts), {
             "bike-blue-ticket", "bukatsu-chiiki", "constitutional-amendment", "consumption-tax-cut",
             "elderly-license-revocation", "fukushuto", "koshitsu-tenpakai", "school-nickname-ban",
-            "henoko-student-accident", "ai-copyright",
+            "henoko-student-accident", "ai-copyright", "rental-restoration",
         })
-        self.assertEqual(sum(counts.values()), 60)
+        self.assertEqual(sum(counts.values()), 67)
 
     def test_every_published_claim_audit_is_monitored(self) -> None:
         published = {

@@ -78,7 +78,8 @@ class TopicListTests(unittest.TestCase):
             if value.get("published") != "done":
                 continue
             self.assertTrue(
-                any(topic.startswith(f"{key}-issue-stance-v") for topic in topics),
+                # 論点×立場の投票を持たない新しい型（最初の1画面の投票だけ）は {key}-stance-v も認める
+                any(topic.startswith((f"{key}-issue-stance-v", f"{key}-stance-v")) for topic in topics),
                 f"{key} は公開済みだが Edge Function に投票トピックがない",
             )
 

@@ -1,0 +1,50 @@
+/* 賃貸の退去費用ページ。疑問ごとの答え・SNSの割れ方・出典。.rr-page の中に限定する。 */
+.rr-page{max-width:880px;margin:0 auto;padding:12px 16px 40px;color:#14161f;line-height:1.75;font-size:16px}
+.rr-page *{box-sizing:border-box}
+.rr-crumb{font-size:12px;color:#575a66;font-weight:700;margin:0 0 4px}
+.rr-head h1{font-size:26px;line-height:1.35;font-weight:900;margin:0 0 8px}
+.rr-lead{margin:8px 0 12px;color:#333}
+.rr-index{background:#f6f4ee;border:1px solid #d9d5ca;border-radius:8px;padding:10px 14px}
+.rr-index ol{margin:0;padding-left:1.4em}
+.rr-index a{color:#14161f;font-weight:700;text-decoration:underline}
+.rr-q{margin:32px 0 0;padding-top:4px;scroll-margin-top:12px}
+.rr-q h2{font-size:21px;line-height:1.4;font-weight:900;border-bottom:3px solid #14161f;padding-bottom:6px;margin:0 0 10px}
+.rr-short{font-size:17px;font-weight:800;background:#fff6cf;border-left:5px solid #e0b400;padding:8px 12px;margin:0 0 10px}
+.rr-points{margin:0 0 10px;padding-left:1.3em}
+.rr-points li{margin:0 0 6px}
+.rr-unknown,.rr-cite,.rr-few{font-size:14px;color:#3f424d;margin:6px 0}
+.rr-unknown b,.rr-cite b,.rr-few b{display:inline-block;margin-right:8px;padding:0 6px;border:1.5px solid #14161f;border-radius:3px;font-size:12px;color:#14161f}
+.rr-cite a{margin-right:12px;text-decoration:underline;color:#1d4f91}
+.rr-sns{margin-top:12px;background:#fff;border:1px solid #d9d5ca;border-radius:8px;padding:10px 12px}
+.rr-sns-title{font-size:14px;font-weight:800;margin:0 0 4px}
+.rr-bar{display:flex;height:16px;gap:2px}
+.rr-bar i{display:block}
+.rr-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:12.5px;font-weight:700}
+.rr-legend span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:4px;background:var(--c)}
+.rr-legend b{margin-left:4px;font-variant-numeric:tabular-nums}
+.rr-reasons{margin-top:8px;font-size:14px}
+.rr-reasons summary{cursor:pointer;font-weight:800;padding:4px 0}
+.rr-reasons .fr-reason-detail{margin:6px 0;padding:6px 10px;border:1px solid #e3e0d6;border-radius:6px}
+.rr-reasons h5{font-size:14px;margin:0 0 2px}
+.rr-reasons .fr-reason-stance{display:flex;align-items:center;gap:10px;margin:0;font-size:13px}
+.rr-reasons .fr-mini{display:flex;width:120px;height:8px;background:#e8e5dc;flex:none}
+.rr-reasons .fr-mini i{display:block;height:100%}
+.rr-sources,.rr-related{list-style:none;margin:0;padding:0}
+.rr-sources li,.rr-related li{border-bottom:1px solid #d9d5ca;padding:8px 2px}
+.rr-sources a,.rr-related a{font-weight:700;text-decoration:underline;color:#1d4f91}
+.rr-sources small{display:block;color:#575a66}
+@media(min-width:900px){.rr-page{padding-top:20px}.rr-head h1{font-size:32px}}
+.rr-basis{margin-top:10px;border:1px solid #d9d5ca;border-radius:8px;background:#fff}
+.rr-basis>summary{cursor:pointer;font-weight:800;padding:10px 12px;font-size:15px}
+.rr-basis>.rr-points,.rr-basis>.rr-unknown,.rr-basis>.rr-cite{margin-left:12px;margin-right:12px}
+.rr-basis>.rr-points{padding-left:1.2em}
+.rr-basis>.rr-cite{margin-bottom:12px}
+.rr-q{margin-top:26px}
+.rr-page .stats{width:auto;margin:26px 0 0!important;display:block}
+.rr-page .cap-research{margin:10px 0}
+.rr-page .caution{font-size:13.5px;color:#3f424d;background:#f6f4ee;border:1px solid #d9d5ca;border-radius:8px;padding:8px 12px;margin:0}
+
+/* 投票欄の共有・やり直し */
+.rr-vote-tools{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;align-items:center}
+.rr-share,.rr-redo{font:inherit;font-size:.9rem;padding:8px 14px;min-height:40px;border:1px solid #b9c2cc;border-radius:999px;background:#fff;color:#1d2733;text-decoration:none;cursor:pointer}
+.rr-vote-section{margin:12px 0}

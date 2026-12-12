@@ -47,6 +47,7 @@ CLAIM_AUDIT_SOURCES = {
     "elderly-license-revocation": ("scripts/build_elderly_process_sections.py", "FACT_CHECKS", "CHECKED_AT", "claim"),
     "fukushuto": ("scripts/build_fukushuto_process_sections.py", "FACT_CHECKS", "CHECKED_AT", "claim"),
     "koshitsu-tenpakai": ("scripts/build_koshitsu_process_sections.py", "FACT_CHECKS", "CHECKED_AT", "claim"),
+    "rental-restoration": ("scripts/rental_restoration_fact_checks.py", "FACT_CHECKS", "CHECKED_AT", "claim"),
 }
 
 # 読者向けの「問い」。テーマ設定として明示し、表示名やHTML文言からは作らない。
@@ -66,6 +67,7 @@ QUESTIONS: dict[str, str] = {
     "henoko-student-accident": "辺野古の修学旅行中の事故を、学校はどう検証すべきか",
     "koshitsu-tenpakai": "皇室典範改正をどう評価するか",
     "school-nickname-ban": "学校で「あだ名禁止」を指導すべきか",
+    "rental-restoration": "賃貸の退去費用（原状回復）は、どこまで借主が負担すべきか",
 }
 
 
@@ -182,7 +184,7 @@ def build_claim_verification(theme_id: str) -> dict[str, Any]:
     if set(counts) != {claim["id"] for claim in claims}:
         raise RegistryError(f"{theme_id}: 検証用投稿と照合カードの主張IDが一致しません")
     # The new ledger records an AI source review; do not present it as a human review.
-    reviewer_type = "ai_assisted" if theme_id in {"henoko-student-accident", "bukatsu-chiiki", "school-nickname-ban", "ai-copyright"} else "editorial_review"
+    reviewer_type = "ai_assisted" if theme_id in {"henoko-student-accident", "bukatsu-chiiki", "school-nickname-ban", "ai-copyright", "rental-restoration"} else "editorial_review"
     return {"status": "complete", "checked_on": checked_on, "reviewer_type": reviewer_type, "claims": claims}
 
 

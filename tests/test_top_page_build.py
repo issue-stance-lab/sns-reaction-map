@@ -54,7 +54,7 @@ class TopPageBuildTest(unittest.TestCase):
         stats = compute_stats(THEMES, ROOT, allow_synthetic=True)
         hero_id, *question_ids = select_featured_themes(THEMES, stats)
         topic_grid = _topic_grid_metadata(self.html)
-        self.assertEqual(len(topic_grid), 10, "話題のテーマ一覧の正規表現が10枚に一致しない")
+        self.assertEqual(len(topic_grid), 11, "話題のテーマ一覧の正規表現が11枚に一致しない")
         feature = render_feature_card(build_card_data(ROOT, THEMES, topic_grid, hero_id), stats["sample_counts"][hero_id])
         questions = "".join(
             render_question_card(build_card_data(ROOT, THEMES, topic_grid, tid), stats["sample_counts"][tid])
@@ -70,7 +70,7 @@ class TopPageBuildTest(unittest.TestCase):
         order = [entry["theme_id"] for entry in self.cfg["entries"]]
         positions = [self.html.index(f'class="entry-card" data-theme="{tid}"') for tid in order]
         self.assertEqual(positions, sorted(positions))
-        self.assertEqual(len(order), 10)
+        self.assertEqual(len(order), 11)
 
     def test_entry_answers_do_not_carry_counts_or_percent(self) -> None:
         for entry in self.cfg["entries"]:
@@ -83,7 +83,7 @@ class TopPageBuildTest(unittest.TestCase):
             'id="topic-atlas-overview"',
             'id="topic-atlas-title"',
             "topic-atlas-rows",
-            "10テーマの論点アトラス",
+            "11テーマの論点アトラス",
             "home-story.css",
             'id="hero-map"',
             "世論調査ではありません",

@@ -24,7 +24,7 @@ class ReactionMapDesignPilotTests(unittest.TestCase):
         cls.is_planet = "<!-- PLANET_SECTION_START -->" in cls.source
 
     def test_index_and_first_theme_have_scalable_atlas_overview(self):
-        for marker in ('id="topic-atlas-overview"', 'id="topic-atlas-title"', 'topic-atlas-rows', '10テーマの論点アトラス'):
+        for marker in ('id="topic-atlas-overview"', 'id="topic-atlas-title"', 'topic-atlas-rows', '11テーマの論点アトラス'):
             with self.subTest(marker=marker):
                 self.assertIn(marker, self.index_source)
         if self.is_planet:
