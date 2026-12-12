@@ -9,7 +9,7 @@ THEME_PAGES = sorted(DOCS.glob("*-reaction-map.html"))
 
 class ThemeTypographyTests(unittest.TestCase):
     def test_all_theme_pages_load_display_and_body_fonts(self):
-        self.assertEqual(10, len(THEME_PAGES))
+        self.assertEqual(11, len(THEME_PAGES))
         for page in THEME_PAGES:
             source = page.read_text(encoding="utf-8")
             with self.subTest(page=page.name):

@@ -296,6 +296,11 @@ def sync_theme(theme: str, *, check: bool = False) -> tuple[str, bool]:
         # lead・注記への件数同期）の挿入先が無い。山なみ側の件数整合は
         # verify_theme_page.py の内訳検算（段階2）が別に見ている。
         return f"{theme}: 山なみ形式のため論点カード同期は対象外", False
+    if '<meta name="rental-layout"' in before:
+        # 賃貸の退去費用は専用ビルダ（build_rental_restoration_page.py）が件数を貼る。
+        # 論点カード（explainer-card）の形を持たないため、ここでは触らない。
+        # 件数と公開JSONの一致は verify_theme_page.py の「論点カードの件数が分類結果と一致する」が見る。
+        return f"{theme}: 専用ビルダが件数を貼るため論点カード同期は対象外", False
     after = apply_counts(before, theme, cards)
     if "headings" in sync:
         after = apply_headings(after, theme, cards)

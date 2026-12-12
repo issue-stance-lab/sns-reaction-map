@@ -43,6 +43,7 @@ TOPIC_CARD_LINKS = {
     "fukushuto": "fukushuto-reaction-map.html",
     "koshitsu-tenpakai": "koshitsu-tenpakai-reaction-map.html",
     "consumption-tax-cut": "consumption-tax-cut-reaction-map.html",
+    "rental-restoration": "rental-restoration-reaction-map.html",
 }
 
 
@@ -320,7 +321,7 @@ def verify_top_page(
         html,
         flags=re.DOTALL,
     )
-    if len(count_cards) == 14 and all("収集" in body for body in count_cards):
+    if len(count_cards) == len(TOPIC_CARD_LINKS) + 4 and all("収集" in body for body in count_cards):
         lines.append("OK  件数の用語が「収集」で統一されている")
     else:
         lines.append("NG  件数の用語が「収集」で統一されている")

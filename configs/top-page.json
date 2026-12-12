@@ -156,6 +156,24 @@
       "keywords": "皇室典範 改正 内容 わかりやすく 愛子さま 女性天皇 女系天皇 養子 旧宮家 いつ 問題点"
     },
     {
+      "theme_id": "rental-restoration",
+      "order_reason": "新規。退去時期（2〜3月）に検索が増える「困って検索する疑問」。民法とガイドラインで答えられる",
+      "question": "退去費用は、どこまで払わなきゃいけない？",
+      "answer": "借主が直すのは、故意・過失や通常を超える使い方による傷みです。普通に住んで古くなった分は、原則として借主の負担になりません。",
+      "answer_source": "configs/rental-restoration-content.json questions[burden].short",
+      "phase": {
+        "static": "国土交通省のガイドラインは目安です。特約があれば、その内容が争点になります"
+      },
+      "search_terms": [
+        "敷金",
+        "原状回復",
+        "クリーニング特約",
+        "立会い",
+        "見積もり"
+      ],
+      "keywords": "退去費用 原状回復 敷金 返ってこない クリーニング 特約 立会い 見積もり 高い 借主負担 国土交通省 ガイドライン 賃貸"
+    },
+    {
       "theme_id": "fukushuto",
       "order_reason": "10/30施行予定で再燃見込み。プランナー「副首都」1万〜10万、「いつ決まる」急騰",
       "question": "副首都はどこに、いつ決まる？",
@@ -358,13 +376,20 @@
         "title": "学校でのあだ名禁止",
         "img": "images/topics/school-nickname-ban/school-nickname-hero.webp",
         "alt": "学校の教室"
+      },
+      "rental-restoration": {
+        "category": "暮らし・お金",
+        "data_category": "life",
+        "title": "賃貸の退去費用",
+        "img": "images/topics/rental-restoration/rental-restoration-hero.webp",
+        "alt": "退去費用はどこまで払う？の文字"
       }
     },
     "format_label": "SNS反応マップ"
   },
   "atlas_section": {
-    "summary": "10テーマの論点アトラス（テーマごとの論点を一覧）",
-    "title": "10テーマの論点アトラス",
+    "summary": "11テーマの論点アトラス（テーマごとの論点を一覧）",
+    "title": "11テーマの論点アトラス",
     "lead": "テーマごとの論点を一覧できます。色は各テーマ内での立場を表し、論点の位置そのものは意味を持たせていません。",
     "legend": [
       {
@@ -554,6 +579,23 @@
             "給付"
           ]
         ]
+      },
+      "rental-restoration": {
+        "label": "賃貸の退去費用",
+        "issues": [
+          [
+            "neutral",
+            "敷金"
+          ],
+          [
+            "neutral",
+            "負担の線引き"
+          ],
+          [
+            "neutral",
+            "特約"
+          ]
+        ]
       }
     },
     "more_label": "テーマカードでも詳しく見る →"
@@ -631,7 +673,10 @@
       "constitutional-amendment"
     ],
     "site_links": [
-      {"href": "about.html", "label": "サイトについて"},
+      {
+        "href": "about.html",
+        "label": "サイトについて"
+      },
       {
         "href": "/",
         "label": "Issue Stance Labについて"

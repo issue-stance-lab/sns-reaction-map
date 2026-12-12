@@ -282,7 +282,7 @@
    },
    "related": [
     "bike-blue-ticket",
-    "bukatsu-chiiki",
+    "rental-restoration",
     "consumption-tax-cut"
    ]
   },
@@ -414,7 +414,7 @@
    "related": [
     "elderly-license-revocation",
     "bukatsu-chiiki",
-    "consumption-tax-cut"
+    "rental-restoration"
    ]
   },
   "bukatsu-chiiki": {
@@ -1250,6 +1250,106 @@
     "bukatsu-chiiki",
     "consumption-tax-cut",
     "fukushuto"
+   ]
+  },
+  "rental-restoration": {
+   "chip": "退去費用はどこまで払う？",
+   "short": "賃貸の退去費用",
+   "question": "退去費用は、<br/><em>どこまで払う</em>の？",
+   "status": {
+    "badge": "ガイドラインは目安",
+    "text": "法的な拘束力はありません",
+    "checked_on": "2026-12-12"
+   },
+   "require": [],
+   "figure": {
+    "type": "sentence",
+    "text": "借主が直すのは、故意・過失や通常を超える使い方による傷みです。普通に住んで古くなった分は、原則として借主の負担になりません。",
+    "note": "特約があれば別です。クリーニング特約が有効かどうかは、範囲・説明・金額で判断されます。"
+   },
+   "stances": [
+    {
+     "label_in_data": "借主の負担は重すぎる",
+     "label": "借主の負担は重すぎる",
+     "color": "yes"
+    },
+    {
+     "label_in_data": "借主が負担するのが筋",
+     "label": "借主が負担するのが筋",
+     "color": "no"
+    },
+    {
+     "label_in_data": "場合による",
+     "label": "場合による",
+     "color": "cond"
+    },
+    {
+     "label_in_data": "中立・情報",
+     "label": "中立・情報",
+     "color": "mid"
+    }
+   ],
+   "vote": [
+    {
+     "label": [
+      "借主の負担",
+      "は重すぎる"
+     ],
+     "against": [
+      "no"
+     ]
+    },
+    {
+     "label": [
+      "借主が負担",
+      "するのが筋"
+     ],
+     "against": [
+      "yes"
+     ]
+    },
+    {
+     "label": [
+      "場合による"
+     ],
+     "against": []
+    },
+    {
+     "label": [
+      "まだ",
+      "決めない"
+     ],
+     "against": []
+    }
+   ],
+   "reasons": {
+    "title": "どこまで払う？ 両側の一番多い理由",
+    "issue": null,
+    "note": "貸主側の意見が少ないテーマです。論点を分けずに、各側で一番多い理由を選びました。理由と立場は機械が付けた区分で、誤りを含みます。検索語に不満を表す語が多く、借主側の声が出やすい取り方です。",
+    "exclude": [],
+    "sides": [
+     {
+      "key": "yes",
+      "stance": "借主の負担は重すぎる",
+      "tag": "借主の負担は重すぎる",
+      "expect_reason": "普通に住んだ分の傷みまで請求された",
+      "head": "通常の傷み・古さまで請求された",
+      "text": "普通に暮らして古くなった分まで、借主が払うのはおかしい。"
+     },
+     {
+      "key": "no",
+      "stance": "借主が負担するのが筋",
+      "tag": "借主が負担するのが筋",
+      "expect_reason": "汚損や破損は借りた人の責任",
+      "head": "汚したり壊したりした分は借主の責任",
+      "text": "傷つけたり汚したりした分は、借りた人が直すのが筋だ。"
+     }
+    ]
+   },
+   "related": [
+    "bike-blue-ticket",
+    "consumption-tax-cut",
+    "elderly-license-revocation"
    ]
   }
  }

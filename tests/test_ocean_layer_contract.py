@@ -28,7 +28,7 @@ class OceanLayerContractTest(unittest.TestCase):
             ocean = json.loads(path.read_text(encoding="utf-8"))["ocean_layer"]
             self.assertIn(ocean["status"], {"complete", "not_started"}, path.stem)
             seen += 1
-        self.assertEqual(seen, 10)
+        self.assertEqual(seen, 11)
 
     def test_bukatsu_chiiki_is_complete_and_read_by_people(self) -> None:
         ocean = theme_json("bukatsu-chiiki")["ocean_layer"]

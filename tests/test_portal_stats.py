@@ -31,8 +31,8 @@ class PortalStatsTest(unittest.TestCase):
     def test_all_published_themes_have_nonzero_canonical_samples(self):
         stats = compute_stats(parse_themes_yaml(), ROOT)
 
-        self.assertEqual(stats["theme_count"], 10)
-        self.assertEqual(len(stats["sample_counts"]), 10)
+        self.assertEqual(stats["theme_count"], 11)
+        self.assertEqual(len(stats["sample_counts"]), 11)
         self.assertTrue(all(count > 0 for count in stats["sample_counts"].values()))
 
     def test_top_page_matches_canonical_stats(self):

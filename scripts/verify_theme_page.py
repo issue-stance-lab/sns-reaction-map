@@ -892,7 +892,7 @@ def verify_theme_page(
     if (
         "参加者投票 n=" in topic_script
         and "参加者投票 n=" in vote_script
-        and 'data-vote-topic="' in page
+        and ('data-vote-topic="' in page or 'data-fv-topic="' in page)
     ):
         lines.append("OK  参加者投票に n=表記がある")
     else:

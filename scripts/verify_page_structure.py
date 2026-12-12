@@ -121,6 +121,9 @@ def check_js_built_images(theme: str, page: Path, source: str) -> list[str]:
 
 
 def check_chart_data(theme: str, page: Path, source: str) -> list[str]:
+    # 図を持たない文章中心のページは、宣言（<meta name="page-structure" content="no-chart">）がある場合だけ対象外にする
+    if re.search(r'<meta\s+name="page-structure"\s+content="no-chart"\s*/?>', source):
+        return []
     planet_match = PLANET_DATA_RE.search(source)
     if planet_match:
         raw = planet_match.group(1).strip()

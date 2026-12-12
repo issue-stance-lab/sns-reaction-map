@@ -105,7 +105,7 @@ class PortalOverwriteSafetyTest(unittest.TestCase):
         self.assertIn("home-story.css", html)
         self.assertIn('id="hero-map"', html)
         self.assertIn("公開中のテーマ</", html)
-        self.assertIn("<strong>10</strong>", html)
+        self.assertIn("<strong>11</strong>", html)
         for page in CURRENT_THEME_PAGES:
             with self.subTest(page=page):
                 self.assertIn(f'href="{page}"', html)

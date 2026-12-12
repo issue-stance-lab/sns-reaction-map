@@ -1,0 +1,86 @@
+{
+  "issue_counts": {
+    "basis": "public_json",
+    "cards": [
+      {
+        "slug": "deposit",
+        "title": "退去したら、敷金は戻ってくる？",
+        "main_issue": [
+          "敷金は戻るか"
+        ],
+        "anchor": "issue-rental-restoration-deposit"
+      },
+      {
+        "slug": "burden",
+        "title": "原状回復は、どこまで借主の負担？",
+        "main_issue": [
+          "借主と貸主の負担の線引き"
+        ],
+        "anchor": "issue-rental-restoration-burden"
+      },
+      {
+        "slug": "cleaning",
+        "title": "「退去時のクリーニング代は借主負担」という特約は有効？",
+        "main_issue": [
+          "クリーニング特約"
+        ],
+        "anchor": "issue-rental-restoration-cleaning"
+      },
+      {
+        "slug": "witness",
+        "title": "退去時の立会いでは、何を確かめればいい？",
+        "main_issue": [
+          "退去時の立会い・手続き"
+        ],
+        "anchor": "issue-rental-restoration-witness"
+      },
+      {
+        "slug": "estimate",
+        "title": "退去費用の見積もりが高いと感じたら？",
+        "main_issue": [
+          "請求額・見積もりの妥当性"
+        ],
+        "anchor": "issue-rental-restoration-estimate"
+      },
+      {
+        "slug": "dispute",
+        "title": "納得できないとき、どこに相談できる？",
+        "main_issue": [
+          "争い方・相談先"
+        ],
+        "anchor": "issue-rental-restoration-dispute"
+      }
+    ],
+    "denominator_exceptions": {
+      "map": {
+        "reason": "このページには、投稿を点で描く図（アリーナ）が無い。疑問ごとの答えと、立場の割合の棒で見せる",
+        "difference": 148
+      }
+    }
+  },
+  "number_provenance": {
+    "regions": {
+      "cross_tab": [
+        "rr-sns",
+        "rr-few",
+        "rr-reasons"
+      ]
+    },
+    "exclude_selectors": [
+      "article-trust-observations",
+      "rr-basis",
+      "rr-sources",
+      "review-note"
+    ],
+    "allow": [],
+    "sources": [
+      {
+        "path": "social-samples/rental-restoration_reason_records.json",
+        "selectors": [
+          "rr-reasons"
+        ],
+        "reason": "理由の区分（意見ごとに機械で付けた結果）。scripts/classify_rental_restoration_reasons.py の出力と分類結果を結合した非公開の記録"
+      }
+    ]
+  }
+}
