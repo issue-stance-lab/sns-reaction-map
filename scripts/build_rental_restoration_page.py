@@ -159,7 +159,7 @@ def stance_bar(counts: Counter) -> str:
     parts, legend = [], []
     for name, key, label in STANCES:
         n = counts.get(name, 0)
-        legend.append(f'<span style="--c:{first_view.COLORS[key]}">{esc(label)}<b>{n * 100 / total:.0f}%</b></span>')
+        legend.append(f'<span style="--c:{first_view.COLORS[key]}">{esc(label)}<b>{n * 100 / total:.0f}%{'（0件）' if n == 0 else ''}</b></span>')
         parts.append(f'<i style="width:{n * 100 / total:.1f}%;background:{first_view.COLORS[key]}"></i>')
     return (f'<div class="rr-bar" aria-hidden="true">{"".join(parts)}</div>'
             f'<div class="rr-legend">{"".join(legend)}</div>')
