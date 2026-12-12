@@ -446,14 +446,14 @@ class AllIssuesAndBackgroundTests(unittest.TestCase):
         bill = self.bg_at(PUBLIC["updated_on"])
         self.assertEqual(bill.section["data-phase"], "bill")
         self.assertIn("まだ成立していません", bill.find(id="bg-status").h4.get_text())
-        self.assertIn("審議日程", bill.find(id="bg-unverified").get_text())
+        self.assertIn("本会議の日程", bill.find(id="bg-unverified").get_text())
         overdue = self.bg_at("2027-05-01")
         self.assertEqual(overdue.section["data-phase"], "overdue")
         self.assertIn("成立したかどうかは未確認", overdue.find(id="bg-status").h4.get_text())
         states = [li["data-state"] for li in overdue.select("ol.fb-timeline > li[data-step]")]
         self.assertIn("unconfirmed", states)
-        for as_of, phase in (("2026-12-01", "enacted"), ("2028-01-01", "in_effect"), ("2029-04-02", "ended")):
-            s = self.bg_at(as_of, enacted="2026-11-20")
+        for as_of, phase in (("2026-12-13", "enacted"), ("2028-01-01", "in_effect"), ("2029-04-02", "ended")):
+            s = self.bg_at(as_of, enacted="2026-12-12")
             self.assertEqual(s.section["data-phase"], phase)
             self.assertIn("法律で決まったこと", s.find(id="bg-status").h4.get_text())
             self.assertNotIn("国会の審議日程", s.find(id="bg-unverified").get_text())
@@ -889,23 +889,23 @@ class RedesignCandidateTests(unittest.TestCase):
             self.assertEqual(page.select_one("section.cto")["data-phase"], "overdue")
             path = root / "configs/consumption-tax-cut-opening.json"
             cfg = json.loads(path.read_text(encoding="utf-8"))
-            cfg["law"].update({"enacted_on": "2026-11-20", "promulgated_on": "2026-11-27"})
-            cfg["checked_on"] = "2026-11-30"
+            cfg["law"].update({"enacted_on": "2026-12-12", "promulgated_on": "2026-12-13"})
+            cfg["checked_on"] = "2026-12-12"
             path.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
             memo = root / "quality/research/consumption-tax-cut-primary-sources.md"
-            memo.write_text(memo.read_text(encoding="utf-8") + "\n### 資料Z（成立の確認・試験用）【2026-11-30追記】\n- 確認日: 2026-11-30\n",
+            memo.write_text(memo.read_text(encoding="utf-8") + "\n### 資料Z（成立の確認・試験用）【2026-12-12追記】\n- 確認日: 2026-12-12\n",
                             encoding="utf-8")
             rpath = root / "configs/consumption-tax-cut-reading.json"
             rcfg = json.loads(rpath.read_text(encoding="utf-8"))
             rcfg["issues"]["consumption-tax-cut-political-trust"]["memo_checks"][0]["memo_section"] = "資料Z（成立の確認・試験用）"
             rpath.write_text(json.dumps(rcfg, ensure_ascii=False), encoding="utf-8")
             texts = {}
-            for when, phase in (("2026-12-01", "enacted"), ("2027-05-01", "in_effect"), ("2029-04-02", "ended")):
+            for when, phase in (("2026-12-13", "enacted"), ("2027-05-01", "in_effect"), ("2029-04-02", "ended")):
                 redesign.build(root / layout.PAGE, root / phase, "release", root=root, as_of=when)
                 page = soup_of((root / phase / redesign.PAGE).read_text(encoding="utf-8"))
                 self.assertEqual(page.select_one("section.cto")["data-phase"], phase)
                 texts[phase] = page.select_one('[data-check="trust-status"]').get_text()
-            self.assertIn("2026年11月20日に成立", texts["enacted"])
+            self.assertIn("2026年12月12日に成立", texts["enacted"])
             self.assertIn("まで続きます", texts["in_effect"])
             self.assertIn("終わりました", texts["ended"])
 
