@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "snapshot_at": "2026-09-06T14:01:58.789168+00:00",
-  "git_commit": "2770d6d5e19811dac28de051737796a85e6da910",
+  "git_commit": "e9f6c780482f854834b9b08603dafae78f192aee",
   "scope": "all_social_samples_plus_persona_and_active_adoption_evidence",
   "files": [
     {
@@ -2925,6 +2925,42 @@
       "storage": "git",
       "sha256": "1935cdf9a54a0327b5899fa5dbacbf120c0e0f4a2c5e5b21c8a1e0d299a15a78",
       "bytes": 146333,
+      "roles": [
+        "legacy_or_support"
+      ]
+    },
+    {
+      "path": "social-samples/rental-restoration_hermes_arena_classified.json",
+      "storage": "private_backup",
+      "sha256": "10fba10c059a749cea597fe1d4318ad42af073c0b9d0f269fd5183a28d2ece93",
+      "bytes": 338314,
+      "roles": [
+        "canonical"
+      ]
+    },
+    {
+      "path": "social-samples/rental-restoration_raw.json",
+      "storage": "private_backup",
+      "sha256": "ed2b3cc4177399d14e3667318d3f7533a2200e81526c804d50cf5f4d8459ca82",
+      "bytes": 180181,
+      "roles": [
+        "legacy_or_support"
+      ]
+    },
+    {
+      "path": "social-samples/rental-restoration_reason_records.json",
+      "storage": "private_backup",
+      "sha256": "ce622428316016af31d6d04053e88e2bc281fd1d28ef0faeada9e126bb4fb419",
+      "bytes": 20739,
+      "roles": [
+        "legacy_or_support"
+      ]
+    },
+    {
+      "path": "social-samples/rental-restoration_reasons.json",
+      "storage": "private_backup",
+      "sha256": "d13d63d43ef5d5f17eb8c830d6d74f5b2fc270abc324b8117e2b80387128cd3a",
+      "bytes": 3087,
       "roles": [
         "legacy_or_support"
       ]
@@ -7701,7 +7737,7 @@
     }
   ],
   "summary": {
-    "private_backup": 550,
+    "private_backup": 554,
     "git": 298,
     "external_evidence": 7
   },
@@ -7744,6 +7780,10 @@
     },
     "consumption-tax-cut": {
       "path": "social-samples/consumption-tax-cut_hermes_arena_classified.json",
+      "storage": "private_backup"
+    },
+    "rental-restoration": {
+      "path": "social-samples/rental-restoration_hermes_arena_classified.json",
       "storage": "private_backup"
     }
   },
