@@ -59,6 +59,17 @@ class FirstViewTests(unittest.TestCase):
             self.assertEqual(int(match[1]), len(entry["vote"]), topic)
             self.assertIn(f'data-fv-topic="{topic}"', page(theme))
 
+    def test_buttons_are_numbered_and_scripts_are_loaded(self):
+        # 保存先の番号（0から）とボタンの数が、関数の許可リストの選択肢数と一致する（上の検査）。送信に要る部品も読み込む
+        for theme, entry in THEMES.items():
+            html = page(theme)
+            numbers = re.findall(r'data-fv-choice="(\d+)"', html)
+            self.assertEqual(numbers, [str(i) for i in range(len(entry["vote"]))], theme)
+            for name in ("vote-config.js", "vote-store.js", "first-view.js"):
+                self.assertIn(f'src="{name}', html, (theme, name))
+        index = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+        self.assertIn('data-fv-topic="consumption-tax-cut-stance-v1"', index)
+
     def test_recent_list_is_generated(self):
         rows = json.loads((ROOT / "docs/first-view-recent.json").read_text(encoding="utf-8"))
         self.assertTrue(rows)
