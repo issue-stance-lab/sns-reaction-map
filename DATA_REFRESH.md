@@ -1699,3 +1699,17 @@ mainへ取り込む前に、**「合格した」という報告を鵜呑みに�
 理由分類と記録への反映を終える。** 2026-09-15に認めた上限以内の持ち越しは、今後の今回分には
 適用しない。以前からの残件は件数を分けて管理し、今回分の読了を取り消したり、未確認のまま
 完了扱いにしたりしない。
+
+## 最初の1画面（2026-12-12〜）
+
+テーマページとトップの冒頭（問い→図→SNSの割合→投票→両側の理由）は `scripts/first_view.py` が
+各テーマの生成器の最後で作る。文言と対応は `configs/first-view.json`。
+
+- 割合と件数はデータから作る。**一番多い理由の区分が入れ替わると生成が止まる**ので、本文を読んで
+  `configs/first-view.json` の見出し・説明・`expect_reason` を直す。
+- 図の根拠（`require`）の設定が変わると図と状況の行が外れ、`tests/test_first_view.py` が落ちる。
+  公式情報を確かめて図と確認日を直す。
+- 皇室典範は再読明細が増えたら `python3 scripts/koshitsu_reread_stances.py`、辺野古は従来どおり
+  `scripts/henoko_reread_stances.py` を実行する。
+- 手で掛け直すとき: `python3 scripts/first_view.py && python3 scripts/build_top_page.py`
+- 投票の保存先は `{テーマ}-stance-v1`。`supabase/functions/cast-vote` の配置が必要。選択肢の順番は番号になるので入れ替えない。

@@ -31,6 +31,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import first_view  # noqa: E402
 from sync_portal_stats import (  # noqa: E402
     INDEX_HTML,
     THEMES_YAML,
@@ -548,10 +549,12 @@ def build_html(cfg: dict[str, Any], *, today: date | None = None) -> str:
     today = stats["today"]
     validate_config(cfg, themes)
     recent_html, _hero_id, _question_ids = render_recent(cfg, themes, stats)
+    fv_head, fv_body = render_first_view(themes)
     parts = [
-        render_head(cfg),
+        render_head(cfg).replace("</head>", fv_head + "</head>", 1),
         "<body>\n",
         render_header(cfg),
+        fv_body,
         render_hero(cfg, stats),
         '<main class="shell">\n',
         render_entries(cfg, themes, today),
@@ -570,6 +573,19 @@ def build_html(cfg: dict[str, Any], *, today: date | None = None) -> str:
     return "".join(parts)
 
 
+def render_first_view(themes: dict[str, dict[str, Any]]) -> tuple[str, str]:
+    """注目テーマの最初の1画面（テーマページと同じ生成器）。(head に足すタグ, 本文) を返す。"""
+    top = first_view.load(ROOT)["top_theme"]
+    page = (ROOT / themes[top]["html"]).read_text(encoding="utf-8")
+    body = (first_view.START + "\n" + first_view.render(ROOT, top, page, top=True) + "\n"
+            + first_view.render_around(ROOT, top, first_view.recent_items(ROOT, themes)) + "\n" + first_view.END + "\n")
+    return first_view.head_block(""), body
+
+
+def recent_json() -> str:
+    return json.dumps(first_view.recent_items(ROOT, parse_themes_yaml(THEMES_YAML)), ensure_ascii=False, indent=1) + "\n"
+
+
 def load_config(path: Path = CONFIG_PATH) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
@@ -586,6 +602,15 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     current = args.output.read_text(encoding="utf-8") if args.output.exists() else None
+    # テーマページの「最近動きのあったテーマ」が読む一覧。正規の出力先のときだけ扱う
+    if args.output == INDEX_HTML:
+        recent_path = ROOT / "docs" / "first-view-recent.json"
+        recent = recent_json()
+        if not recent_path.exists() or recent_path.read_text(encoding="utf-8") != recent:
+            if args.check:
+                print("NG  docs/first-view-recent.json が古い（scripts/build_top_page.py を実行する）")
+                return 1
+            recent_path.write_text(recent, encoding="utf-8")
     if args.check:
         if current == html:
             print("OK  docs/index.html は configs/top-page.json と正典から再生成した結果と一致")

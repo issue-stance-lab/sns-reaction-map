@@ -59,6 +59,7 @@ INPUTS = (
     "THEMES.yaml",
     "docs/data/themes/koshitsu-tenpakai.json",
     "data/koshitsu-tenpakai_issues-reread.json",
+    "data/koshitsu-tenpakai_reread-stances.json",  # 最初の1画面の立場別の件数
     "data/verification/koshitsu-tenpakai-source-checks.json",
     "data/verification/koshitsu-tenpakai-background.json",
     "quality/research/koshitsu-tenpakai-primary-sources.md",

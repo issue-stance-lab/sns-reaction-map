@@ -400,6 +400,11 @@ def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / PAGE
     temporary = target.with_suffix(".html.tmp")
+    try:
+        from .first_view import apply as add_first_view
+    except ImportError:
+        from first_view import apply as add_first_view  # type: ignore[no-redef]
+    page = add_first_view(page, "koshitsu-tenpakai", root)  # 最初の1画面（configs/first-view.json）
     temporary.write_text(page, encoding="utf-8")
     temporary.replace(target)
     manifest = {

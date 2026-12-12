@@ -702,6 +702,11 @@ def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path
         sys.path.insert(0, str(ROOT))
     from scripts.bukatsu_redesign_readable import readable_v2  # noqa: PLC0415
     full = readable_v2(page, PAGE)
+    try:
+        from .first_view import apply as add_first_view
+    except ImportError:
+        from first_view import apply as add_first_view  # type: ignore[no-redef]
+    page = add_first_view(page, "bukatsu-chiiki", root)  # 最初の1画面（configs/first-view.json）
     output_dir.mkdir(parents=True, exist_ok=True)
     files = {}
     for name, text in ((PAGE, page), (READ_PAGE, full)):
