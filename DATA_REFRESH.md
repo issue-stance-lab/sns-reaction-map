@@ -28,6 +28,12 @@
 - 収集・分類・検査・公開候補の作成までは AI が自律的に行う。
 - **`--apply-promotion` は、候補manifestの品質監査が `ready_for_ceo` になり、CEO承認を `company/APPROVALS.yaml` に記録した後だけ実行する。**
 - `--promote` は従来手順との互換用に残す。管理画面からは使わない。
+- **【2026-12-13追加】分類モデルは `configs/classifier-pin.yaml` で固定する（現在 `deepseek-v4.1-flash` / opencode-go）。**
+  `refresh_topic.py` は収集の前と分類の後に、実際のモデルが固定と同じか照合し、違えば止めて
+  `social-samples/updates/model-alerts.jsonl`（追記専用）へ1行残す。変えるときは固定ファイルを直し、
+  推移グラフのある3テーマは `model_breaks` にも記録する（`scripts/verify_classifier_pin.py` が検査。
+  `verify_update_provenance.py` から呼ぶ）。2026-12-13以降の回は `model.name` が mixed・None だと失敗。
+  実測の一覧と系列の案は `quality/reviews/2026-12-13-classification-model-inventory.md`。下の `kimi-k2.7-code` の記述は9〜11月当時のもの。
 - **分類モデルは `kimi-k2.7-code`（Hermes / OpenCode Go）。** `~/.hermes/config.yaml` の
   `model.default` が全テーマ・全セッションに効く。2026-09-28、従来の `kimi-k2.6` が
   OpenCode GoからHTTP 410（廃止）を返したため、提供元の案内とオーナー承認に従って

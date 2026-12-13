@@ -26,10 +26,12 @@ from urllib.parse import urlsplit, urlunsplit
 import yaml
 
 try:
+    from .classifier_pin import enforce_pin
     from .refresh_completion import prepare_targets as completion_targets, validate_application
     from .sync_portal_stats import parse_themes_yaml
     from .verification_data import write_verification_file
 except ImportError:
+    from classifier_pin import enforce_pin  # type: ignore[no-redef]
     from refresh_completion import prepare_targets as completion_targets, validate_application
     from sync_portal_stats import parse_themes_yaml  # type: ignore[no-redef]
     from verification_data import write_verification_file  # type: ignore[no-redef]
@@ -244,6 +246,19 @@ def classifier_model(config_path: Path = HERMES_CONFIG) -> dict[str, str]:
     }
 
 
+def model_override_from_args(classifier_args: list[str]) -> str | None:
+    """分類器へ渡す引数の --model を取り出す（無ければ None）。"""
+    override = None
+    for index, argument in enumerate(classifier_args):
+        if argument == "--model":
+            if index + 1 >= len(classifier_args):
+                raise ValueError("--model にモデル名がありません")
+            override = classifier_args[index + 1]
+        elif argument.startswith("--model="):
+            override = argument.split("=", 1)[1]
+    return override
+
+
 def taxonomy_fingerprint(classifier: Path) -> str:
     """分類基準の版。分類器が宣言する ISSUES / STANCES の集合を指紋にする。"""
     issues, stances = classifier_schema(classifier)
@@ -338,14 +353,7 @@ def classify_wave(root: Path, classifier: Path, stage: Path,
             root, classifier, stage / "raw.json", raw, classified=bool(new), reused=True)
     if resume and (stage / "classification-provenance.json").exists():
         raise ValueError("未完了の分類記録があります。別の更新回で再分類してください")
-    model_override = None
-    for index, argument in enumerate(classifier_args):
-        if argument == "--model":
-            if index + 1 >= len(classifier_args):
-                raise ValueError("--model にモデル名がありません")
-            model_override = classifier_args[index + 1]
-        elif argument.startswith("--model="):
-            model_override = argument.split("=", 1)[1]
+    model_override = model_override_from_args(classifier_args)
     provenance = build_provenance(root, classifier, stage / "raw.json", raw,
                                   classified=bool(new), config_path=config_path, model_override=model_override)
     provenance["input"]["new_sha256"] = _file_sha256(stage / "new-only.json")
@@ -1552,6 +1560,15 @@ def main() -> int:
     else:
         raise ValueError("--backup-destはリポジトリ外を指定してください")
 
+    if not args.resume:
+        # 収集・分類の前に、分類モデルが configs/classifier-pin.yaml の固定と一致するか見る。
+        # 保存済みの回を使う --resume 系は、その回の記録（provenance）を尊重するので対象外。
+        planned_model = classifier_model()
+        override = model_override_from_args(classifier_args)
+        if override:
+            planned_model["name"] = override
+        enforce_pin(ROOT, args.topic, args.date, planned_model, stage="before-collect")
+
     stage = ROOT / ".staging" / "refresh" / args.topic / args.run_id
     if stage.exists() and not args.resume:
         raise FileExistsError(stage)
@@ -1659,6 +1676,9 @@ def main() -> int:
 
     classified = read_rows(stage / "classified-wave.json")
     report["provenance"] = provenance
+    if archived_report is None and not args.resume and new:
+        # 実際に記録されたモデルも固定と照合する（分類中に設定が変わった場合の取りこぼし防止）。
+        enforce_pin(ROOT, args.topic, args.date, provenance.get("model"), stage="after-classify")
     if archived_report is None:
         try:
             from .verify_update_provenance import REQUIRED_FROM, _missing_provenance

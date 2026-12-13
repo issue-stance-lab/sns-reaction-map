@@ -1,0 +1,28 @@
+# 分類モデルの固定（SNS反応まっぷ）
+#
+# `~/.hermes/config.yaml` の model.default が、ここに書いたモデルと違うと、
+# `scripts/refresh_topic.py` は収集・分類の前に止まる（scripts/classifier_pin.py）。
+# 2026-09-06、model.default が誰にも気づかれず upstage/solar-pro4:free に替わっていた事故の再発防止。
+#
+# 変えるとき（2つ同時にやる。片方だけだと検査が落ちる）:
+#   1. このファイルの pin を新しいモデルに直し、history の末尾へ1行足す。
+#   2. 推移グラフのある3テーマ（consumption-tax-cut / bukatsu-chiiki / ai-copyright）は、
+#      切り替え後の最初の収集回の日付を scripts/build_trend_section.py の
+#      TREND_THEMES[...]["model_breaks"]（stance・issue 両方）に足す。
+#      （python3 scripts/verify_classifier_pin.py が、足し忘れを検出する）
+# 手作業・別モデルで分類した回（Kimiの週枠切れ時の暫定対応など）は、先にオーナー承認を取り、
+# このファイルを直してから実行する。直さないまま回すと止まり、model-alerts.jsonl に記録される。
+pin:
+  provider: opencode-go
+  model: deepseek-v4.1-flash
+  pinned_at: "2026-12-10"
+  reason: >-
+    2026-12-10の指示で、分類は DeepSeek V4.1 Flash（OpenCode Go）で続ける。
+    分類の質が悪くなったら Kimi K3 へ戻す（戻すときも、この固定を書き換えて model_breaks に記録する）。
+    初回の実測は 2026-12-10 の憲法改正の回（report.json の provenance.model.name = deepseek-v4.1-flash）。
+  recorded_at: "2026-12-13"
+# 固定したモデルの履歴（古い順）。日付は「その回から使い始めた」日。
+# 2026-12-13より前の履歴は、実測（report.json）に基づく一覧が
+# quality/reviews/2026-12-13-classification-model-inventory.md にある。ここには書き足さない。
+history:
+  - {date: "2026-12-10", provider: opencode-go, model: deepseek-v4.1-flash}

@@ -38,6 +38,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+UNUSABLE_NAMES = {"none", "null", "mixed", "unknown"}
+
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_UPDATES = ROOT / "data" / "verification" / "updates"
 PRIVATE_UPDATES = ROOT / "social-samples" / "updates"
@@ -46,10 +48,16 @@ PRIVATE_UPDATES = ROOT / "social-samples" / "updates"
 # 課題63 段階B（2026-09-06）で記録項目を足した。それ以前の回には無い。
 REQUIRED_FROM = "2026-09-07"
 
+# この日付以降の回は、model.name が mixed / None / 空のままだと失敗にする。
+# 2026-12-02（消費税減税）と 2026-12-03（副首都）に mixed の回が実在する。
+# 既存データは書き換えないので、この日付より前は通す（実測は
+# quality/reviews/2026-12-13-classification-model-inventory.md）。
+MODEL_STRICT_FROM = "2026-12-13"
+
 RECORD_REQUIRED_FIELDS = ("fetched_at", "query", "source")
 
 
-def _missing_provenance(report: dict[str, Any]) -> list[str]:
+def _missing_provenance(report: dict[str, Any], *, date: str | None = None) -> list[str]:
     problems: list[str] = []
     provenance = report.get("provenance")
     if not isinstance(provenance, dict):
@@ -81,6 +89,8 @@ def _missing_provenance(report: dict[str, Any]) -> list[str]:
     if classified:
         if not isinstance(model, dict) or not str(model.get("name") or "").strip():
             problems.append("provenance.model.name がありません（分類した回）")
+        elif str(model.get("name")).strip().lower() in UNUSABLE_NAMES and str(date or report.get("date") or "") >= MODEL_STRICT_FROM:
+            problems.append(f"provenance.model.name が {model.get('name')!r} です。実際に使った1つのモデル名が必要です（mixed・None は不可）")
     elif model is not None:
         problems.append("新規0件の回に model が入っています（走っていない分類のモデル名は書かない）")
     return problems
@@ -127,7 +137,7 @@ def check(
         if not isinstance(report, dict):
             failures.append(f"{topic} {date}: report.json がJSONオブジェクトではありません")
             continue
-        for problem in _missing_provenance(report):
+        for problem in _missing_provenance(report, date=date):
             failures.append(f"{topic} {date}: {problem}")
 
         private_raw = private_root / topic / date / "raw.json"
@@ -140,6 +150,11 @@ def check(
 def main() -> int:
     # 既定値を呼び出し時に読む。def の既定引数に束ねるとテストから差し替えられない。
     failures = check(PUBLIC_UPDATES, PRIVATE_UPDATES, REQUIRED_FROM)
+    # 分類モデルの固定（configs/classifier-pin.yaml）と回ごとの実モデルの突き合わせも、同じ検査で見る。
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from verify_classifier_pin import check as check_pin  # noqa: E402
+
+    failures += [f"分類モデルの固定: {item}" for item in check_pin(public_root=PUBLIC_UPDATES)]
     for failure in failures:
         print(f"NG {failure}")
     print(f"NG {len(failures)}件")
