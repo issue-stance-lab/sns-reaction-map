@@ -665,7 +665,9 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str
     page += '<script src="share-x-btn.js"></script>\n</body>\n</html>\n'
     from theme_chrome import render_theme_chrome
 
-    return render_theme_chrome(page, d["public"], root)
+    page = render_theme_chrome(page, d["public"], root)
+    # 日付は SNS の集計日。成立などの制度の日付より古く見えても矛盾しないよう、何の日付かを添える
+    return page.replace('<span>更新 <time', '<span>SNS集計の更新 <time', 1)
 
 
 def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path = ROOT,
