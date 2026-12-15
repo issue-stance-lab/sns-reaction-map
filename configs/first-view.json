@@ -14,16 +14,17 @@
    "short": "消費税減税",
    "question": "食料品の消費税は、<br/><em>いつから何%</em>になる？",
    "status": {
-    "badge": "まだ成立前",
-    "dashed": true,
-    "text": "衆議院は可決。参議院の委員会は12月11日に否決、本会議の議決はまだ",
-    "checked_on": "2026-12-12"
+    "badge": "法律は成立",
+    "dashed": false,
+    "text": "12月14日に参議院本会議で可決・成立（賛成126・反対117）",
+    "source": {"label": "参議院の投票結果", "url": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1214-v001.htm"},
+    "checked_on": "2026-12-15"
    },
    "require": [
     [
      "configs/consumption-tax-cut-opening.json",
      "law.enacted_on",
-     null
+     "2026-12-14"
     ],
     [
      "configs/consumption-tax-cut-opening.json",
@@ -48,7 +49,7 @@
    ],
    "figure": {
     "type": "steps",
-    "aria": "今は8%。法案が成立すれば2027年4月から2029年3月まで1%。その後は8%に戻る",
+    "aria": "今は8%。2027年4月から2029年3月まで1%。その後は8%に戻る",
     "steps": [
      {
       "big": "8%",
@@ -57,7 +58,6 @@
      {
       "big": "1%",
       "label": "2027年4月〜29年3月",
-      "dashed": true,
       "highlight": true
      },
      {
@@ -65,8 +65,9 @@
       "label": "29年4月〜"
      }
     ],
-    "note": "点線は法案が成立した場合の税率です。外食と酒は10%のまま。"
+    "note": "2027年4月から2年間の税率は、成立した法律で決まりました。外食と酒は10%のまま。"
    },
+   "ratio_note": {"text": "法律の成立（12月14日）より前に集めた投稿です。", "collected_before": "2026-12-14"},
    "stances": [
     {
      "label_in_data": "減税推進",

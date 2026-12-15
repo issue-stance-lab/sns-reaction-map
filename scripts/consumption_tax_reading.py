@@ -819,7 +819,7 @@ def render_reading(d: dict) -> str:
 
 def default_as_of(d: dict) -> str:
     """基準日の既定は公開JSONの更新日（今日の日付は使わない）。"""
-    return d["public"]["updated_on"]
+    return max(d["public"]["updated_on"], d["ocfg"]["checked_on"])
 
 
 def render_page(d: dict, as_of: str) -> str:

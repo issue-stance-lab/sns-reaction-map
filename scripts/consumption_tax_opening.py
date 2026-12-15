@@ -417,7 +417,7 @@ def render_steps(config: dict, as_of: str) -> str:
     )
 
 
-def render_count(data: dict) -> str:
+def render_count(data: dict, as_of: str) -> str:
     config, public, planet = data["config"], data["public"], data["planet"]
     c = config["count"]
     total = public["opinion_count"]
@@ -476,6 +476,9 @@ def render_count(data: dict) -> str:
         start=jp_date(period["start"]),
         end=jp_date(period["end"], with_year=False),
     )
+    enacted = data["config"]["law"].get("enacted_on")
+    if enacted and enacted <= as_of and period["end"] < enacted:
+        caption += c["before_enacted_template"].format(enacted=jp_date(enacted, with_year=False))
     updated = c["updated_template"].format(
         updated=jp_date(public["updated_on"]),
         next=jp_date(data["next_collect"], with_year=False) if data["next_collect"] else "未定",
@@ -497,8 +500,10 @@ def render_count(data: dict) -> str:
 
 
 def default_as_of(data: dict) -> str:
-    """基準日の既定は公開JSONの更新日（今日の日付は使わない）。"""
-    return data["public"]["updated_on"]
+    """基準日の既定は公開JSONの更新日と制度の確認日の遅い方（今日の日付は使わない）。
+
+    収集が無くても、確認した成立などは段階に反映する。"""
+    return max(data["public"]["updated_on"], data["config"]["checked_on"])
 
 
 def render_fragment(data: dict, as_of: str | None = None) -> str:
@@ -519,7 +524,7 @@ def render_fragment(data: dict, as_of: str | None = None) -> str:
             render_calc(config, as_of),
             "</div>",
             render_steps(config, as_of),
-            render_count(data),
+            render_count(data, as_of),
             f'<aside class="cto-sources"><h2>{esc(config["sources_title"])}</h2><ul>{sources}</ul></aside>',
             "</section>",
             END,

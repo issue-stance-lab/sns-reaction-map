@@ -194,12 +194,17 @@ def render(root: Path, theme: str, page: str, top: bool = False) -> str:
     status_html = ""
     if status:
         badge_cls = ' class="fv-dashed"' if status.get("dashed") else ""
+        source = status.get("source")
+        link = (f' <a href="{esc(source["url"])}" target="_blank" rel="noopener noreferrer">{esc(source["label"])}</a>'
+                if source else "")
         status_html = (f'<p class="fv-status"><b{badge_cls}>{esc(status["badge"])}</b>{esc(status["text"])}'
-                       f'（{jp(status["checked_on"])}確認）</p>')
+                       f'（{jp(status["checked_on"])}確認）{link}</p>')
     period = public["collection_period"]
     # 収集が1日だけのテーマ（投稿日を記録していない新テーマ）は「12/12〜12/12」と書かず、集めた日だけを書く
     span = (f"{md(period['start'])}に収集" if period["end"] in (None, period["start"])
             else f"{md(period['start'])}〜{md(period['end'])}")
+    note = entry.get("ratio_note")
+    ratio_note = (note["text"] if note and (period["end"] or period["start"]) < note["collected_before"] else "")
     bar = "".join(f'<i style="width:{s["share"]:.1f}%;background:{COLORS[s["color"]]}"></i>' for s in stances)
     legend = "".join(f'<span style="--c:{COLORS[s["color"]]}">{esc(s["label"])}<b>{s["share"]:.1f}%</b></span>'
                      for s in stances)
@@ -226,7 +231,7 @@ def render(root: Path, theme: str, page: str, top: bool = False) -> str:
 <div class="fv-ratio"><h2>SNSの声は、どう分かれた？</h2>
 <div class="fv-bar" aria-hidden="true">{bar}</div>
 <div class="fv-legend">{legend}</div>
-<p class="fv-note">公開投稿の意見{int(public["opinion_count"]):,}件（{span}）。世論調査ではありません。</p></div>
+<p class="fv-note">公開投稿の意見{int(public["opinion_count"]):,}件（{span}）。世論調査ではありません。{esc(ratio_note)}</p></div>
 </div><div>
 <div class="fv-vote" data-fv-topic="{vote_topic}"><h2 id="fv-vote-title">あなたの考えに近いのは？</h2>
 <div class="fv-choices" role="group" aria-labelledby="fv-vote-title" style="--fv-n:{len(entry["vote"])}">{buttons}</div>

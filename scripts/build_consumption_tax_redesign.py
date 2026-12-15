@@ -49,6 +49,7 @@ from bs4 import BeautifulSoup, Comment
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = "consumption-tax-cut-reaction-map.html"
+OPENING_CONFIG = Path("configs/consumption-tax-cut-opening.json")
 PUBLIC = "docs/data/themes/consumption-tax-cut.json"
 READING_CONFIG = "configs/consumption-tax-cut-reading.json"
 ASSETS = Path("scripts/consumption_tax_redesign")
@@ -664,7 +665,9 @@ def compose(source: str, root: Path, mode: str, as_of: str | None = None) -> str
     page += '<script src="share-x-btn.js"></script>\n</body>\n</html>\n'
     from theme_chrome import render_theme_chrome
 
-    return render_theme_chrome(page, d["public"], root)
+    page = render_theme_chrome(page, d["public"], root)
+    # 日付は SNS の集計日。成立などの制度の日付より古く見えても矛盾しないよう、何の日付かを添える
+    return page.replace('<span>更新 <time', '<span>SNS集計の更新 <time', 1)
 
 
 def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path = ROOT,
@@ -677,7 +680,8 @@ def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path
         raise ValueError(f"mode は preview か release です: {mode}")
     source = source_page.read_text(encoding="utf-8")
     # 基準日は既定で公開JSONの更新日。同じデータなら同じページになる
-    as_of = as_of or json.loads((root / PUBLIC).read_text(encoding="utf-8"))["updated_on"]
+    as_of = as_of or max(json.loads((root / PUBLIC).read_text(encoding="utf-8"))["updated_on"],
+                         json.loads((root / OPENING_CONFIG).read_text(encoding="utf-8"))["checked_on"])
     page = compose(source, root, mode, as_of)
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / PAGE

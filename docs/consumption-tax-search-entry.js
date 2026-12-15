@@ -4,7 +4,7 @@
   if (!root) return;
 
   var options = {
-    food: { before: 8, after: 1, beforeLabel: '軽減税率', afterLabel: '2年間の政府案', note: '現行の軽減税率対象となる飲食料品は、1%とする大綱です。法律はまだ成立していません。' },
+    food: { before: 8, after: 1, beforeLabel: '軽減税率', afterLabel: '2年間の政府案', note: '現行の軽減税率対象となる飲食料品は、2027年4月から2年間1%です。法律は2026年12月14日に成立しました。' },
     takeout: { before: 8, after: 1, beforeLabel: '軽減税率', afterLabel: '2年間の政府案', note: 'テイクアウトは現行でも軽減税率の対象で、大綱でも1%の対象です。' },
     eatin: { before: 10, after: 10, beforeLabel: '標準税率', afterLabel: '変更なし', note: '店内飲食は外食にあたり、飲食料品の税率引下げ対象外です。' },
     alcohol: { before: 10, after: 10, beforeLabel: '標準税率', afterLabel: '変更なし', note: '酒類は現行の軽減税率対象外で、大綱でも税率引下げの対象外です。' }
