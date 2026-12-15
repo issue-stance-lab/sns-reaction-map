@@ -49,6 +49,7 @@ from bs4 import BeautifulSoup, Comment
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGE = "consumption-tax-cut-reaction-map.html"
+OPENING_CONFIG = Path("configs/consumption-tax-cut-opening.json")
 PUBLIC = "docs/data/themes/consumption-tax-cut.json"
 READING_CONFIG = "configs/consumption-tax-cut-reading.json"
 ASSETS = Path("scripts/consumption_tax_redesign")
@@ -677,7 +678,8 @@ def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path
         raise ValueError(f"mode は preview か release です: {mode}")
     source = source_page.read_text(encoding="utf-8")
     # 基準日は既定で公開JSONの更新日。同じデータなら同じページになる
-    as_of = as_of or json.loads((root / PUBLIC).read_text(encoding="utf-8"))["updated_on"]
+    as_of = as_of or max(json.loads((root / PUBLIC).read_text(encoding="utf-8"))["updated_on"],
+                         json.loads((root / OPENING_CONFIG).read_text(encoding="utf-8"))["checked_on"])
     page = compose(source, root, mode, as_of)
     output_dir.mkdir(parents=True, exist_ok=True)
     target = output_dir / PAGE

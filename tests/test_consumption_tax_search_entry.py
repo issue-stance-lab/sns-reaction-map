@@ -24,7 +24,7 @@ class ConsumptionTaxSearchEntryTest(unittest.TestCase):
     def test_search_intent_is_visible_in_title_and_description(self) -> None:
         self.assertIn("いつから", self.soup.title.string)
         description = self.soup.select_one('meta[name="description"]')["content"]
-        for phrase in ("2027年4月", "1％", "法律成立前", "財源", "給付付き税額控除"):
+        for phrase in ("2027年4月", "1％", "2026年12月14日に成立", "財源", "給付付き税額控除"):
             self.assertIn(phrase, description)
 
     def test_status_separates_cabinet_outline_from_law(self) -> None:

@@ -8,10 +8,10 @@
  "section": {
   "eyebrow": "背景を開いて読む",
   "title": "制度の中身と、決まるまでの流れ",
-  "lead": "見出しを押すと開く形にしました。制度の説明は法律案と政府の資料にもとづき、SNSの意見とは分けて書いています。"
+  "lead": "見出しを押すと開く形にしました。制度の説明は法律案（12月14日に成立）と政府の資料にもとづき、SNSの意見とは分けて書いています。"
  },
- "checked_line": "法律案の審議状況は{checked}、財源規定は2026年10月18日、税率と対象品目は2026年10月13日に確認しました。段階は{as_of}時点のものです。",
- "dates_line": "法律案の審議状況は{checked}、財源規定は2026年10月18日、税率と対象品目は2026年10月13日に確認しました。SNSの件数の集計は{updated_on}までです。次の収集は{next_collect}に予定しています。",
+ "checked_line": "国会の審議結果は{checked}、財源規定は2026年10月18日、税率と対象品目は2026年10月13日に確認しました。段階は{as_of}時点のものです。",
+ "dates_line": "国会の審議結果は{checked}、財源規定は2026年10月18日、税率と対象品目は2026年10月13日に確認しました。SNSの件数の集計は{updated_on}までです。次の収集は{next_collect}に予定しています。",
  "groups": [
   {
    "id": "system",
@@ -236,6 +236,24 @@
      "pending": [
       {
        "text": {
+        "bill": "",
+        "overdue": "",
+        "all": "公布の日と法律番号。参議院の議案審議情報の欄は、{checked}の時点で空です。"
+       },
+       "hide_in": [
+        "bill",
+        "overdue"
+       ],
+       "memo_section": "2026-12-15：政府法案の成立の確認",
+       "sources": [
+        {
+         "name": "議案審議情報 第222回国会 閣法1号（参議院）",
+         "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222080222001.htm"
+        }
+       ]
+      },
+      {
+       "text": {
         "bill": "国会で成立するかどうか。{checked}の時点で、参議院の特別委員会は否決していますが、参議院の本会議の議決は記載されていません。",
         "overdue": "法律が成立したかどうか（編集部でまだ確かめていません）。",
         "all": ""
@@ -341,8 +359,12 @@
       ],
       "enact": [
        {
-        "name": "審議経過 閣法第222回国会1号（衆議院）",
-        "url": "https://www.shugiin.go.jp/internet/itdb_gian.nsf/html/gian/keika/1DE342E.htm"
+        "name": "本会議投票結果 第222回国会 2026年12月14日（参議院）",
+        "url": "https://www.sangiin.go.jp/japanese/touhyoulist/222/222-1214-v001.htm"
+       },
+       {
+        "name": "議案審議情報 第222回国会 閣法1号（参議院）",
+        "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/gian/222/meisai/m222080222001.htm"
        }
       ],
       "transition": [

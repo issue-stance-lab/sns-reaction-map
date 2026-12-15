@@ -49,9 +49,11 @@ class OpeningTests(unittest.TestCase):
         cls.config = cls.ctx["config"]
 
     def test_phase_by_as_of(self):
-        self.assertEqual(opening.phase_of(self.config, "2026-10-11"), "bill")
-        self.assertEqual(opening.phase_of(self.config, "2027-05-01"), "overdue")
+        self.assertEqual(opening.phase_of(self.config, "2026-12-15"), "enacted")
         cfg = copy.deepcopy(self.config)
+        cfg["law"]["enacted_on"] = None
+        self.assertEqual(opening.phase_of(cfg, "2026-10-11"), "bill")
+        self.assertEqual(opening.phase_of(cfg, "2027-05-01"), "overdue")
         cfg["law"]["enacted_on"] = "2026-11-20"
         self.assertEqual(opening.phase_of(cfg, "2026-12-01"), "enacted")
         self.assertEqual(opening.phase_of(cfg, "2028-01-01"), "in_effect")
@@ -95,9 +97,10 @@ class ReadingPageTests(unittest.TestCase):
             self.assertEqual((self.reading.OUT_DIR / name).read_text(encoding="utf-8"),
                              (self.reading.ASSETS / name).read_text(encoding="utf-8"), name)
 
-    def test_default_as_of_is_public_updated_on(self):
-        self.assertEqual(self.reading.default_as_of(self.d), PUBLIC["updated_on"])
-        self.assertIn(f'data-as-of="{PUBLIC["updated_on"]}"', self.html)
+    def test_default_as_of_is_later_of_updated_on_and_checked_on(self):
+        expected = max(PUBLIC["updated_on"], self.d["ocfg"]["checked_on"])
+        self.assertEqual(self.reading.default_as_of(self.d), expected)
+        self.assertIn(f'data-as-of="{expected}"', self.html)
 
     def test_does_not_write_docs(self):
         self.assertNotIn("docs", str(self.page_path.relative_to(self.out)))
@@ -205,7 +208,7 @@ class ReadingPageTests(unittest.TestCase):
         self.assertTrue(panel.select('.fr-claim[data-claim="rate10"]'))
         self.assertTrue(panel.select('.fr-check[data-check="scope-items"]'))
         labels = [p.get_text() for p in panel.select(".fr-side-label")]
-        self.assertEqual(labels, ["SNSの意見を、資料と照らす", "政府の方針（法律案）で確かめる"])
+        self.assertEqual(labels, ["SNSの意見を、資料と照らす", "政府の方針（成立した法律）で確かめる"])
 
     def test_compact_structure(self):
         """説明は1段落＋「くわしく」、理由は上位4件＋折りたたみ、説明は1位だけ data-on、照合・投稿・立場は閉じた折りたたみ。"""
@@ -391,9 +394,7 @@ class AllIssuesAndBackgroundTests(unittest.TestCase):
 
     def bg_at(self, as_of, enacted=None):
         d = copy.deepcopy(self.d)
-        if enacted:
-            d["ocfg"]["law"]["enacted_on"] = enacted
-            d["ocfg"]["checked_on"] = enacted
+        d["ocfg"]["law"]["enacted_on"] = enacted  # None は成立前の文面を確かめる
         return soup_of(self.background.render(d, as_of, []))
 
     def test_all_issues_complete_with_two_posts(self):
@@ -452,8 +453,8 @@ class AllIssuesAndBackgroundTests(unittest.TestCase):
         self.assertIn("成立したかどうかは未確認", overdue.find(id="bg-status").h4.get_text())
         states = [li["data-state"] for li in overdue.select("ol.fb-timeline > li[data-step]")]
         self.assertIn("unconfirmed", states)
-        for as_of, phase in (("2026-12-13", "enacted"), ("2028-01-01", "in_effect"), ("2029-04-02", "ended")):
-            s = self.bg_at(as_of, enacted="2026-12-12")
+        for as_of, phase in (("2026-12-15", "enacted"), ("2028-01-01", "in_effect"), ("2029-04-02", "ended")):
+            s = self.bg_at(as_of, enacted="2026-12-14")
             self.assertEqual(s.section["data-phase"], phase)
             self.assertIn("法律で決まったこと", s.find(id="bg-status").h4.get_text())
             self.assertNotIn("国会の審議日程", s.find(id="bg-unverified").get_text())
@@ -463,14 +464,15 @@ class AllIssuesAndBackgroundTests(unittest.TestCase):
         steps = [li["data-step"] for li in self.s.select("#bg-timeline ol.fb-timeline > li[data-step]")]
         self.assertEqual(steps, [st["key"] for st in self.d["ocfg"]["steps"]["items"]])
         states = [li["data-state"] for li in self.s.select("#bg-timeline ol.fb-timeline > li[data-step]")]
-        self.assertEqual(states, self.reading.opening.step_states(self.d["ocfg"], PUBLIC["updated_on"]))
+        self.assertEqual(states, self.reading.opening.step_states(self.d["ocfg"], self.reading.default_as_of(self.d)))
 
     def test_trust_check_follows_phase_and_requires_new_memo_after_enactment(self):
         node = self.s.select_one('[data-check="trust-status"]').get_text()
-        self.assertIn("成立していません", node)
+        self.assertIn("成立しています", node)
+        self.assertIn("賛成126・反対117", node)
         d = copy.deepcopy(self.d)
-        d["ocfg"]["law"]["enacted_on"] = "2026-11-20"
-        d["ocfg"]["checked_on"] = "2026-11-20"
+        check = d["cfg"]["issues"]["consumption-tax-cut-political-trust"]["memo_checks"][0]
+        check["memo_section"] = "2026-12-12：政府法案の審議経過の再確認"
         with self.assertRaises(SystemExit):  # 成立を確かめた一次資料メモの節を指していない
             self.reading.check_all(d)
 
@@ -884,28 +886,30 @@ class RedesignCandidateTests(unittest.TestCase):
         成立を確かめないまま引下げ開始日を過ぎた基準日（overdue）でも止まらない（docs には入れない。隔離した root で作る）。"""
         with tempfile.TemporaryDirectory() as temp:
             root = make_root(temp)
+            path = root / "configs/consumption-tax-cut-opening.json"
+            cfg = json.loads(path.read_text(encoding="utf-8"))
+            cfg["law"]["enacted_on"] = None
+            path.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
             redesign.build(root / layout.PAGE, root / "overdue", "release", root=root, as_of="2027-05-01")
             page = soup_of((root / "overdue" / redesign.PAGE).read_text(encoding="utf-8"))
             self.assertEqual(page.select_one("section.cto")["data-phase"], "overdue")
-            path = root / "configs/consumption-tax-cut-opening.json"
-            cfg = json.loads(path.read_text(encoding="utf-8"))
-            cfg["law"].update({"enacted_on": "2026-12-12", "promulgated_on": "2026-12-13"})
-            cfg["checked_on"] = "2026-12-12"
+            cfg["law"].update({"enacted_on": "2026-12-14", "promulgated_on": "2026-12-15"})
+            cfg["checked_on"] = "2026-12-15"
             path.write_text(json.dumps(cfg, ensure_ascii=False), encoding="utf-8")
             memo = root / "quality/research/consumption-tax-cut-primary-sources.md"
-            memo.write_text(memo.read_text(encoding="utf-8") + "\n### 資料Z（成立の確認・試験用）【2026-12-12追記】\n- 確認日: 2026-12-12\n",
+            memo.write_text(memo.read_text(encoding="utf-8") + "\n### 資料Z（成立の確認・試験用）【2026-12-15追記】\n- 確認日: 2026-12-15\n",
                             encoding="utf-8")
             rpath = root / "configs/consumption-tax-cut-reading.json"
             rcfg = json.loads(rpath.read_text(encoding="utf-8"))
             rcfg["issues"]["consumption-tax-cut-political-trust"]["memo_checks"][0]["memo_section"] = "資料Z（成立の確認・試験用）"
             rpath.write_text(json.dumps(rcfg, ensure_ascii=False), encoding="utf-8")
             texts = {}
-            for when, phase in (("2026-12-13", "enacted"), ("2027-05-01", "in_effect"), ("2029-04-02", "ended")):
+            for when, phase in (("2026-12-15", "enacted"), ("2027-05-01", "in_effect"), ("2029-04-02", "ended")):
                 redesign.build(root / layout.PAGE, root / phase, "release", root=root, as_of=when)
                 page = soup_of((root / phase / redesign.PAGE).read_text(encoding="utf-8"))
                 self.assertEqual(page.select_one("section.cto")["data-phase"], phase)
                 texts[phase] = page.select_one('[data-check="trust-status"]').get_text()
-            self.assertIn("2026年12月12日に成立", texts["enacted"])
+            self.assertIn("2026年12月14日に賛成126・反対117", texts["enacted"])
             self.assertIn("まで続きます", texts["in_effect"])
             self.assertIn("終わりました", texts["ended"])
 
