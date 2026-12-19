@@ -20,6 +20,9 @@ class ThemeTypographyTests(unittest.TestCase):
                     self.assertIn('class="issue-heading"',source)
                     continue
                 self.assertIn('site-tokens.css?v=3', source)
+                if 'name="elderly-type"' in source:  # 型のCSS（site-type.css）だけで組んだページ
+                    self.assertIn('site-type.css', source)
+                    continue
                 self.assertIn('topic-modern.css?v=32', source)
 
     def test_shared_css_keeps_editorial_and_control_roles_separate(self):

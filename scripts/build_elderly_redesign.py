@@ -50,6 +50,9 @@ PUBLIC = "docs/data/themes/elderly-license-revocation.json"
 ASSETS = Path("scripts/elderly_redesign")
 MARKER = 'name="elderly-layout"'
 LAYOUT_VERSION = "redesign-v1"
+# True の間は、できた新デザインのページを型（docs/site-type.css）の並びに組み直して出力する（scripts/elderly_type_page.py）。
+# 新デザインの部品（読書面・背景・潮目・投票）そのものの検査は、False にして組み直す前のページに掛ける。
+TYPE_LAYOUT = True
 VOTE_TOPIC = "elderly-license-revocation-issue-stance-v1"
 VOTE_STORAGE_KEY = "sns_vote_elderly_license_revocation_2step"
 VOTE_CHOICE = "choiceIdx:selIssue*STANCES.length+stanceIdx"
@@ -588,6 +591,12 @@ def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path
     except ImportError:
         from first_view import apply as add_first_view  # type: ignore[no-redef]
     page = add_first_view(page, "elderly-license-revocation", root)  # 最初の1画面（configs/first-view.json）
+    try:
+        from .elderly_type_page import render as to_type_page
+    except ImportError:
+        from elderly_type_page import render as to_type_page  # type: ignore[no-redef]
+    if TYPE_LAYOUT:
+        page = to_type_page(page, root, mode)  # 型（docs/site-type.css）の並びに組み直す
     temporary.write_text(page, encoding="utf-8")
     temporary.replace(target)
     manifest = {
