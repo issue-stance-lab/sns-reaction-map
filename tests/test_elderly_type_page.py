@@ -28,17 +28,19 @@ TOPIC = "elderly-license-revocation"
 SECTIONS = ["first-view", "split", "vote", "top-reasons", "system", "elderly-license-revocation-reading", "check", "trend", "method", "next"]
 
 
-def same_markup(x: str) -> str:
-    """bs4 の版で、空要素の閉じ方（<link .../> と <link ...>）だけが違う。中身の比較では揃える。"""
-    return re.sub(r"\s*/>", ">", x)
-
-
 class TypePageTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.html = PAGE.read_text(encoding="utf-8")
         cls.s = BeautifulSoup(cls.html, "html.parser")
         cls.src = BeautifulSoup(SOURCE.read_text(encoding="utf-8"), "html.parser")
+
+    def test_head_tags_are_closed_so_every_bs4_reads_the_same(self):
+        # <link> を閉じないまま bs4 に通すと、版（4.14 と 4.15）で出力が変わり、公開ページと生成結果が食い違う（2026-12-19 に CI で発生）
+        head = self.html[: self.html.index("</head>")]
+        outside = re.sub(r"<(script|style)\b.*?</\1>", "", head, flags=re.S)
+        self.assertEqual(re.findall(r"<(?:link|meta)\b[^>]*[^/]>", outside), [])
+        self.assertNotIn("</link>", self.html)
 
     def test_marked_as_type_page_and_keeps_layout_marker(self):
         self.assertIn('name="elderly-type"', self.html)
@@ -191,7 +193,7 @@ class TypePageTests(unittest.TestCase):
             redesign.build(layout.source_for_refresh(ROOT), out / "b", "release", as_of=PUBLIC["updated_on"])
             a = (out / "a" / redesign.PAGE).read_text(encoding="utf-8")
             self.assertEqual(a, (out / "b" / redesign.PAGE).read_text(encoding="utf-8"))
-            self.assertEqual(same_markup(a), same_markup(self.html))
+            self.assertEqual(a, self.html)
 
     def test_conclusion_comes_from_config_and_stops_when_its_basis_changes(self):
         from scripts import elderly_type_page, first_view
@@ -204,7 +206,7 @@ class TypePageTests(unittest.TestCase):
             finally:
                 redesign.TYPE_LAYOUT = True
             intermediate = (Path(temp) / redesign.PAGE).read_text(encoding="utf-8")
-        self.assertEqual(same_markup(elderly_type_page.render(intermediate, ROOT, "release")), same_markup(self.html))
+        self.assertEqual(elderly_type_page.render(intermediate, ROOT, "release"), self.html)
         with mock.patch.object(first_view, "fact_mismatches", return_value=["70歳の節目が変わりました"]):
             with self.assertRaisesRegex(ValueError, "結論の根拠"):
                 elderly_type_page.render(intermediate, ROOT, "release")
