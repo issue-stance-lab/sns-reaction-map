@@ -22,6 +22,7 @@ from bs4 import BeautifulSoup, Comment
 
 TOPIC = "elderly-license-revocation"
 PAGE_NAME = "elderly-license-revocation-reaction-map.html"
+OPENING = "configs/elderly-license-revocation-opening.json"
 CSS_VERSION = "1"
 ST = ["義務化賛成", "条件付き賛成", "義務化反対", "中立・情報"]
 SHORT = ["賛成", "条件付き", "反対", "中立・情報"]
@@ -30,10 +31,9 @@ ROWNAME = {"safety": "事故防止", "mobility-rights": "地方の足", "assessm
            "alternative-transport": "代替交通", "voluntary-return": "返納支援", "other": "その他"}
 IMG = {"safety": "gizuka-v2", "mobility-rights": "chiho-v2", "assessment": "tekisei-v2",
        "alternative-transport": "infra-v2", "voluntary-return": "jishu-v2", "other": "sonota-v2"}
-# 次の疑問に出す関連テーマ（実在する公開ページだけ。noindex・移転ページは作成時に止める）
+# 次の疑問に出す関連テーマ（実在する公開ページだけ。noindex・移転ページは作成時に止める）。記事は入力のページの「記事で詳しく読む」から読む
 RELATED = ["bike-blue-ticket-reaction-map.html", "bukatsu-chiiki-reaction-map.html",
            "constitutional-amendment-reaction-map.html"]
-ARTICLES = ["articles/elderly-license-mandate.html", "articles/elderly-license-refuse.html"]
 # 旧アンカーの行き先のうち、型の並びで置き場所が変わったもの
 ALIAS_REMAP = {"elderly-open": "first-view", "elo-count": "split"}
 ALIAS_ADD = {"bg-faq": "elo-faq", "findings": "check", "theme-articles": "next", "detail-data": "method",
@@ -133,10 +133,17 @@ def planet_css(root: Path) -> str:
 # ---------------- 本体 ----------------
 def render(page: str, root: Path, mode: str = "release") -> str:
     root = Path(root)
-    s = BeautifulSoup(page, "html.parser")
-    for x in s(["style", "svg"]):  # 数字と文を読むためのコピー。山なみは別に元のまま持つ
-        pass
-    work = BeautifulSoup(page, "html.parser")
+    try:
+        from .first_view import fact_mismatches
+    except ImportError:
+        from first_view import fact_mismatches  # type: ignore[no-redef]
+    fv_cfg = json.loads((root / "configs" / "first-view.json").read_text(encoding="utf-8"))["themes"][TOPIC]
+    stale = fact_mismatches(root, fv_cfg)  # 結論の根拠（70歳・75歳の節目）が変わっていたら、古い結論を出さずに止める
+    if stale:
+        raise ValueError("型のページ: 結論の根拠にした設定が変わりました。冒頭の結論を確かめ直してください: " + " / ".join(stale))
+    checked_on = json.loads((root / OPENING).read_text(encoding="utf-8"))["checked_on"]  # 制度を一次資料で確かめた日（設定の1か所）
+    jchecked = "{}年{}月{}日".format(*[int(x) for x in checked_on.split("-")])
+    work = BeautifulSoup(page, "html.parser")  # 数字と文を読むためのコピー（山なみは別に元のまま持つ）
     for x in work(["script", "style", "svg"]):
         x.decompose()
 
@@ -262,7 +269,7 @@ def render(page: str, root: Path, mode: str = "release") -> str:
     extra = fix(one(bg, "#bg-faq .fb-body"))
 
     system = ('<section class="sec" id="system"><h2><small>制度の詳しい説明</small>年齢で何が変わる？返納するとどうなる？</h2>'
-              f'<p class="note">制度の内容は{jdate}に確認しました。</p><div id="elo-ages">{flow_html}<p class="note">{E(flow_note)}</p></div>'
+              f'<p class="note">制度の内容は{jchecked}に確認しました。</p><div id="elo-ages">{flow_html}<p class="note">{E(flow_note)}</p></div>'
               f'<div class="cards c2"><div class="card">{inner(family)}</div><div class="card">{inner(after)}</div></div>')
     system += fold("elo-steps", "返納したあとの流れ", "申請、運転経歴証明書、支援の確認", "".join(str(c) for c in st_box.children))
     system += "".join(bg_fold(r) for r in ["bg-renewal", "bg-options", "bg-family", "bg-why", "bg-stats", "bg-timeline"])
@@ -345,23 +352,6 @@ def render(page: str, root: Path, mode: str = "release") -> str:
                 out.append(d)
         return out
 
-    def evid(d):
-        d = fix(d)
-        summ = d.find("summary").extract()
-        for x in d.select("details"):
-            x["class"] = ["src-d"]
-        for u in d.select("ul"):
-            u["class"] = ["plainlist"]
-        verdict = d.select_one(".fr-verdict")
-        head = T(summ.select_one(".fr-sum-text")) if summ.select_one(".fr-sum-text") else T(summ)
-        badge = ""
-        if verdict is None:
-            parts = [t for t in summ.stripped_strings]
-        else:
-            badge = T(verdict)
-        b = f'<span class="badge">{E(badge)}</span> ' if badge else ""
-        return fold("", b + E(head), "", "".join(str(c) for c in d.children))
-
     claims = collect(".fr-evidence details.fr-claim")
     checks = collect("details.fr-check")
     sunk = collect("details.fr-sunk-item")
@@ -388,7 +378,10 @@ def render(page: str, root: Path, mode: str = "release") -> str:
         if a["href"] not in seen:
             seen.add(a["href"])
             srcs.append((T(a), a["href"]))
-    confirm = T(elo.find(lambda t: t.name == "p" and "条文と警察庁の案内で確かめました" in t.get_text()))
+    confirm_p = elo.find(lambda t: t.name == "p" and "条文と警察庁の案内で確かめました" in t.get_text())
+    if confirm_p is None:
+        raise ValueError("型のページ: 「条文と警察庁の案内で確かめました」の注記が見つかりません（冒頭の文が変わりました）")
+    confirm = T(confirm_p)
     unver = fix(one(bg, "#bg-unverified .fb-body"))
     check = (f'<section class="sec" id="check"><h2><small>資料との照合</small>投稿の主張は、公的な資料と合っている？</h2>'
              f'<p class="lead">主張{len(claims)}件を確かめました。見出しの印が判定です。</p>'
@@ -431,6 +424,8 @@ def render(page: str, root: Path, mode: str = "release") -> str:
                        f'<td class="r">{c:.1f}%<small>{b}件</small></td></tr>' for l, p, a, c, b in rows)
 
     tide_note = T(one(work, ".tide-widget-note"))
+    if d_prev + "と" not in tide_note:
+        raise ValueError("型のページ: 潮目の注記の書き方が変わりました（前回の日付で始まる文が見つかりません）")
     tide_note = tide_note[tide_note.index(d_prev + "と"):]
     trend = (f'<section class="sec tide-card" id="trend"><h2><small>推移</small>前の収集の回から、どう動いた？</h2>'
              f'<p class="qline">{E(T(one(work, "[data-tide-headline]")))}</p>'
@@ -449,7 +444,10 @@ def render(page: str, root: Path, mode: str = "release") -> str:
             li.decompose()
     kd = fix(one(work, "#detail-data").select("details")[-1])
     kd_sum = kd.find("summary").extract()
-    next_note = T(elo.find(lambda t: t.name == "p" and "次回の収集予定" in t.get_text()))
+    next_p = elo.find(lambda t: t.name == "p" and "次回の収集予定" in t.get_text())
+    if next_p is None:
+        raise ValueError("型のページ: 「次回の収集予定」の文が見つかりません（冒頭の文が変わりました）")
+    next_note = T(next_p)
     method = ('<section class="sec" id="method"><h2><small>調査方法</small>どう集めて、どう分けた？</h2>'
               f'<p class="lead">Yahoo!リアルタイム検索で集めたXの公開投稿{collected:,}件をAIで分類し、意見と判定した{opinions:,}件を数えています。</p>'
               + "<!-- ARTICLE_TRUST_START -->" + fold("cap-method", "このページの作り方", "収集方法、AIを使った工程、データの読み方", str(trust)) + "<!-- ARTICLE_TRUST_END -->"
@@ -477,9 +475,19 @@ def render(page: str, root: Path, mode: str = "release") -> str:
         nexts += (f'<a class="card related-card" href="{page_rel}"><span class="kicker">{E(T(entry.select_one(".category")))}</span>'
                   f'<h3>{E(T(entry.select_one("h3")))}</h3></a>')
     arts = ""
-    for page_rel in ARTICLES:
-        d = indexable(page_rel)
+    article_shown = 0
+    article_links = [a["href"] for a in work.select("#theme-articles a[data-article-entry]") if a["href"] != "articles/index.html"]
+    if not article_links:
+        raise ValueError("型のページ: 入力のページに記事への入口（#theme-articles）がありません")
+    for page_rel in article_links:
+        try:
+            d = indexable(page_rel)
+        except ValueError:
+            continue  # 検索に載せない記事（noindex）や移転ページは、入口に出さない
+        article_shown += 1
         arts += f'<a class="card" data-article-entry="theme" href="{page_rel}"><span class="kicker">このテーマの記事</span><h3>{E(T(d.select_one("h1")))}</h3></a>'
+    if not article_shown:
+        raise ValueError("型のページ: 検索に載る記事への入口が1つもありません")
     n_entries = len(idx.select('#entries a[href$="reaction-map.html"]'))
     nxt = ('<section class="sec" id="next"><h2><small>次の疑問</small>次は、何を確かめますか？</h2>'
            f'<div class="cards c2">{arts}</div><p class="note"><a href="articles/index.html" data-article-entry="theme">記事の一覧へ →</a></p>'
@@ -491,7 +499,7 @@ def render(page: str, root: Path, mode: str = "release") -> str:
     first = (
         '<p class="crumb"><a href="./">トップ</a> › <a href="./#topics">交通・福祉</a> › 高齢者の運転免許返納</p>\n'
         '<section class="q" id="first-view"><h1>免許返納は<em>何歳から</em>、どう切り出すか<small>年齢の節目と返納後の手続き、SNSで分かれる意見</small></h1>'
-        '<p class="answer" id="elo-answer">全国一律の返納年齢はありません。切り出すときは、返納後の足を先に一緒に決めます。</p></section>\n'
+        f'<p class="answer" id="elo-answer">{E(fv_cfg["status"]["text"])}。切り出すときは、返納後の足を先に一緒に決めます。</p></section>\n'
         '<div class="fold1">\n'
         f'<section class="sec split" id="split" aria-labelledby="h-split"><h2 id="h-split"><small>SNSの分かれ方（世論調査ではありません）</small>論点を変えると、多い立場が入れ替わる</h2>'
         f'<p class="note">当サイトが集めたXの投稿のうち意見{opinions:,}件（{jstart}〜{jend_md}）。帯の文字は行で最多の立場。</p>'
@@ -516,10 +524,10 @@ def render(page: str, root: Path, mode: str = "release") -> str:
                f'<p class="note">{E(pair_note)}</p></section>\n')
     main_inner = first + rail + '<div class="col">\n' + counts_fold + reasons + system + reading + check + trend + method + nxt + "</div>\n"
 
-    return _assemble(page, main_inner, root, mode)
+    return _assemble(page, main_inner, root)
 
 
-def _assemble(page: str, main_inner: str, root: Path, mode: str) -> str:
+def _assemble(page: str, main_inner: str, root: Path) -> str:
     src = BeautifulSoup(page, "html.parser")
     head_m = re.search(r"<head>(.*?)</head>", page, re.S)
     if not head_m:

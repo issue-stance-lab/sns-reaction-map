@@ -870,6 +870,7 @@ class LayoutTests(unittest.TestCase):
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / rel, root / rel)
         shutil.copytree(ROOT / "docs/images/topics/elderly-license-revocation", root / "docs/images/topics/elderly-license-revocation")
+        shutil.copytree(ROOT / "content/articles", root / "content/articles")  # 「記事で詳しく読む」の入口の元
         return root
 
     def test_disabled_has_no_effect(self):

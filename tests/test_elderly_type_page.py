@@ -13,6 +13,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from unittest import mock
+
 from bs4 import BeautifulSoup
 
 from scripts import build_elderly_redesign as redesign
@@ -185,6 +187,22 @@ class TypePageTests(unittest.TestCase):
             a = (out / "a" / redesign.PAGE).read_text(encoding="utf-8")
             self.assertEqual(a, (out / "b" / redesign.PAGE).read_text(encoding="utf-8"))
             self.assertEqual(a, self.html)
+
+    def test_conclusion_comes_from_config_and_stops_when_its_basis_changes(self):
+        from scripts import elderly_type_page, first_view
+        config = json.loads((ROOT / "configs/first-view.json").read_text(encoding="utf-8"))["themes"][TOPIC]
+        self.assertIn(config["status"]["text"], self.s.select_one("#elo-answer").get_text())
+        with tempfile.TemporaryDirectory() as temp:
+            redesign.TYPE_LAYOUT = False
+            try:
+                redesign.build(layout.source_for_refresh(ROOT), Path(temp), "release", as_of=PUBLIC["updated_on"])
+            finally:
+                redesign.TYPE_LAYOUT = True
+            intermediate = (Path(temp) / redesign.PAGE).read_text(encoding="utf-8")
+        self.assertEqual(elderly_type_page.render(intermediate, ROOT, "release"), self.html)
+        with mock.patch.object(first_view, "fact_mismatches", return_value=["70歳の節目が変わりました"]):
+            with self.assertRaisesRegex(ValueError, "結論の根拠"):
+                elderly_type_page.render(intermediate, ROOT, "release")
 
     def test_preview_has_noindex_and_no_ads(self):
         with tempfile.TemporaryDirectory() as temp:
