@@ -197,7 +197,7 @@ def render(page: str, root: Path, mode: str = "release") -> str:
     # --- 投票
     vote = one(fv, ".fv-vote")
     topic1 = vote["data-fv-topic"]
-    choices = [(b["data-fv-choice"], b["data-fv-against"], "<br>".join(E(x) for x in b.stripped_strings))
+    choices = [(b["data-fv-choice"], b["data-fv-against"], "<br/>".join(E(x) for x in b.stripped_strings))
                for b in vote.select("button")]
     vote2 = one(work, "#vote-section")
     topic2 = vote2["data-vote-topic"]
@@ -288,7 +288,7 @@ def render(page: str, root: Path, mode: str = "release") -> str:
             raise ValueError("型のページ: 論点の図解がありません " + fn)
         path = f"images/topics/{TOPIC}/{fn}"
         body = (f'<a href="{path}" target="_blank" rel="noopener"><img class="info" src="{path}" alt="{E(i["key"])}の図解（AI生成）" '
-                f'loading="lazy" width="1902" height="827"></a><p class="note">図を押すと大きく開きます。</p>')
+                f'loading="lazy" width="1902" height="827"/></a><p class="note">図を押すと大きく開きます。</p>')
         body += f'<p>{E(T(p.select_one(".fr-desc")))}</p>'
         more = p.select_one(".fr-desc-more p")
         if more:
@@ -527,6 +527,15 @@ def render(page: str, root: Path, mode: str = "release") -> str:
     return _assemble(page, main_inner, root)
 
 
+def _close_void_tags(head: str) -> str:
+    """head の <link ...> と <meta ...> を <link .../> の形にそろえる（script・style の中は触らない）。
+
+    閉じ方が無いと、bs4 の版（4.14 と 4.15）で後ろの内容を <link> の子として読むか読まないかが変わり、同じ入力から違うHTMLができる。
+    """
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", head, flags=re.S)
+    return "".join(p if p.startswith(("<script", "<style")) else re.sub(r"<(link|meta)\b([^>]*?)(?<!/)>", r"<\1\2/>", p) for p in parts)
+
+
 def _assemble(page: str, main_inner: str, root: Path) -> str:
     src = BeautifulSoup(page, "html.parser")
     head_m = re.search(r"<head>(.*?)</head>", page, re.S)
@@ -542,8 +551,9 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
                   f'<link rel="stylesheet" href="elderly-type.css?v={CSS_VERSION}">\n<style id="legacy-planet-css">{planet_css(root)}</style>', head, count=1)
     if "site-type.css" not in head:
         raise ValueError("型のページ: site-header-footer.css の読み込みが見つかりません")
-    head = head.replace('<meta name="elderly-layout" content="redesign-v1">',
-                        '<meta name="elderly-layout" content="redesign-v1">\n<meta name="elderly-type" content="type-v1">')
+    head = _close_void_tags(head)
+    head = head.replace('<meta name="elderly-layout" content="redesign-v1"/>',
+                        '<meta name="elderly-layout" content="redesign-v1"/>\n<meta name="elderly-type" content="type-v1"/>')
     header = str(one(src, "body > header"))
     footer = str(one(src, "body > footer"))
 
