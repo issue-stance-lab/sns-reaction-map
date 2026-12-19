@@ -298,8 +298,13 @@ def head_block(page: str) -> str:
     return HEAD_START + "\n" + "\n".join(tags) + "\n" + HEAD_END + "\n"
 
 
+TYPE_MARKER = 'name="elderly-type"'
+
+
 def apply(page: str, theme: str, root: Path = ROOT) -> str:
     """テーマページの本文の先頭に最初の1画面を入れる。何度掛けても同じ結果。"""
+    if TYPE_MARKER in page:  # 型（site-type.css）の並びに組み直したページは、型の側が最初の1画面を持つ
+        return page
     page = HEAD_RE.sub("", BLOCK_RE.sub("", page))
     crumb = CRUMB_RE.search(page)
     if crumb:

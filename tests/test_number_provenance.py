@@ -149,6 +149,10 @@ class ElderlyObservationProvenanceTest(unittest.TestCase):
         self.duty = counts["義務化・事故防止"]
         self.page = self.html_path.read_text(encoding="utf-8")
         self.sentence = f"投稿は{self.local:,}件で、義務化・事故防止（{self.duty:,}件）"
+        if 'name="elderly-type"' in self.page and self.sentence not in self.page:
+            # 型に組み直したページは、この論点比較の文を載せない（調査/2026-12-17_免許返納の見本/説明.md）。
+            # 検査が「論点名に添えた数字がその論点の件数か」を見張ることは、文を作って差し込んで確かめる
+            self.page = self.page.replace("</main>", f'<ul class="article-trust-observations"><li>「地方の足・移動権」を論点とする{self.sentence}に比べるとかなり少数でした。</li></ul></main>', 1)
         self.assertIn(self.sentence, self.page, "公開ページに論点比較の文が無い（テストの前提が崩れた）")
 
     def _problems(self, sentence: str) -> list[str]:

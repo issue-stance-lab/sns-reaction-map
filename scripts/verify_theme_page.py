@@ -360,7 +360,18 @@ def verify_planet_breakdowns(theme: str, page: str, data: dict[str, Any]) -> tup
                 item["label"] for item in items
                 if f'{item["count"]}件</span>' not in page
             ] if not count_free else []
-            if redesign is not None and koshitsu_redesign:
+            if redesign is not None and koshitsu_redesign and theme == "elderly-license-revocation" and 'name="elderly-type"' in page:
+                # 型に組み直した高齢者のページ（scripts/elderly_type_page.py）：理由の行は details.rs、論点の件数は見出しの小さな字
+                panel = redesign.find(id="issue-" + issue_id)
+                mismatched = []
+                for item in items:
+                    node = panel.select_one(f'details.rs[data-reason="{item["id"]}"] summary b') if panel else None
+                    if node is None or node.get_text() != f'{int(item["count"]):,}件':
+                        mismatched.append(item["label"])
+                heading = panel.select_one("summary small") if panel else None
+                if heading is None or f"{int(total):,}件" not in heading.get_text():
+                    mismatched.append("論点の件数")
+            elif redesign is not None and koshitsu_redesign:
                 panel = redesign.find(id="issue-" + issue_id)
                 mismatched = []
                 excluded_ids = bukatsu_excluded.get(issue.get("label"), set())

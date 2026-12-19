@@ -186,6 +186,8 @@ class PublishedArticlesTest(unittest.TestCase):
         for name, articles in pages.items():
             text = (docs / name).read_text(encoding="utf-8")
             linked = [a["href"] for a in BeautifulSoup(text, "html.parser").select("a[data-article-entry][href]")]
+            if 'name="elderly-type"' in text:  # 型に組み直したページは、検索に載せない（noindex）記事を入口に張らない
+                articles = [a for a in articles if "noindex" not in (docs / a.url).read_text(encoding="utf-8")]
             expected = [a.url for a in articles] + ["articles/index.html"]
             self.assertEqual(linked, expected, name)
             self.assertIn('id="article-entry-tracking"', text, name)

@@ -550,6 +550,9 @@ class RedesignCandidateTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        # 新デザインの部品の検査なので、型に組み直す前のページに掛ける（型のページは tests/test_elderly_type_page.py）
+        cls._type_layout = redesign.TYPE_LAYOUT
+        redesign.TYPE_LAYOUT = False
         cls.tmp = tempfile.TemporaryDirectory()
         out = Path(cls.tmp.name)
         cls.source_path = layout.source_for_refresh(ROOT)
@@ -564,6 +567,7 @@ class RedesignCandidateTests(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
+        redesign.TYPE_LAYOUT = cls._type_layout
         cls.tmp.cleanup()
 
     def test_same_input_same_output(self):
@@ -859,6 +863,13 @@ class LayoutTests(unittest.TestCase):
             shutil.copy2(ROOT / name, root / name)
         (root / layout.PAGE).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(layout.source_for_refresh(ROOT), root / layout.PAGE)
+        # 型のページ（scripts/elderly_type_page.py）が読む、他ページの題名と論点の図解
+        for rel in ("docs/index.html", "docs/articles/elderly-license-refuse.html", "docs/articles/elderly-license-mandate.html",
+                    "docs/bike-blue-ticket-reaction-map.html", "docs/bukatsu-chiiki-reaction-map.html",
+                    "docs/constitutional-amendment-reaction-map.html"):
+            (root / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / rel, root / rel)
+        shutil.copytree(ROOT / "docs/images/topics/elderly-license-revocation", root / "docs/images/topics/elderly-license-revocation")
         return root
 
     def test_disabled_has_no_effect(self):

@@ -43,6 +43,8 @@ class FirstViewTests(unittest.TestCase):
     def test_order_and_wording(self):
         order = [".fv-q", "div.fv-ratio", ".fv-vote", ".fv-reasons"]
         for theme in THEMES:
+            if first_view.TYPE_MARKER in page(theme):
+                continue  # 型の並びに組み直したページは tests/test_elderly_type_page.py で見る
             fv = BeautifulSoup(page(theme), "html.parser").select_one("#first-view")
             html = str(fv)
             positions = [html.index(str(fv.select_one(sel))) for sel in order]

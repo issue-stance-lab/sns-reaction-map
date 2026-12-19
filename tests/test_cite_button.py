@@ -76,7 +76,7 @@ class CiteAnchorReceptorTests(unittest.TestCase):
                 if any(f'name="{n}-layout"' in text for n in ("koshitsu", "fukushuto", "ai-copyright", "constitutional", "bike", "elderly", "nickname", "henoko", "consumption-tax", "rental")) \
                         or '<meta name="bukatsu-layout" content="redesign-v2">' in text:  # 部活動の最新の型も同じ
                     # 皇室典範・副首都・生成AI・憲法改正論議の新デザインは論点の欄そのものが #issue-{id} を持つ（引用ボタンは移していない）
-                    has_landing_anchor = re.search(r'<section(?=[^>]*\bid="issue-)(?=[^>]*data-issue-panel)[^>]*>', text) is not None
+                    has_landing_anchor = re.search(r'<(?:section|details)(?=[^>]*\bid="issue-)(?=[^>]*data-issue-panel)[^>]*>', text) is not None
                 has_issue_cards = re.search(r'<article class="ic" id="issue-', text) is not None
                 self.assertTrue(
                     has_landing_anchor or has_issue_cards,

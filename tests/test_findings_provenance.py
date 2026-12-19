@@ -15,6 +15,8 @@ class FindingsProvenanceTest(unittest.TestCase):
 
     def test_published_sections_match_public_data(self):
         for theme in THEMES:
+            if 'name="elderly-type"' in self.page(theme):
+                continue  # 型に組み直した高齢者のページは「理由でどう変わる？」の節を載せない（調査/2026-12-17_免許返納の見本/説明.md）
             self.assertIn("#findings", verified_selectors(self.page(theme), ROOT, theme))
 
     def test_changed_number_is_rejected(self):
@@ -28,6 +30,8 @@ class FindingsProvenanceTest(unittest.TestCase):
     def test_findings_come_after_vote(self):
         for theme in THEMES:
             page = self.page(theme)
+            if 'name="elderly-type"' in page:
+                continue
             self.assertLess(page.index('id="vote-section"'), page.index('id="findings"'))
 
 
