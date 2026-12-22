@@ -160,8 +160,8 @@ def validate_article(
     # 部活動の初期型（redesign-v1）だけは共通CSSを読まず独自の .site-chrome を持つ。最新の型（redesign-v2）は他テーマと同じ
     if soup.select_one('meta[name="bukatsu-layout"]') and soup.select_one('meta[name="bukatsu-layout"]').get("content") != "redesign-v2":
         tokens=tuple(t for t in tokens if t!="topic-modern.css?v=")+(".site-chrome", ".issue-panel")
-    # 型（site-type.css）に組み直した高齢者のページは、topic-modern.css の代わりに型のCSSを読む（scripts/elderly_type_page.py）
-    if soup.select_one('meta[name="elderly-type"]'):
+    # 型（site-type.css）に組み直した高齢者のページは、topic-modern.css の代わりに型のCSSを読む（scripts/elderly_type_page.py・consumption_tax_type_page.py）
+    if soup.select_one('meta[name="elderly-type"]') or soup.select_one('meta[name="consumption-tax-type"]'):
         tokens=tuple("site-type.css" if t=="topic-modern.css?v=" else t for t in tokens)
     for token in tokens:
         if token not in source:

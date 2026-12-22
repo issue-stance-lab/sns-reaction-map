@@ -47,6 +47,10 @@ def check_theme(slug: str, root: Path = ROOT) -> list[str]:
     if not page_path.is_file():
         return [f"{slug}: ページがありません: {page_path}"]
     page_html = page_path.read_text(encoding="utf-8")
+    if 'name="consumption-tax-type"' in page_html:
+        # 型の並びに組み直した消費税のページは、推移を「前の回と今回の2本の帯＋15回分の表」で出し、単体画像の埋め込みは載せない
+        # （画像そのものは docs/images/trend/ に残る）。数字の照合は scripts/consumption_tax_type_provenance.py が表を数え直す
+        return []
     soup=BeautifulSoup(page_html,"html.parser")
     try:
         panels = page_panels(page_html)

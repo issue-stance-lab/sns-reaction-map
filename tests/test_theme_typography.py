@@ -20,7 +20,7 @@ class ThemeTypographyTests(unittest.TestCase):
                     self.assertIn('class="issue-heading"',source)
                     continue
                 self.assertIn('site-tokens.css?v=3', source)
-                if 'name="elderly-type"' in source:  # 型のCSS（site-type.css）だけで組んだページ
+                if 'name="elderly-type"' in source or 'name="consumption-tax-type"' in source:  # 型のCSS（site-type.css）だけで組んだページ
                     self.assertIn('site-type.css', source)
                     continue
                 self.assertIn('topic-modern.css?v=32', source)
