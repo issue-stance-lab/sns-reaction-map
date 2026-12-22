@@ -103,30 +103,35 @@ def fold(ident: str, title: str, sub: str, body: str, cls: str = "", attrs: str 
 
 
 def _stale_schedule(text: str, as_of: str) -> bool:
-    """「次の収集は○月○日」の日付が、このページの基準日（公開データの更新日・制度の確認日）以前なら、もう過ぎた予定。"""
+    """「次の収集は○月○日」の日付が、このページの基準日（公開データの更新日・制度の確認日）以前なら、もう過ぎた予定。
+    年は書かれていないので、基準日に一番近い年（前年・同年・翌年）で読む。"""
     m = re.search(r"(\d+)月(\d+)日", text)
     if not m:
         return False
     base = date.fromisoformat(as_of)
-    try:
-        d = date(base.year, int(m[1]), int(m[2]))
-    except ValueError:
+    cands = []
+    for year in (base.year - 1, base.year, base.year + 1):
+        try:
+            cands.append(date(year, int(m[1]), int(m[2])))
+        except ValueError:
+            continue
+    if not cands:
         return False
-    if d < base - timedelta(days=180):
-        d = date(base.year + 1, int(m[1]), int(m[2]))
-    return d <= base
+    return min(cands, key=lambda d: abs((d - base).days)) <= base
+
+
+SCHEDULE_SENTENCE = re.compile(r"。(?:次の(?:更新|収集|集計)[^。]*?\d+月\d+日[^。]*?)。")
 
 
 def drop_stale_schedule(text: str, as_of: str) -> str:
-    """過ぎた収集予定の文だけを外す（日付の入った約束を、過ぎたあとも載せ続けない）。予定が先の日付なら、そのまま残す。"""
-    def update_sentence(m):
-        return "。" if _stale_schedule(m.group(0), as_of) else m.group(0)
+    """過ぎた収集予定の文だけを外す（日付の入った約束を、過ぎたあとも載せ続けない）。予定が先の日付なら、そのまま残す。
+    「次の収集は…の予定です」は、集めていない事実が残るよう「（まだ集めていません）」に置き換える。"""
+    def replace(m):
+        if not _stale_schedule(m.group(0), as_of):
+            return m.group(0)
+        return "（まだ集めていません）。" if "収集" in m.group(0) else "。"
 
-    def collect_sentence(m):
-        return "（まだ集めていません）。" if _stale_schedule(m.group(0), as_of) else m.group(0)
-
-    text = re.sub(r"。次の更新予定は\d+月\d+日です。", update_sentence, text)
-    return re.sub(r"。次の収集は\d+月\d+日の予定です。", collect_sentence, text)
+    return SCHEDULE_SENTENCE.sub(replace, text)
 
 
 # ---------------- 山なみ用のCSS（旧ページの production.css から、山なみの部分だけを取り出す） ----------------
@@ -175,6 +180,7 @@ def render(page: str, root: Path, mode: str = "release", as_of: str | None = Non
         raise ValueError("型のページ: 結論の根拠にした設定が変わりました。冒頭の結論を確かめ直してください: " + " / ".join(stale))
     if as_of is None:
         as_of = json.loads((root / "docs" / "data" / "themes" / f"{TOPIC}.json").read_text(encoding="utf-8"))["updated_on"]
+    page = _close_void_tags_everywhere(page)  # 空要素の書き方を先にそろえ、bs4 の版で読み方が変わらないようにする
     work = BeautifulSoup(page, "html.parser")  # 数字と文を読むためのコピー（山なみは別に元のまま持つ）
     for x in work(["script", "style", "svg"]):
         x.decompose()
@@ -293,7 +299,8 @@ def render(page: str, root: Path, mode: str = "release", as_of: str | None = Non
     tbl = fix(one(calc, "table.cto-calc__table"))
     for td in tbl.select(".cto-down"):
         td["class"] = ["down"]
-    calc_html = (f'<h3>{E(T(one(calc, ".cto-calc__title")))}</h3><p class="note">{E(T(one(calc, ".cto-calc__intro")))}</p>'
+    calc_intro = re.sub(r"買い方を選ぶと、(.*?)が切り替わります。", r"買い方ごとの\1を、下の表に並べています。", T(one(calc, ".cto-calc__intro")))
+    calc_html = (f'<p class="note">{E(calc_intro)}</p>'
                  f'<div class="tablewrap">{tbl}</div>'
                  f'<p class="note">{E(T(one(calc, ".cto-calc__rate")))}{E(T(one(calc, ".cto-calc__caution")))}</p>')
 
@@ -577,11 +584,16 @@ def render(page: str, root: Path, mode: str = "release", as_of: str | None = Non
                   ("method", "調査方法"), ("next", "次の疑問")]
     rail = ('<nav class="rail" aria-label="このページを読む順"><ol>'
             + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in rail_items) + "</ol></nav>\n")
+    # 立場の判定のしかた（現行ページに7回出ていた同じ文）を、1か所だけ残す
+    stance_defs = list(dict.fromkeys(T(e) for e in work.select(".fr-stance .fr-fine") if T(e).startswith("立場の判定は")))
+    if len(stance_defs) != 1:
+        raise ValueError("型のページ: 立場の判定のしかたの説明が1種類に定まりません")
+    stance_def = stance_defs[0]
     counts_fold = fold("", "分かれ方の件数を表で見る", "7つの論点と全体の、立場ごとの件数と割合",
                        f'<p class="note">{E(cto_caption)}帯の文字は、その行で一番多い立場を指します。立場ごとの件数は、全体の行にあります。</p>'
                        '<div class="tablewrap"><table class="counts"><thead><tr><th>論点（分類名）</th>'
                        + "".join(f'<th class="r">{SHORT[k]}</th>' for k in range(4)) + f'<th class="r">計</th></tr></thead><tbody>{split_table}</tbody></table></div>'
-                       f'<p class="note">{E(cto_count_note)}</p>')
+                       f'<p class="note">{E(cto_count_note)}</p><p class="note">{E(stance_def)}</p>')
     reasons = (f'<section class="sec" id="top-reasons"><h2><small>両側の一番多い理由</small>下げて暮らしは楽になる？</h2><div class="pair">{pair}</div>'
                f'<p class="note">{E(pair_note)}</p></section>\n')
     main_inner = first + rail + '<div class="col">\n' + counts_fold + reasons + system + reading + check + trend + method + nxt + "</div>\n"
@@ -599,7 +611,7 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
     head = re.sub(r'<link\b[^>]*href="topic-modern\.css[^"]*"[^>]*>\s*', "", head)
     head = re.sub(r'<link\b[^>]*href="first-view\.css[^"]*"[^>]*>\s*', "", head)
     head = re.sub(r"<style>(?:(?!</style>).){1000,}</style>\s*", "", head, flags=re.S)
-    head = re.sub(r'<link rel="stylesheet" href="site-header-footer\.css">',
+    head = re.sub(r'<link rel="stylesheet" href="site-header-footer\.css"\s*/?>',
                   f'<link rel="stylesheet" href="site-header-footer.css">\n<link rel="stylesheet" href="site-type.css?v={CSS_VERSION}">\n'
                   f'<link rel="stylesheet" href="consumption-tax-type.css?v={CSS_VERSION}">\n<style id="legacy-planet-css">{planet_css(root)}</style>', head, count=1)
     if "site-type.css" not in head:
@@ -640,8 +652,12 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
         "window.addEventListener('beforeprint',function(){var c=document.getElementById('bg-classroom');if(c)c.open=true;});"
         "var v2=document.getElementById('vote-section'),r=document.getElementById('vote-result');"
         "if(v2&&r&&getComputedStyle(r).display!=='none')v2.open=true;"
+        # 旧ページの「論点ボタン」を、プログラムが押す動き（ev.isTrusted が偽）だけ止める。人の操作は止めない
+        "document.addEventListener('click',function(ev){if(ev.isTrusted)return;var b=ev.target.closest&&ev.target.closest('#list button');"
+        "if(!b)return;ev.stopPropagation();ev.preventDefault();},true);"
         "function openHash(){var h=decodeURIComponent(location.hash.slice(1));var el=h&&document.getElementById(h);if(!el)return;"
-        "for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}}"
+        "for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}"
+        "requestAnimationFrame(function(){el.scrollIntoView();});}"
         "window.addEventListener('hashchange',openHash);openHash();})();")
 
     body = (f'<body class="consumption-tax-type">\n{header}\n<div class="st st-page">\n<main class="wrap wide" id="top">\n{main_inner}</main>\n</div>\n{footer}\n'
@@ -652,4 +668,18 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
     # X投稿は開いたときに読み込む（他テーマと同じ部品）
     from bukatsu_redesign.x_embeds import add_x_embeds  # noqa: PLC0415
 
-    return add_x_embeds(out)
+    return _close_void_tags_everywhere(add_x_embeds(out))
+
+
+VOID_TAGS = "area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr"
+
+
+def _close_void_tags_everywhere(page: str) -> str:
+    """本文を含めて、空要素を <br/> の形にそろえる（script・style の中は触らない）。
+
+    X埋め込みの組み込み（add_x_embeds）は bs4 で全体を出し直す。bs4 の版（4.14 と 4.15）で空要素の出し方が違い、
+    そのままだと手元で作った公開ページとCIで作った結果が食い違う（免許返納では head だけ直したが、こちらは本文の <br> もある）。
+    """
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", page, flags=re.S)
+    return "".join(p if p.startswith(("<script", "<style")) else
+                   re.sub(rf"<({VOID_TAGS})\b([^>]*?)(?<!/)>", r"<\1\2/>", re.sub(rf"</(?:{VOID_TAGS})>", "", p)) for p in parts)

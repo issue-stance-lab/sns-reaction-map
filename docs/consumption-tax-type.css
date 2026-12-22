@@ -61,7 +61,7 @@
 @media(min-width:1000px){
 .st .col,.st .q,.st .crumb{max-width:var(--maxw)}
 .st .q,.st .crumb,.st .fold1{max-width:1080px;margin-left:auto;margin-right:auto}
-.st .fold1{display:grid;grid-template-columns:1.2fr 1fr;gap:var(--s6);align-items:start}
+.st .fold1{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s6);align-items:start}
 .st .stack li{grid-template-columns:88px 1fr}
 .st .fold1 .stack .nm{font-size:var(--fs-s)}
 }

@@ -214,6 +214,36 @@ class TypePageTests(unittest.TestCase):
         self.assertEqual(type_page.drop_stale_schedule("12月3日以降の投稿。次の収集は1月6日の予定です。", "2026-12-15"),
                          "12月3日以降の投稿。次の収集は1月6日の予定です。")  # 年をまたぐ先の予定は残す
 
+    def test_schedule_year_is_read_nearest_to_the_base_date(self):
+        # 年は書かれていない。1月の基準日に前年12月の予定が出ても、翌年12月とは読まない
+        self.assertEqual(type_page.drop_stale_schedule("投稿。次の収集は12月9日の予定です。", "2027-01-05"),
+                         "投稿（まだ集めていません）。")
+        self.assertEqual(type_page.drop_stale_schedule("投稿。次の更新予定は12月9日です。", "2026-12-15"), "投稿。")
+        self.assertEqual(type_page.drop_stale_schedule("投稿。次の集計は12月9日に行う予定です。", "2026-12-15"), "投稿。")
+
+    def test_no_page_text_promises_a_date_that_has_passed(self):
+        import re
+        base = type_page.date.fromisoformat("2026-12-15")
+        for m in re.finditer(r"次の(?:更新|収集|集計)[^。]*?(\d+)月(\d+)日[^。]*。", self.s.get_text()):
+            d = type_page.date(base.year, int(m[1]), int(m[2]))
+            self.assertGreater(d, base, m[0])
+
+    def test_stance_definition_is_kept_once(self):
+        text = self.s.get_text()
+        self.assertEqual(text.count("立場の判定は投稿全体の論調によるもので"), 1)
+        self.assertIn("条件付き賛成・政府案に不満」は、減税に賛成しつつ", text)
+
+    def test_calculator_has_no_leftover_switch_wording(self):
+        text = self.s.find(id="cto-calc").get_text()
+        self.assertNotIn("切り替わります", text)
+        self.assertIn("買い方ごとの税抜1,000円の買い物の税込額を、下の表に並べています。", text)
+        self.assertEqual(len(self.s.find(id="cto-calc").select("h3")), 0)
+
+    def test_deep_link_to_issue_panel_is_not_swallowed(self):
+        # 旧ページの論点ボタンを動かす仕組みが、直リンクの行き先を奪わない（人の操作ではない押下だけ止める）
+        self.assertIn("ev.isTrusted", self.html)
+        self.assertIn("el.scrollIntoView()", self.html)
+
     def test_first_view_does_not_reapply_to_type_page(self):
         from scripts import first_view
         self.assertEqual(first_view.apply(self.html, TOPIC, ROOT), self.html)

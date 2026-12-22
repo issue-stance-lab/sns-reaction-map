@@ -551,6 +551,11 @@ def verify_page_count_spans(theme: str, page: str, planet_mode: bool = False) ->
     # 表の各行と件数を正典の数え直しと1つずつ照合する。更新で貼り直しが漏れても、そちらが止める。
     for block in re.finditer(r'<section class="trend-card".*?</section>', page, flags=re.DOTALL):
         exempt_ranges.append(block.span())
+    # 型に組み直した消費税のページ（scripts/consumption_tax_type_page.py）の推移の節。表・帯・件数の幅は、
+    # scripts/consumption_tax_type_provenance.py の private_verified_selectors が同じく正典から数え直す
+    if 'name="consumption-tax-type"' in page:
+        for block in re.finditer(r'<section class="sec" id="trend">.*?</section>', page, flags=re.DOTALL):
+            exempt_ranges.append(block.span())
 
     def _exempt(pos: int) -> bool:
         return any(start <= pos < end for start, end in exempt_ranges)
