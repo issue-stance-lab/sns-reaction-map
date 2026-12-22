@@ -360,11 +360,17 @@ def verify_planet_breakdowns(theme: str, page: str, data: dict[str, Any]) -> tup
                 item["label"] for item in items
                 if f'{item["count"]}件</span>' not in page
             ] if not count_free else []
-            if redesign is not None and koshitsu_redesign and theme == "elderly-license-revocation" and 'name="elderly-type"' in page:
-                # 型に組み直した高齢者のページ（scripts/elderly_type_page.py）：理由の行は details.rs、論点の件数は見出しの小さな字
+            if redesign is not None and koshitsu_redesign and ('name="elderly-type"' in page or 'name="consumption-tax-type"' in page):
+                # 型に組み直したページ（scripts/elderly_type_page.py・consumption_tax_type_page.py）：理由の行は details.rs、論点の件数は見出しの小さな字
                 panel = redesign.find(id="issue-" + issue_id)
                 mismatched = []
                 for item in items:
+                    if item["id"] == "__excluded__":
+                        # どの区分にも当てはまらないとして除いた明細（消費税減税）は、数え方の注記（data-excluded に件数）で確かめる
+                        node = panel.select_one("[data-excluded]") if panel else None
+                        if node is None or node.get("data-excluded") != str(int(item["count"])):
+                            mismatched.append(item["label"])
+                        continue
                     node = panel.select_one(f'details.rs[data-reason="{item["id"]}"] summary b') if panel else None
                     if node is None or node.get_text() != f'{int(item["count"]):,}件':
                         mismatched.append(item["label"])
@@ -545,6 +551,11 @@ def verify_page_count_spans(theme: str, page: str, planet_mode: bool = False) ->
     # 表の各行と件数を正典の数え直しと1つずつ照合する。更新で貼り直しが漏れても、そちらが止める。
     for block in re.finditer(r'<section class="trend-card".*?</section>', page, flags=re.DOTALL):
         exempt_ranges.append(block.span())
+    # 型に組み直した消費税のページ（scripts/consumption_tax_type_page.py）の推移の節。表・帯・件数の幅は、
+    # scripts/consumption_tax_type_provenance.py の private_verified_selectors が同じく正典から数え直す
+    if 'name="consumption-tax-type"' in page:
+        for block in re.finditer(r'<section class="sec" id="trend">.*?</section>', page, flags=re.DOTALL):
+            exempt_ranges.append(block.span())
 
     def _exempt(pos: int) -> bool:
         return any(start <= pos < end for start, end in exempt_ranges)

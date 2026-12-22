@@ -108,6 +108,13 @@ def reason_rows(root: Path, theme: str, page: str) -> list[dict]:
                           re.findall(r"([^、]+?) ([\d,]+)件", bar["aria-label"])}
             rows.append({"issue": issue, "code": article["data-reason"], "name": article.h5.get_text(strip=True),
                          "stances": counts})
+        # 型（site-type.css）の並びに組み直したページ：理由の行は details.rs、立場の内訳は「立場の内訳：減税推進533・反対・慎重9…」の文
+        for row in section.select("details.rs[data-reason]"):
+            note = row.select_one("p.note")
+            text = note.get_text(strip=True).replace("立場の内訳：", "", 1) if note else ""
+            counts = {name: int(n.replace(",", "")) for name, n in re.findall(r"(\D+?)([\d,]+)(?:・|$)", text)}
+            rows.append({"issue": issue, "code": row["data-reason"], "name": row.select_one("summary span").get_text(strip=True),
+                         "stances": counts})
     if not rows:
         raise SystemExit(f"最初の1画面（{theme}）: 読書面の理由区分が見つかりません")
     if any(r["stances"] for r in rows) or not table_path.exists():
@@ -298,12 +305,12 @@ def head_block(page: str) -> str:
     return HEAD_START + "\n" + "\n".join(tags) + "\n" + HEAD_END + "\n"
 
 
-TYPE_MARKER = 'name="elderly-type"'
+TYPE_MARKERS = ('name="elderly-type"', 'name="consumption-tax-type"')
 
 
 def apply(page: str, theme: str, root: Path = ROOT) -> str:
     """テーマページの本文の先頭に最初の1画面を入れる。何度掛けても同じ結果。"""
-    if TYPE_MARKER in page:  # 型（site-type.css）の並びに組み直したページは、型の側が最初の1画面を持つ
+    if any(m in page for m in TYPE_MARKERS):  # 型（site-type.css）の並びに組み直したページは、型の側が最初の1画面を持つ
         return page
     page = HEAD_RE.sub("", BLOCK_RE.sub("", page))
     crumb = CRUMB_RE.search(page)

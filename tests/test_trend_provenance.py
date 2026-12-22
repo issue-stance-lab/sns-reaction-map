@@ -27,10 +27,46 @@ from scripts import bukatsu_count_provenance as bukatsu_provenance  # noqa: E402
 from scripts.refresh_adapters import bukatsu as bukatsu_adapter  # noqa: E402
 from refresh_adapters import consumption_tax as adapter  # noqa: E402
 
-PAGE = ROOT / "docs/consumption-tax-cut-reaction-map.html"
+# 旧形式の推移の節（グラフ付き）を持つ元HTML。公開ページは型の並びに組み直してあり、その推移は TypePageTrendTest が数え直す
+PAGE = ROOT / "data/page-sources/consumption-tax-cut.html"
+PUBLISHED = ROOT / "docs/consumption-tax-cut-reaction-map.html"
 CANON = ROOT / "social-samples/consumption-tax-cut_hermes_arena_classified.json"
 NEW_DAY = (date.fromisoformat(max(r['fetched_at'][:10] for r in json.loads(CANON.read_text())
                                   if r.get('fetched_at'))) + timedelta(days=7)).isoformat() if CANON.exists() else "2026-11-20"
+
+
+class TypePageTrendTest(unittest.TestCase):
+    """公開ページ（型の並び）の推移の表・帯・出来事が、非公開正典の数え直しと一致すること。"""
+
+    def setUp(self) -> None:
+        self.source = PUBLISHED.read_text(encoding="utf-8")
+        self.assertIn('name="consumption-tax-type"', self.source)
+
+    def test_published_type_page_matches_recount(self) -> None:
+        result = provenance.private_verified_selectors(self.source, ROOT)
+        self.assertEqual(len([k for k in result if "panel-stance-row-" in k]), 15)
+        self.assertTrue(any("panel-issue-row-" in k for k in result))
+        self.assertTrue(any("panel-reason-row-" in k for k in result))
+        self.assertIn("#trend ul.stack.two", result)
+
+    def test_tampered_numbers_are_rejected(self) -> None:
+        for marker, needle in (('id="consumption-tax-cut-trend-panel-stance-row-2026-12-02"', "件</small>"),
+                               ('id="consumption-tax-cut-trend-panel-issue-row-2026-12-02"', "件）"),
+                               ('id="consumption-tax-cut-trend-panel-reason-row-0"', "件")):
+            i = self.source.index(marker)
+            j = self.source.index(needle, i)
+            broken = self.source[:j - 1] + ("9" if self.source[j - 1] != "9" else "8") + self.source[j:]
+            self.assertNotEqual(broken, self.source)
+            with self.assertRaises(ValueError, msg=marker):
+                provenance.private_verified_selectors(broken, ROOT)
+
+    def test_stale_bar_is_rejected(self) -> None:
+        i = self.source.index('<ul class="stack two">')
+        j = self.source.index("flex:", i) + len("flex:")
+        digit = self.source[j]
+        broken = self.source[:j] + ("9" if digit != "9" else "8") + self.source[j + 1:]
+        with self.assertRaises(ValueError):
+            provenance.private_verified_selectors(broken, ROOT)
 
 
 class TrendProvenanceTest(unittest.TestCase):
