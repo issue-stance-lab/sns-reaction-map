@@ -315,6 +315,8 @@ class TypePageTests(unittest.TestCase):
             self.assertEqual(a, (out / "b" / redesign.PAGE).read_text(encoding="utf-8"))
             self.assertEqual(a, self.html)
 
+    @unittest.skipUnless((ROOT / "social-samples/constitutional_amendment_hermes_arena_classified.json").exists(),
+                         "非公開の正典（social-samples）が無い環境（CI）では確かめられない")
     def test_rebuild_path_reproduces_the_published_page(self):
         # 新デザイン公開後に作り直す経路（constitutional_layout.rebuild）も、型の並びの同じページになる（説明文などが前の言い方に戻らない）
         self.assertFalse(layout.rebuild(ROOT, check=True))
