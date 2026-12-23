@@ -736,7 +736,11 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
         "function openHash(){var h=decodeURIComponent(location.hash.slice(1));var el=h&&document.getElementById(h);if(!el)return;"
         "for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}"
         "requestAnimationFrame(function(){el.scrollIntoView({block:'start',behavior:'instant'});});}"
-        "window.addEventListener('hashchange',openHash);openHash();})();")
+        "window.addEventListener('hashchange',openHash);"
+        # 山なみは読み込み時に自分で着地して、アドレスを素の論点IDに書き換える。#issue-… で開かれたときは、その書き換えを元に戻して欄を開く
+        "var first=location.hash;function restore(){var id=decodeURIComponent(first.slice(1));"
+        "if(/^#issue-/.test(first)&&location.hash!==first&&document.getElementById(id))history.replaceState(null,'',first);openHash();}"
+        "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore);else restore();})();")
 
     # 旧ページで共有された「素の論点ID」のアドレス（#constitutional-amendment-article9）は、山なみが読み込み時に自分で着地して
     # 画面を動かしてしまう。山なみより前に、読書面の場所のアドレス（#issue-…）へ書き換えておく（書き換えるだけで、移動はしない）
