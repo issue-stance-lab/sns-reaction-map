@@ -11,6 +11,10 @@ from scripts.constitutional_connected import planet_data
 
 
 def verified_selectors(source: str, root: Path) -> dict[str, str]:
+    if 'name="constitutional-type"' in source:
+        # 型の並びに組み直したページ（scripts/constitutional_type_page.py）は、欄ごとに数え直す
+        from scripts.constitutional_type_provenance import verified_selectors as type_page
+        return type_page(source, root)
     if 'name="constitutional-layout"' in source:
         # 新デザイン（scripts/constitutional_layout.py）の件数は、論点の欄ごとに数え直す
         from scripts.constitutional_redesign_provenance import verified_selectors as redesign
