@@ -29,7 +29,9 @@ except ImportError:
 
 TOPIC = "consumption-tax-cut"
 PAGE_NAME = "consumption-tax-cut-reaction-map.html"
-CSS_VERSION = "1"
+CSS_VERSION = "2"  # consumption-tax-type.css の版（変えたら上げる）
+SITE_TYPE_VERSION = "1"  # 共有の site-type.css の版（免許返納と同じ。このページの都合で上げない）
+MINORITY_CARD_VERSION = "1"  # consumption-tax-minority-card.js の版
 MARKER = 'name="consumption-tax-type"'
 ST = ["減税推進", "条件付き賛成・政府案に不満", "減税反対・慎重", "中立・情報"]
 SHORT = ["推進", "条件付き", "反対・慎重", "中立・情報"]
@@ -612,7 +614,7 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
     head = re.sub(r'<link\b[^>]*href="first-view\.css[^"]*"[^>]*>\s*', "", head)
     head = re.sub(r"<style>(?:(?!</style>).){1000,}</style>\s*", "", head, flags=re.S)
     head = re.sub(r'<link rel="stylesheet" href="site-header-footer\.css"\s*/?>',
-                  f'<link rel="stylesheet" href="site-header-footer.css">\n<link rel="stylesheet" href="site-type.css?v={CSS_VERSION}">\n'
+                  f'<link rel="stylesheet" href="site-header-footer.css">\n<link rel="stylesheet" href="site-type.css?v={SITE_TYPE_VERSION}">\n'
                   f'<link rel="stylesheet" href="consumption-tax-type.css?v={CSS_VERSION}">\n<style id="legacy-planet-css">{planet_css(root)}</style>', head, count=1)
     if "site-type.css" not in head:
         raise ValueError("型のページ: site-header-footer.css の読み込みが見つかりません")
@@ -662,7 +664,7 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
 
     body = (f'<body class="consumption-tax-type">\n{header}\n<div class="st st-page">\n<main class="wrap wide" id="top">\n{main_inner}</main>\n</div>\n{footer}\n'
             f'<script id="related-theme-tracking">{tracking}</script>\n<script>{reading_shim}</script>\n'
-            f"<script>{compare_js}</script>\n<script>{vote_js}</script>\n<script>{glue}</script>\n"
+            f"<script>{compare_js}</script>\n<script src=\"consumption-tax-minority-card.js?v={MINORITY_CARD_VERSION}\"></script>\n<script>{vote_js}</script>\n<script>{glue}</script>\n"
             f"<script>{alias}</script>\n<script src=\"share-x-btn.js\"></script>\n")
     out = f'<!doctype html>\n<html lang="ja" class="st-root">\n<head>{head}</head>\n{body}</body>\n</html>\n'
     # X投稿は開いたときに読み込む（他テーマと同じ部品）

@@ -147,3 +147,17 @@ body *{visibility:hidden}
 .classroom-section{position:absolute;left:0;top:0;width:100%;margin:0}
 .classroom-print-btn{display:none}
 }
+/* 投票後のカード「投稿で語られた割合」（consumption-tax-minority-card.js）。全論点で同じ色・同じ文型 */
+.st .mc{margin-top:var(--s3);border:1px solid var(--line);border-radius:var(--radius);padding:var(--s3);background:var(--card)}
+.st .mc:empty{display:none}
+.st .mc h3{font-size:var(--fs-m);margin:0 0 var(--s1)}
+.st .mc p{margin:var(--s1) 0;font-size:var(--fs-s);line-height:1.6}
+.st .mc .mc-rows{list-style:none;margin:var(--s2) 0;padding:0}
+.st .mc .mc-rows li{display:grid;grid-template-columns:9em 1fr 3.8em;align-items:center;gap:var(--s2);font-size:var(--fs-xs);padding:2px 0}
+.st .mc .mc-rows li span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.st .mc .mc-bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.st .mc .mc-bar i{display:block;height:100%;background:var(--mid)}
+.st .mc .mc-rows li.me{font-weight:800}
+.st .mc .mc-rows li.me .mc-bar i{background:var(--ink)}
+.st .mc .mc-note{font-size:var(--fs-xs);color:var(--sub)}
+@media(max-width:420px){.st .mc .mc-rows li{grid-template-columns:7em 1fr 3.6em}}
