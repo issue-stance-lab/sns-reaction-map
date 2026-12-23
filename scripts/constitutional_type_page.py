@@ -715,11 +715,9 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
             mapping.setdefault(old_id, new_id)
     for old_id, new_id in {**_old_id_targets({x["id"] for x in src.select("[id]")}, new_ids), **ALIAS_ADD}.items():
         mapping.setdefault(old_id, new_id)  # 型の並びで無くなった旧ページのアンカーの行き先
-    # 山なみは、論点を選ぶと表示のアドレスを「素の論点ID」（#constitutional-amendment-article9）に書き換える。旧ページで共有された
-    # アドレスにも、#issue-… と書いたアドレスを開いた直後の書き換えにも、同じ論点の欄を開いて行けるようにする
-    for new_id in sorted(new_ids):
-        if new_id.startswith("issue-"):
-            mapping.setdefault(new_id[len("issue-"):], new_id)
+    # 注意：「素の論点ID」（#constitutional-amendment-article9）を読み替え表に入れない。山なみは読み込み時に自分で着地して
+    # アドレスをその形に書き換える（何も指定していない通常の表示でも）。読み替え表に入れると、誰が開いても論点の欄まで画面が動いてしまう。
+    # 旧ページで共有された素のIDのアドレスは、下の legacy_hash（山なみより前に #issue-… へ書き換える）が受ける
     mapping = dict(sorted(mapping.items()))
     alias = alias.replace(m.group(1), json.dumps(mapping, ensure_ascii=False))
     reading_shim = (

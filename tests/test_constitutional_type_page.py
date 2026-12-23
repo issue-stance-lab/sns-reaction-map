@@ -172,10 +172,12 @@ class TypePageTests(unittest.TestCase):
             self.assertEqual(mapping.get(old_id), new_id, old_id)
 
     def test_bare_issue_id_urls_shared_from_the_old_page_still_open_the_panel(self):
-        # 山なみは論点を選ぶと、アドレスを #constitutional-amendment-article9 の形に書き換える。そのアドレスを開いても読書面へ行く
+        # 山なみは論点を選ぶと、アドレスを #constitutional-amendment-article9 の形に書き換える。そのアドレスを開いても読書面へ行く。
+        # ただし読み替え表（alias）に入れてはいけない：山なみは何も指定しない通常の表示でも自分で着地してアドレスをその形にするので、
+        # 入れると誰が開いても画面が論点の欄まで動いてしまう（2026-12-24 の実測で発覚）
         mapping = json.loads(re.search(r"const aliases=(\{.*?\}),prefixes=", self.html, re.S).group(1))
         for k in ISSUES:
-            self.assertEqual(mapping.get(f"constitutional-amendment-{k}"), f"issue-constitutional-amendment-{k}")
+            self.assertNotIn(f"constitutional-amendment-{k}", mapping)
         # 山なみより前に、アドレスを #issue-… へ書き換えておく（山なみの自動着地が画面を動かすのを避ける）
         self.assertLess(self.html.index("history.replaceState(null,'','#issue-'+h)"), self.html.index("window.PLANET_DATA="))
 
