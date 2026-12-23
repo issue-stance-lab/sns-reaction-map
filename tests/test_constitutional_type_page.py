@@ -315,6 +315,10 @@ class TypePageTests(unittest.TestCase):
             self.assertEqual(a, (out / "b" / redesign.PAGE).read_text(encoding="utf-8"))
             self.assertEqual(a, self.html)
 
+    def test_rebuild_path_reproduces_the_published_page(self):
+        # 新デザイン公開後に作り直す経路（constitutional_layout.rebuild）も、型の並びの同じページになる（説明文などが前の言い方に戻らない）
+        self.assertFalse(layout.rebuild(ROOT, check=True))
+
     def test_conclusion_stops_when_its_basis_changes(self):
         from scripts import first_view
         intermediate = self.intermediate()
