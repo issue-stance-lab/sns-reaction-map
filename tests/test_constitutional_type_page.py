@@ -243,6 +243,7 @@ class TypePageTests(unittest.TestCase):
         self.assertIn("scrollIntoView({block:'start',behavior:'instant'})", self.html)
         # 山なみが読み込み時に書き換えたアドレスを、#issue-… に戻す
         self.assertIn("history.replaceState(null,'',first)", self.html)
+        self.assertLess(self.html.index("const aliases="), self.html.index("var first=location.hash"))
 
     def test_first_view_does_not_reapply_to_type_page(self):
         from scripts import first_view

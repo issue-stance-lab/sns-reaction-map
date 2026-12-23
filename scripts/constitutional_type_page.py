@@ -736,10 +736,13 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
         "function openHash(){var h=decodeURIComponent(location.hash.slice(1));var el=h&&document.getElementById(h);if(!el)return;"
         "for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}"
         "requestAnimationFrame(function(){el.scrollIntoView({block:'start',behavior:'instant'});});}"
-        "window.addEventListener('hashchange',openHash);"
-        # 山なみは読み込み時に自分で着地して、アドレスを素の論点IDに書き換える。#issue-… で開かれたときは、その書き換えを元に戻して欄を開く
-        "var first=location.hash;function restore(){var id=decodeURIComponent(first.slice(1));"
-        "if(/^#issue-/.test(first)&&location.hash!==first&&document.getElementById(id))history.replaceState(null,'',first);openHash();}"
+        "window.addEventListener('hashchange',openHash);openHash();})();")
+    # 山なみは読み込み時に自分で着地して、アドレスを素の論点IDに書き換える。#issue-… で開かれたとき（旧アドレスの読み替え後も含む）は、
+    # その書き換えを元に戻して欄を開く。読み替えの script より後ろに置く（読み替え後のアドレスを控えるため）
+    restore = (
+        "(function(){var first=location.hash;function restore(){var id=decodeURIComponent(first.slice(1));"
+        "if(/^#issue-/.test(first)&&location.hash!==first&&document.getElementById(id)){history.replaceState(null,'',first);"
+        "window.dispatchEvent(new HashChangeEvent('hashchange'));}}"
         "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore);else restore();})();")
 
     # 旧ページで共有された「素の論点ID」のアドレス（#constitutional-amendment-article9）は、山なみが読み込み時に自分で着地して
@@ -750,7 +753,7 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
     body = (f'<body class="constitutional-type">\n<script>{legacy_hash}</script>\n{header}\n<div class="st st-page">\n<main class="wrap wide" id="top">\n{main_inner}</main>\n</div>\n{footer}\n'
             f'<script id="related-theme-tracking">{tracking}</script>\n<script>{reading_shim}</script>\n'
             f"<script>{vote_js}</script>\n<script>{_calc_script(guide_js)}</script>\n<script>{glue}</script>\n"
-            f"<script>{alias}</script>\n<script src=\"share-x-btn.js\"></script>\n")
+            f"<script>{alias}</script>\n<script>{restore}</script>\n<script src=\"share-x-btn.js\"></script>\n")
     out = f'<!doctype html>\n<html lang="ja" class="st-root">\n<head>{head}</head>\n{body}</body>\n</html>\n'
     # X投稿は開いたときに読み込む（他テーマと同じ部品）
     from bukatsu_redesign.x_embeds import add_x_embeds  # noqa: PLC0415
