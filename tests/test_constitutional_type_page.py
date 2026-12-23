@@ -346,6 +346,34 @@ class TypePageTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             prov.verified_selectors(broken, ROOT)
 
+    def test_provenance_checks_table_percentages_and_trend_tables(self):
+        from scripts import constitutional_type_provenance as prov
+        for old, new in (
+            ("<small>14.0%</small>", "<small>14.1%</small>"),   # 件数の表の割合
+            ("<small>28件</small>", "<small>29件</small>"),      # 推移の立場の表の件数
+            ("14.1%<small>28件</small>", "15.1%<small>28件</small>"),  # 推移の立場の表の割合
+            ("22.8%<small>45件</small>", "23.8%<small>45件</small>"),  # 推移の論点の表の割合
+        ):
+            self.assertIn(old, self.html, old)
+            with self.assertRaises(ValueError, msg=old):
+                prov.verified_selectors(self.html.replace(old, new, 1), ROOT)
+
+
+    def test_sentences_from_the_old_page_are_kept(self):
+        text = BeautifulSoup(self.html, "html.parser").get_text(" ", strip=True)
+        for sentence in (
+            "国民投票の日程も決まっていません。",
+            "手続き重視は、改正の中身より進め方を重く見る投稿です。",
+            "立場は投稿全体の向きで分けたもので、論点の中の細かな主張とは別です。",
+            "この論点では1件にしました。",
+            "1件は憲法ではなく皇室典範の改正への意見で、もう1件は特定の立場の人をまとめて批判する内容です。",
+        ):
+            self.assertIn(sentence, text)
+
+    def test_vote_redo_button_is_shown_after_voting(self):
+        css = (ROOT / "docs/constitutional-type.css").read_text(encoding="utf-8")
+        self.assertRegex(css, r"#vote-result \.vote-result-actions button\{display:inline-flex!important")
+
 
 if __name__ == "__main__":
     unittest.main()

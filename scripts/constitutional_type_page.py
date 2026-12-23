@@ -291,6 +291,11 @@ def render(page: str, root: Path, mode: str = "release", as_of: str | None = Non
     status_text = T(one(fv, ".fv-status")).replace(status_b, "", 1).strip()
     if "発議していません" not in status_text:
         raise ValueError("型のページ: 発議の状況の文が変わりました")
+    schedule = next((x + "。" for x in T(one(ca, ".ca-open__status span")).split("。") if "日程" in x), "")
+    if not schedule:
+        raise ValueError("型のページ: 国民投票の日程の文が見つかりません")
+    head, sep, tail = status_text.partition("（")
+    status_text = head.rstrip("。") + "。" + schedule + sep + tail
     desc = one(BeautifulSoup(page, "html.parser"), "meta[name=description]")["content"]
     answer = desc.split("。")[0] + "。"
     if not answer.startswith("憲法改正は、国会が衆参それぞれ総議員の3分の2以上"):
@@ -406,6 +411,11 @@ def render(page: str, root: Path, mode: str = "release", as_of: str | None = Non
                 raise ValueError("型のページ: 元投稿のリンクが足りません " + i["id"])
             ph = ('<p class="note">下の投稿は、実際のX投稿を編集部が要約したものです（原文ではありません）。'
                   '組み合わせは立場の割合を表しません。</p>')
+            lead = p.select_one(".fr-posts > .fr-lead")
+            if lead and "方針" in T(lead):  # 2件に満たない論点は、1件にした理由を元の文のまま残す
+                ph += f'<p class="note">{E(T(lead))}</p>'
+                for fine in p.select(".fr-posts > p.fr-fine"):
+                    ph += f'<p class="note">{E(T(fine))}</p>'
             for li in posts:
                 ps = li.select("p")
                 ph += (f'<article class="post"><p><b>{E(T(li.select_one(".fr-post-label")))}</b></p><p>{E(T(ps[1]))}</p>'
@@ -647,8 +657,12 @@ def render(page: str, root: Path, mode: str = "release", as_of: str | None = Non
     count_sub = T(one(ca, ".ca-count__sub"))
     count_cav = T(one(ca, ".ca-count__caveat"))
     count_extra = T(one(ca, ".ca-count__extra"))
+    stance_defs = {T(f) for f in work.select("details.fr-stance p.fr-fine")}
+    if len(stance_defs) != 1 or "手続き重視は" not in next(iter(stance_defs)):
+        raise ValueError("型のページ: 立場の説明の文が論点ごとに違う、または変わりました")
+    stance_def = next(iter(stance_defs))
     counts_fold = fold("", "分かれ方の件数を表で見る", "論点ごとと全体の、立場ごとの件数と割合",
-                       f'<p class="note">{E(count_sub)}。{E(count_cav)}{E(count_extra)}帯の文字は、その行で一番多い立場です。立場ごとの件数は、全体の行で読めます。</p>'
+                       f'<p class="note">{E(count_sub)}。{E(count_cav)}{E(count_extra)}帯の文字は、その行で一番多い立場です。{E(stance_def)}</p>'
                        '<div class="tablewrap"><table class="counts"><thead><tr><th>論点（分類名）</th>'
                        + "".join(f'<th class="r">{SHORT[k]}</th>' for k in range(4)) + f'<th class="r">計</th></tr></thead><tbody>{split_table}</tbody></table></div>')
     reasons = (f'<section class="sec" id="top-reasons"><h2><small>両側の一番多い理由</small>{E(pair_h)}</h2><div class="pair">{pair}</div>'

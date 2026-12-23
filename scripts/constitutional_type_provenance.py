@@ -93,14 +93,26 @@ def verified_selectors(source: str, root: Path) -> dict[str, str]:
     tbl = soup.select_one("div.col table.counts")
     _check(tbl is not None, "件数の表が無い")
     shown = {}
+    shown_pct = {}
     for tr in tbl.select("tbody tr"):
         cells = [td.get_text(" ", strip=True) for td in tr.select("td")]
         shown[tr.th.get_text(strip=True)] = [int(re.match(r"[\d,]+", c).group().replace(",", "")) for c in cells]
+        shown_pct[tr.th.get_text(strip=True)] = [
+            float(m.group(1)) if (m := re.search(r"([\d.]+)%", td.get_text(" ", strip=True))) else None for td in tr.select("td")
+        ]
     for iid, counts in by_issue.items():
         key = next((i["key"] for i in planet["issues"] if i["id"] == iid), None)
         _check(key in shown, f"表に {iid} の行が無い")
         _check(shown[key] == [counts[s] for s in ST_ORDER] + [counts_of[iid]], f"表の {iid} の行")
     _check(shown["全体"] == [totals[s] for s in ST_ORDER] + [opinions], "表の全体の行")
+    # 表の割合（各セルの小さい数字）は、その行の件数に対する割合を数え直す
+    pct_rows = {key: next(i["id"] for i in planet["issues"] if i["key"] == key) for key in shown if key != "全体"}
+    for key, cells in shown_pct.items():
+        total = opinions if key == "全体" else counts_of[pct_rows[key]]
+        counts = dict(totals) if key == "全体" else by_issue[pct_rows[key]]
+        for k, got in zip(ST_ORDER, cells[:4]):
+            want = counts.get(k, 0) * 100 / total
+            _check(got is not None and abs(got - want) <= 0.051, f"表の {key} の「{k}」の割合（期待 {want:.1f}%、ページ {got}%）")
     note = split[0].get_text(" ", strip=True).replace(" ", "")
     _check(f"意見{opinions:,}件" in note and f"収集{collected:,}件" in note, "分かれ方の母数の文")
     result["#split"] = f"{PUBLIC} / 論点×立場（立場の合計・論点の件数・帯・表を数え直した）"
@@ -249,5 +261,35 @@ def verified_selectors(source: str, root: Path) -> dict[str, str]:
         sizes.append(n)
     cap = tstance.select_one("caption").get_text()
     _check(f"前回{sizes[0]}件、今回{sizes[1]}件" in cap, "推移の表の件数が帯と合わない")
+    flexes = [[int(m) for m in re.findall(r"flex:(\d+) 1 0", str(li.select_one(".sbar")))] for li in bars]
+
+    def _cells(table):
+        out = {}
+        for tr in table.select("tbody tr"):
+            out[tr.th.get_text(strip=True)] = [
+                (float(re.search(r"([\d.]+)%", td.get_text(" ", strip=True)).group(1)), int(re.search(r"(\d+)件", td.get_text(" ", strip=True)).group(1)))
+                for td in tr.select("td")
+            ]
+        return out
+
+    stance_cells = _cells(tstance)
+    _check(len(stance_cells) == 4, "推移の立場の表の行が4つではない")
+    for col in (0, 1):
+        got = [v[col][1] for v in stance_cells.values()]
+        _check(got == flexes[col], f"推移の立場の表の件数が帯と合わない（{col + 1}回目）")
+        _check(sum(got) == sizes[col], f"推移の立場の表の合計が各回の意見数と合わない（{col + 1}回目）")
+        for name, v in stance_cells.items():
+            want = v[col][1] * 100 / sizes[col]
+            _check(abs(v[col][0] - want) <= 0.051, f"推移の立場の表の割合（{name}、期待 {want:.1f}%）")
+    issue_table = trend.select_one("#constitutional-amendment-trend-issue table, table:not(#constitutional-amendment-trend-stance)")
+    _check(issue_table is not None, "推移の論点の表が無い")
+    issue_cells = _cells(issue_table)
+    for col in (0, 1):
+        got = [v[col][1] for v in issue_cells.values()]
+        base = sum(got)
+        _check(base <= sizes[col], f"推移の論点の表の合計が各回の意見数を超えている（{col + 1}回目）")
+        for name, v in issue_cells.items():
+            want = v[col][1] * 100 / base
+            _check(abs(v[col][0] - want) <= 0.051, f"推移の論点の表の割合（{name}、期待 {want:.1f}%）")
     result["#trend"] = "ページ内の推移の帯・表の件数の整合（各回の意見数と立場の件数の合計）"
     return result
