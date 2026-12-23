@@ -305,7 +305,7 @@ def head_block(page: str) -> str:
     return HEAD_START + "\n" + "\n".join(tags) + "\n" + HEAD_END + "\n"
 
 
-TYPE_MARKERS = ('name="elderly-type"', 'name="consumption-tax-type"')
+TYPE_MARKERS = ('name="elderly-type"', 'name="consumption-tax-type"', 'name="constitutional-type"')
 
 
 def apply(page: str, theme: str, root: Path = ROOT) -> str:
