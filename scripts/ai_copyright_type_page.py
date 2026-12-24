@@ -606,7 +606,7 @@ def render(page: str, root: Path, mode: str = "release", as_of: str | None = Non
             + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in rail_items) + "</ol></nav>\n")
     unpub_note = "「＊」の印の論点は、理由別の内訳をまだ公開していません。" if unpub else ""
     counts_fold = fold("", "分かれ方の件数を表で見る", "7つの論点と全体の、立場ごとの件数と割合",
-                       f'<p class="note">{E(updated_line)}帯の文字は、その行で一番多い立場を指します。立場ごとの件数は、全体の行にあります。</p>'
+                       f'<p class="note">{E(updated_line)}帯に書いた立場は、その行で最も多い立場です。立場ごとの件数は、「全体」の行で見られます。</p>'
                        '<div class="tablewrap"><table class="counts"><thead><tr><th>論点（分類名）</th>'
                        + "".join(f'<th class="r">{SHORT[k]}</th>' for k in range(3)) + f'<th class="r">計</th></tr></thead><tbody>{split_table}</tbody></table></div>'
                        f'<p class="note">{E(count_basis)}。{E(count_period)}。{unpub_note}</p>')
