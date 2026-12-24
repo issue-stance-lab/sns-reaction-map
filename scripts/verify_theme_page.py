@@ -360,7 +360,7 @@ def verify_planet_breakdowns(theme: str, page: str, data: dict[str, Any]) -> tup
                 item["label"] for item in items
                 if f'{item["count"]}件</span>' not in page
             ] if not count_free else []
-            if redesign is not None and koshitsu_redesign and ('name="elderly-type"' in page or 'name="consumption-tax-type"' in page or 'name="constitutional-type"' in page):
+            if redesign is not None and koshitsu_redesign and ('name="elderly-type"' in page or 'name="consumption-tax-type"' in page or 'name="constitutional-type"' in page or 'name="ai-copyright-type"' in page):
                 # 型に組み直したページ（scripts/elderly_type_page.py・consumption_tax_type_page.py）：理由の行は details.rs、論点の件数は見出しの小さな字
                 panel = redesign.find(id="issue-" + issue_id)
                 mismatched = []
@@ -553,7 +553,7 @@ def verify_page_count_spans(theme: str, page: str, planet_mode: bool = False) ->
         exempt_ranges.append(block.span())
     # 型に組み直した消費税のページ（scripts/consumption_tax_type_page.py）の推移の節。表・帯・件数の幅は、
     # scripts/consumption_tax_type_provenance.py の private_verified_selectors が同じく正典から数え直す
-    if 'name="consumption-tax-type"' in page or 'name="constitutional-type"' in page:
+    if 'name="consumption-tax-type"' in page or 'name="constitutional-type"' in page or 'name="ai-copyright-type"' in page:
         for block in re.finditer(r'<section class="sec" id="trend">.*?</section>', page, flags=re.DOTALL):
             exempt_ranges.append(block.span())
 

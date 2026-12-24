@@ -51,7 +51,7 @@ class ClaimContextTests(unittest.TestCase):
         public=json.loads((ROOT/'docs/data/themes/ai-copyright.json').read_text())
         soup=BeautifulSoup((ROOT/'docs/ai-copyright-reaction-map.html').read_text(),'html.parser')
         for c in public['claim_verification']['claims']:
-            nodes=soup.select(f'.fr-claim[data-claim="{c["id"]}"]');self.assertTrue(nodes)
+            nodes=soup.select(f'.fr-claim[data-claim="{c["id"]}"], #check [data-claim="{c["id"]}"]');self.assertTrue(nodes)  # 型のページは #check の折りたたみ
             for n in nodes:
                 self.assertIn(c['claim'],n.get_text());self.assertIn(c['finding'],n.get_text());self.assertIn(c['source_summary'],n.get_text())
                 self.assertIn(f"{c['matched_post_count']}件",n.get_text())
@@ -59,6 +59,6 @@ class ClaimContextTests(unittest.TestCase):
                 if not c['matched_post_count']:self.assertIn('直接の表明は見つかりませんでした',n.get_text())
                 if c['verdict'] is None:
                     self.assertNotIn('fr-verdict-gap',n.get('class',[]))
-                    self.assertEqual(n.select_one('.fr-verdict').get_text(),bpd.claim_label(c))
+                    self.assertEqual(n.select_one('.fr-verdict, summary .badge').get_text(),bpd.claim_label(c))
 
 if __name__=='__main__':unittest.main()

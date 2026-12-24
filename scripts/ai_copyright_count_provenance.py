@@ -14,11 +14,19 @@ import yaml
 
 def private_verified_selectors(source: str, root: Path, *, sample_file: Path | None = None) -> dict[str, str]:
     """推移の節の表の行と「N〜M件」を、非公開正典の数え直しと照合する（本体は trend_count_provenance）。"""
+    if 'name="ai-copyright-type"' in source:
+        # 型の並びに組み直したページ（scripts/ai_copyright_type_page.py）は、推移の表も型の並びに合わせて数え直す
+        from scripts.ai_copyright_type_provenance import private_verified_selectors as type_page
+        return type_page(source, root, sample_file=sample_file)
     import trend_count_provenance
     return trend_count_provenance.private_verified_selectors('ai-copyright', source, root, sample_file=sample_file)
 
 
 def verified_selectors(source: str, root: Path) -> dict[str, str]:
+    if 'name="ai-copyright-type"' in source:
+        # 型の並びに組み直したページ（scripts/ai_copyright_type_page.py）は、欄ごとに数え直す
+        from scripts.ai_copyright_type_provenance import verified_selectors as type_page
+        return type_page(source, root)
     if 'name="ai-copyright-layout"' in source:
         # 新デザイン（scripts/ai_copyright_layout.py）の件数は、論点の欄ごとに数え直す
         from scripts.ai_copyright_redesign_provenance import verified_selectors as redesign
