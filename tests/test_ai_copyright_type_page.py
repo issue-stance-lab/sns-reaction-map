@@ -226,6 +226,18 @@ class TypePageTests(unittest.TestCase):
         self.assertIn("history.replaceState(null,'',first)", self.html)
         self.assertLess(self.html.index("const aliases="), self.html.index("var first=location.hash"))
 
+    def test_in_page_issue_links_remember_where_they_point(self):
+        # 山なみは、論点を選ぶたびにアドレスを素の論点ID（#ai-copyright-…）へ書き換える。ページ内の #issue-… リンクは、押した行き先を覚えておいて開く
+        # （素のIDを探し直す作りにすると、何も指定しない通常の表示でも画面が動くので採らない。2026-12-24 の独立レビューと実測）
+        self.assertIn("clicked=a.getAttribute('href').slice(1)", self.html)
+        self.assertIn("var h=clicked||decodeURIComponent(location.hash.slice(1))", self.html)
+        self.assertNotIn("getElementById('issue-'+h)", self.html.split("function openHash")[1].split("}")[0])
+
+    def test_unpublished_reason_note_names_the_issues_instead_of_a_mark_that_is_not_shown(self):
+        note = next(p.get_text() for p in self.s.select("p.note") if "理由別の内訳をまだ公開していません" in p.get_text())
+        self.assertIn("「利用者モラル・倫理」「法制度・規制整備」は、理由別の内訳をまだ公開していません。", note)
+        self.assertNotIn("＊", self.s.main.get_text())
+
     def test_first_view_does_not_reapply_to_type_page(self):
         from scripts import first_view
         self.assertEqual(first_view.apply(self.html, TOPIC, ROOT), self.html)

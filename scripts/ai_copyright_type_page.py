@@ -604,7 +604,8 @@ def render(page: str, root: Path, mode: str = "release", as_of: str | None = Non
                   ("method", "調査方法"), ("next", "次の疑問")]
     rail = ('<nav class="rail" aria-label="このページを読む順"><ol>'
             + "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in rail_items) + "</ol></nav>\n")
-    unpub_note = "「＊」の印の論点は、理由別の内訳をまだ公開していません。" if unpub else ""
+    unpub_names = "".join(f"「{i['key']}」" for i in issues if i["id"] in unpub)
+    unpub_note = f"{unpub_names}は、理由別の内訳をまだ公開していません。" if unpub else ""  # 表に「＊」は付けないので、論点名で示す
     counts_fold = fold("", "分かれ方の件数を表で見る", "7つの論点と全体の、立場ごとの件数と割合",
                        f'<p class="note">{E(updated_line)}帯に書いた立場は、その行で最も多い立場です。立場ごとの件数は、「全体」の行で見られます。</p>'
                        '<div class="tablewrap"><table class="counts"><thead><tr><th>論点（分類名）</th>'
@@ -677,7 +678,10 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
         # 旧ページの「論点ボタン」を、プログラムが押す動き（ev.isTrusted が偽）だけ止める。人の操作は止めない
         "document.addEventListener('click',function(ev){if(ev.isTrusted)return;var b=ev.target.closest&&ev.target.closest('#list button');"
         "if(!b)return;ev.stopPropagation();ev.preventDefault();},true);"
-        "function openHash(){var h=decodeURIComponent(location.hash.slice(1));var el=h&&document.getElementById(h);if(!el)return;"
+        "var clicked='';document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^=\"#issue-\"]');"
+        "if(!a)return;clicked=a.getAttribute('href').slice(1);setTimeout(function(){clicked='';},1000);},true);"
+        "function openHash(){var h=clicked||decodeURIComponent(location.hash.slice(1));var el=h&&document.getElementById(h);if(!el)return;"
+        "if(clicked){history.replaceState(null,'','#'+clicked);clicked='';}"
         "for(var p=el;p;p=p.parentElement){if(p.tagName==='DETAILS')p.open=true;}"
         "requestAnimationFrame(function(){el.scrollIntoView({block:'start',behavior:'instant'});});}"
         "window.addEventListener('hashchange',openHash);openHash();})();")
