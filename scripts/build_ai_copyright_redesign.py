@@ -47,6 +47,8 @@ PUBLIC = "docs/data/themes/ai-copyright.json"
 ASSETS = Path("scripts/ai_copyright_redesign")
 MARKER = 'name="ai-copyright-layout"'
 LAYOUT_VERSION = "redesign-v1"
+# 型（docs/site-type.css）の並びに組み直すか。免許返納・消費税減税・憲法改正と同じ。旧デザインの検査だけを回すテストは False にする
+TYPE_LAYOUT = True
 VOTE_TOPIC = "ai-copyright-issue-stance-v1"
 VOTE_STORAGE_KEY = "sns_vote_ai_copyright_2step"
 PROTECTED_BLOCKS = ("SEO_META", "ARTICLE_JSON_LD")
@@ -505,6 +507,12 @@ def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path
     except ImportError:
         from first_view import apply as add_first_view  # type: ignore[no-redef]
     page = add_first_view(page, "ai-copyright", root)  # 最初の1画面（configs/first-view.json）
+    try:
+        from .ai_copyright_type_page import render as to_type_page
+    except ImportError:
+        from ai_copyright_type_page import render as to_type_page  # type: ignore[no-redef]
+    if TYPE_LAYOUT:
+        page = to_type_page(page, root, mode, as_of)  # 型（docs/site-type.css）の並びに組み直す
     temporary.write_text(page, encoding="utf-8")
     temporary.replace(target)
     manifest = {
