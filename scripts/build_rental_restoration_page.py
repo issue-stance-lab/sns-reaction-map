@@ -46,6 +46,8 @@ STANCES = [
 ]
 SIDE_STANCE = {"tenant": "借主の負担は重すぎる", "landlord": "借主が負担するのが筋"}
 FEW = 15  # この件数に満たない論点は、割合を出さず「まだ少ない」と書く
+# 型（docs/site-type.css）の並びに組み直すか。免許返納・消費税減税・憲法改正・生成AIと著作権と同じ。旧形式の部品の検査だけを回すテストは False にする
+TYPE_LAYOUT = True
 
 HEAD = """<!doctype html>
 <html lang="ja">
@@ -283,6 +285,9 @@ def build(root: Path = ROOT, classified_path: Path | None = None, reasons_path: 
     page = seo.apply_theme(page, theme_seo, seo_config)
     page = classroom.apply_theme(page, THEME, load_json(root / "configs" / "classroom" / f"{THEME}.json"), load_json(root / "data" / "public" / "themes" / f"{THEME}.json"))
     page = first_view.apply(page, THEME, root)
+    if TYPE_LAYOUT:
+        from rental_type_page import render as to_type_page  # noqa: PLC0415
+        page = to_type_page(page, root)  # 型（docs/site-type.css）の並びに組み直す
     return page
 
 
