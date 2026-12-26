@@ -309,9 +309,15 @@ def tide_data():
             res.append((r['label'], r['previous'], a, r['current'], b))
         assert sum(x[2] for x in res) == n_prev and sum(x[4] for x in res) == n_cur, (mode, res)
         return res
-    ns = re.search(r'前回(\d+)件、今回(\d+)件', T(one('[data-tide-sample="stance"]')))
-    ni = re.search(r'前回(\d+)件、今回(\d+)件', T(one('[data-tide-sample="issue"]')))
-    sp, sc, ip, ic = int(ns[1]), int(ns[2]), int(ni[1]), int(ni[2])
+    ns = re.search(r'前回(\d+)件、今回(\d+)件', T(C.s.select_one('[data-tide-sample="stance"]')))
+    ni = re.search(r'前回(\d+)件、今回(\d+)件', T(C.s.select_one('[data-tide-sample="issue"]')))
+    if ns and ni:
+        sp, sc, ip, ic = int(ns[1]), int(ns[2]), int(ni[1]), int(ni[2])
+    else:   # 辺野古は「前回N件、今回N件」の文を持たず、注記の「11月7日収集分3件／11月26日収集分4件」に書いてある
+        nn = re.search(r'収集分(\d+)件／.*?収集分(\d+)件', T(one('.tide-widget-note')))
+        if not nn:
+            raise ValueError('型のページ: 潮目の前回・今回の件数が読めません')
+        sp = ip = int(nn[1]); sc = ic = int(nn[2])
     period = T(one('.tide-widget-period')); d_prev, d_cur = [x.strip() for x in period.split('→')]
     return dict(tide=tide, sp=sp, sc=sc, ip=ip, ic=ic, d_prev=d_prev, d_cur=d_cur, st=tnum('stance', sp, sc), iss=tnum('issue', ip, ic))
 

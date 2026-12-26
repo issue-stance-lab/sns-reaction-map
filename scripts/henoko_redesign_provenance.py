@@ -99,6 +99,9 @@ def _stance_words(stances: list[dict], counts: dict[str, int]) -> str:
 def verified_selectors(source: str, root: Path) -> dict[str, str]:
     if MARKER not in source:
         return {}
+    if 'name="henoko-type"' in source:  # 型の並びのページ（scripts/henoko_type_page.py）。冒頭の件数欄などの部品が無いので、別の照合で数え直す
+        from scripts.henoko_type_provenance import verified_selectors as type_verified  # noqa: PLC0415
+        return type_verified(source, root)
     root = Path(root)
     soup = BeautifulSoup(source, "html.parser")
     public = json.loads((root / PUBLIC).read_text(encoding="utf-8"))
