@@ -331,7 +331,7 @@ def verify_planet_breakdowns(theme: str, page: str, data: dict[str, Any]) -> tup
     fukushuto_redesign = fukushuto_redesign or (theme == "consumption-tax-cut" and 'name="consumption-tax-layout"' in page)
     # 部活動の地域移行の最新の型（scripts/build_bukatsu_redesign_v2.py。2026-10-10 公開の初期型 redesign-v1 とは別）も同じ形。
     # 理由の一覧に入れない区分（configs/bukatsu-chiiki-reading.json の excluded_buckets）は、数え方の注記（data-excluded）の合計と照合する
-    bukatsu_v2 = theme == "bukatsu-chiiki" and '<meta name="bukatsu-layout" content="redesign-v2">' in page
+    bukatsu_v2 = theme == "bukatsu-chiiki" and '<meta name="bukatsu-layout" content="redesign-v2"' in page
     fukushuto_redesign = fukushuto_redesign or bukatsu_v2
     bukatsu_excluded: dict[str, set[str]] = {}
     if bukatsu_v2:
@@ -364,7 +364,15 @@ def verify_planet_breakdowns(theme: str, page: str, data: dict[str, Any]) -> tup
                 # 型に組み直したページ（scripts/elderly_type_page.py・consumption_tax_type_page.py）：理由の行は details.rs、論点の件数は見出しの小さな字
                 panel = redesign.find(id="issue-" + issue_id)
                 mismatched = []
+                excluded_ids = bukatsu_excluded.get(issue.get("label"), set())  # 部活動：理由の一覧に入れない区分は、数え方の注記（data-excluded）の合計と照合する
+                if excluded_ids:
+                    node = panel.select_one("[data-excluded]") if panel else None
+                    want = sum(int(i["count"]) for i in items if i["id"] in excluded_ids)
+                    if node is None or node.get("data-excluded") != str(want):
+                        mismatched.append("区分に当てはまらない明細の件数")
                 for item in items:
+                    if item["id"] in excluded_ids:
+                        continue
                     if item["id"] == "__excluded__":
                         # どの区分にも当てはまらないとして除いた明細（消費税減税）は、数え方の注記（data-excluded に件数）で確かめる
                         node = panel.select_one("[data-excluded]") if panel else None

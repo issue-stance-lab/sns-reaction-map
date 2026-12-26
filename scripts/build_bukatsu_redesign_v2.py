@@ -60,6 +60,8 @@ READING_CONFIG = "configs/bukatsu-chiiki-reading.json"
 ASSETS = Path("scripts/bukatsu_redesign")
 MARKER = 'name="bukatsu-layout"'
 LAYOUT_VERSION = "redesign-v2"
+# 型（docs/site-type.css）の並びに組み直すか。免許返納・消費税減税・憲法改正・生成AIと著作権・賃貸・皇室典範・自転車の青切符・副首都・学校のあだ名禁止・辺野古と同じ。旧デザインの検査だけを回すテストは False にする
+TYPE_LAYOUT = True
 VOTE_TOPIC = "bukatsu-chiiki-issue-stance-v1"
 VOTE_STORAGE = "var STORAGE_KEY='sns_vote_'+TOPIC+'_my';"
 VOTE_STORAGE_KEY = "sns_vote_bukatsu-chiiki-issue-stance-v1_my"
@@ -707,6 +709,12 @@ def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path
     except ImportError:
         from first_view import apply as add_first_view  # type: ignore[no-redef]
     page = add_first_view(page, "bukatsu-chiiki", root)  # 最初の1画面（configs/first-view.json）
+    if TYPE_LAYOUT:
+        try:
+            from .bukatsu_type_page import render as to_type_page
+        except ImportError:
+            from bukatsu_type_page import render as to_type_page  # type: ignore[no-redef]
+        page = to_type_page(page, root, mode, as_of)  # 型（docs/site-type.css）の並びに組み直す（全文・印刷版 READ_PAGE は組み直さない）
     output_dir.mkdir(parents=True, exist_ok=True)
     files = {}
     for name, text in ((PAGE, page), (READ_PAGE, full)):
