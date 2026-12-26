@@ -428,6 +428,8 @@ class RedesignCandidateTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        cls._type_layout = redesign.TYPE_LAYOUT  # 新デザインの部品の検査なので、型に組み直す前のページに掛ける（型のページは tests/test_bukatsu_type_page.py）
+        redesign.TYPE_LAYOUT = False
         cls.tmp = tempfile.TemporaryDirectory()
         out = Path(cls.tmp.name)
         cls.source_path = layout.source_for_refresh(ROOT)
@@ -443,6 +445,7 @@ class RedesignCandidateTests(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
+        redesign.TYPE_LAYOUT = cls._type_layout
         cls.tmp.cleanup()
 
     def test_same_input_same_output(self):
@@ -605,8 +608,10 @@ class RedesignCandidateTests(unittest.TestCase):
         for alias in redesign.ALIASES:
             if alias not in hidden:
                 self.assertIsNone(self.s.find(id=alias), alias)
-        published = soup_of((ROOT / "docs/bukatsu-chiiki-reaction-map.html").read_text(encoding="utf-8"))
-        for page in (self.src, published):  # 元HTML（旧形式）と、公開中のページ（初期型か最新の型）
+        published_text = (ROOT / "docs/bukatsu-chiiki-reaction-map.html").read_text(encoding="utf-8")
+        published = soup_of(published_text)
+        # 元HTML（旧形式）と、公開中のページ（初期型か最新の型）。型の並びに組み直したページ（tests/test_bukatsu_type_page.py）は見出しの位置が違うので、ここでは比べない
+        for page in ((self.src,) if 'content="type-v1"' in published_text else (self.src, published)):
             for node in page.find_all(id=True):
                 old = node["id"]
                 if self.s.find(id=old) is not None or old in redesign.ALIASES or old.startswith(LEGACY_IDS_INTERNAL):
@@ -733,6 +738,15 @@ class RedesignCandidateTests(unittest.TestCase):
 class LayoutV2Tests(unittest.TestCase):
     """手順7：更新経路（materialize → 旧形式の全処理 → finish）を最新の型（version: redesign-v2）で通す。"""
 
+    @classmethod
+    def setUpClass(cls):
+        cls._type_layout = redesign.TYPE_LAYOUT  # 新デザインの部品の検査なので、型に組み直す前のページに掛ける（型のページは tests/test_bukatsu_type_page.py）
+        redesign.TYPE_LAYOUT = False
+
+    @classmethod
+    def tearDownClass(cls):
+        redesign.TYPE_LAYOUT = cls._type_layout
+
     def test_version_selects_builder(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -749,7 +763,7 @@ class LayoutV2Tests(unittest.TestCase):
             targets = layout.finish(root, as_of=AS_OF)
             self.assertEqual(set(targets), {layout.SOURCE, layout.PAGE, Path("docs") / redesign.READ_PAGE})
             first = (root / layout.PAGE).read_bytes()
-            self.assertIn(b'<meta name="bukatsu-layout" content="redesign-v2">', first)
+            self.assertIn(b'<meta name="bukatsu-layout" content="redesign-v2"', first)
             self.assertEqual(legacy, (root / layout.SOURCE).read_text(encoding="utf-8"))
             self.assertEqual(layout.source_for_refresh(root), root / layout.SOURCE)
             layout.materialize(root)
@@ -841,7 +855,7 @@ class LayoutV2Tests(unittest.TestCase):
         page = (ROOT / layout.PAGE).read_text(encoding="utf-8")
         self.assertTrue(layout.enabled(ROOT))
         self.assertTrue((ROOT / layout.SOURCE).is_file())
-        published_v2 = '<meta name="bukatsu-layout" content="redesign-v2">' in page
+        published_v2 = '<meta name="bukatsu-layout" content="redesign-v2"' in page
         self.assertEqual(published_v2, layout.version(ROOT) == "redesign-v2")
 
 

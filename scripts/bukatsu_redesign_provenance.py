@@ -70,7 +70,7 @@ def verify_glance(source,root,sample_file=None):
 # 下は消費税減税（scripts/consumption_tax_redesign_provenance.py）と同じ照合。冒頭の件数欄・7論点の欄・推移の要約の注記ごとに、
 # 公開JSON・再読データの明細（3ファイル）・立場の対応表・読書面の設定から数え直し、1つでも合わなければ ValueError で止める。
 
-V2_MARKER = '<meta name="bukatsu-layout" content="redesign-v2">'
+V2_MARKER = '<meta name="bukatsu-layout" content="redesign-v2"'
 V2_PUBLIC = "data/public/themes/bukatsu-chiiki.json"
 V2_STANCES = "data/bukatsu-chiiki_reread-stances.json"
 V2_PLANET = "configs/planet/bukatsu-chiiki.yaml"
@@ -119,6 +119,9 @@ def _v2_trend_panels(source):
 def verified_selectors_v2(source, root):
     if V2_MARKER not in source:
         return {}
+    if 'name="bukatsu-type"' in source:  # 型の並びのページ（scripts/bukatsu_type_page.py）。冒頭の件数欄などの部品が無いので、別の照合で数え直す
+        from scripts.bukatsu_type_provenance import verified_selectors as type_verified
+        return type_verified(source, root)
     from pathlib import Path
     base = _v2_tools()
     _check, _fmt, _numbers, _band, _norm = base._check, base._fmt, base._numbers, base._band, base._norm
@@ -282,8 +285,8 @@ def verified_selectors_v2(source, root):
 
 def verify_glance_v2(source, root, sample_file=None):
     """論点ごとの「ひと目で見る、この論点の推移」の折れ線（PC用・375px用）を、非公開正典を収集日別・論点別に数え直した値と照合する。"""
-    if V2_MARKER not in source:
-        return {}
+    if V2_MARKER not in source or 'name="bukatsu-type"' in source:
+        return {}  # 型のページには論点ごとの折れ線（.fr-glance）が無い。推移の動くグラフ（論点のタブ）が同じ数字を持つ
     from scripts.trend_count_provenance import _labels, _trend_rounds
     from scripts.bukatsu_redesign.glance_chart import annotated_graph
     s = BeautifulSoup(source, "html.parser")
