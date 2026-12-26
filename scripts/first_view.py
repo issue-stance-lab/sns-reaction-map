@@ -305,7 +305,8 @@ def head_block(page: str) -> str:
     return HEAD_START + "\n" + "\n".join(tags) + "\n" + HEAD_END + "\n"
 
 
-TYPE_MARKERS = ('name="elderly-type"', 'name="consumption-tax-type"', 'name="constitutional-type"', 'name="ai-copyright-type"')
+# 型（docs/site-type.css）に組み直したページの印。<meta name="◯◯-type" content="type-v1"> は、組み直す部品（scripts/*_type_page.py）が付ける
+TYPE_MARKERS = ('content="type-v1"',)
 
 
 def apply(page: str, theme: str, root: Path = ROOT) -> str:
