@@ -9,6 +9,10 @@ import yaml
 
 
 def verified_selectors(source: str, root: Path) -> dict[str, str]:
+    if 'name="koshitsu-type"' in source:
+        # 型の並びに組み直したページ（scripts/koshitsu_type_page.py）は、欄ごとに数え直す
+        from scripts.koshitsu_type_provenance import verified_selectors as type_page
+        return type_page(source, root)
     if 'name="koshitsu-layout"' in source:
         from scripts.koshitsu_redesign_provenance import verified_selectors as redesign
         return redesign(source, root)

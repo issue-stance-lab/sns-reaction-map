@@ -218,7 +218,7 @@ def panel_html(issues, ST, unpub_text=None, image=None, extra=None):
 def collect(sel):
     seen, out = set(), []
     for d in C.s.select(sel):
-        key = d.get('data-claim') or d.get('data-check') or d.get('data-sunk') or d.get('data-vein') or T(d.find('summary'))
+        key = d.get('data-claim') or d.get('data-check') or d.get('data-sunk') or d.get('data-vein') or d.get('data-concern') or T(d.find('summary'))
         if key in seen:
             continue
         seen.add(key); out.append(d)
@@ -226,6 +226,7 @@ def collect(sel):
 
 
 def evid(d):
+    src_d = d
     d = fix(d); summ = d.find('summary').extract()
     for x in d.select('details'):
         x['class'] = ['src-d']
@@ -244,7 +245,8 @@ def evid(d):
         if v and len(parts) > 1:
             badge = parts[-1]; head = T(summ)[:-len(badge)].strip()
     b = f'<span class="badge">{E(badge)}</span> ' if badge else ''
-    return fold('', b + E(head), '', ''.join(str(c) for c in d.children))
+    marks = ''.join(f' {k}="{E(src_d[k])}"' for k in ('data-claim', 'data-sunk', 'data-check', 'data-vein', 'data-concern') if src_d.get(k))   # 検査・照合が読む印
+    return fold('', b + E(head), '', ''.join(str(c) for c in d.children), '', marks)
 
 
 # ---------------- 調査方法・次の疑問 ----------------
@@ -378,3 +380,62 @@ def assemble(page, main_inner, *, css_name, meta_name, body_class, drop_css=(), 
     body = (f'<body class="{body_class}">\n{header}\n<div class="st st-page">\n<main class="wrap wide" id="top">\n{main_inner}</main>\n</div>\n{footer}\n{scripts}'
             '<script src="share-x-btn.js"></script>\n')
     return f'<!doctype html>\n<html lang="ja" class="st-root">\n<head>{head}</head>\n{body}</body>\n</html>\n'
+
+
+VOID_TAGS = "area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr"
+
+
+def close_void_tags_everywhere(page):
+    """本文を含めて、空要素を <br/> の形にそろえる（script・style の中は触らない）。
+    X埋め込みの組み込み（add_x_embeds）は bs4 で全体を出し直す。bs4 の版（4.14 と 4.15）で空要素の出し方が違い、
+    そのままだと手元で作った公開ページとCIで作った結果が食い違う。"""
+    parts = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", page, flags=re.S)
+    return "".join(p if p.startswith(("<script", "<style")) else
+                   re.sub(rf"<({VOID_TAGS})\b([^>]*?)(?<!/)>", r"<\1\2/>", re.sub(rf"</(?:{VOID_TAGS})>", "", p)) for p in parts)
+
+
+def top_level_blocks(css):
+    out, depth, start = [], 0, 0
+    for i, ch in enumerate(css):
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                out.append(css[start:i + 1])
+                start = i + 1
+    return out
+
+
+def planet_css(root, base, selectors, root_selectors, wrapper=".legacy-planet"):
+    """旧ページの production.css から、山なみの部分だけを取り出す（型のページは旧CSSを読まないため）。
+    base: root からの CSS の置き場所。selectors: 山なみの規則を見分ける目印。root_selectors: 変数（--xxx）を定義している規則の頭。"""
+    base = Path(root) / base
+    production = (base / "production.css").read_text(encoding="utf-8")
+    opening = (base / "opening.css").read_text(encoding="utf-8")
+    kept = []
+    for block in top_level_blocks(production):
+        head, _, body = block.partition("{")
+        if head.strip().startswith("@media"):
+            inner = [r for r in top_level_blocks(body.rsplit("}", 1)[0]) if any(k in r.partition("{")[0] for k in selectors)]
+            if inner:
+                kept.append(head.strip() + "{" + "".join(inner) + "}")
+        elif any(k in head for k in selectors):
+            kept.append(block)
+    css = "".join(kept)
+    names = sorted(set(re.findall(r"var\((--[\w-]+)", css)))
+    defs = {}
+    for source in (opening, production):
+        for block in top_level_blocks(source):
+            head, _, body = block.partition("{")
+            if re.sub(r"/\*.*?\*/", "", head, flags=re.S).strip() in root_selectors:
+                for k, v in re.findall(r"(--[\w-]+)\s*:\s*([^;}]+)", body):
+                    defs[k] = v.strip()
+    need, todo = [], list(names)
+    while todo:  # 変数が別の変数を指しているときは、その先も持ってくる
+        n = todo.pop(0)
+        if n in defs and n not in need:
+            need.append(n)
+            todo += re.findall(r"var\((--[\w-]+)", defs[n])
+    local = "".join(f"{n}:{defs[n]};" for n in sorted(need))
+    return f"{wrapper}{{{local}}}" + css
