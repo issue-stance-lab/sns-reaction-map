@@ -88,6 +88,10 @@ def _stance_numbers(node, stances: list[dict], counts: dict[str, int], where: st
 def verified_selectors(source: str, root: Path) -> dict[str, str]:
     if MARKER not in source:
         return {}
+    if 'name="nickname-type"' in source:
+        # 型のページ（scripts/nickname_type_page.py）の件数は、欄ごとに元データから数え直す
+        from scripts.nickname_type_provenance import verified_selectors as type_page
+        return type_page(source, root)
     root = Path(root)
     soup = BeautifulSoup(source, "html.parser")
     public = json.loads((root / PUBLIC).read_text(encoding="utf-8"))
