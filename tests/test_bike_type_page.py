@@ -1,0 +1,234 @@
+"""自転車の青切符ページを型（docs/site-type.css）の並びに組み直した結果（scripts/bike_type_page.py）を固定する。
+
+見本と反映の記録は 調査/2026-12-26_自転車の青切符の見本/説明.md と 調査/2026-12-26_自転車の青切符の反映記録.md。守ることは3つ。
+1. 並び：問い→分かれ方→投票→両側の一番多い理由→制度→論点ごとの理由（山なみ）→資料との照合→調査方法→次の疑問。同じ内容は1回だけ
+2. 壊さないもの：題名・説明・canonical・構造化データ・投票のID（2つ）・山なみ・出典・件数・授業の節・調査条件・旧アンカー
+3. 型のCSSはこのページだけが読む（他のテーマ・トップ・記事には広げない）
+"""
+from __future__ import annotations
+
+import json
+import re
+import tempfile
+import unittest
+from pathlib import Path
+
+from bs4 import BeautifulSoup
+
+from scripts import build_bike_redesign as redesign
+from scripts import bike_layout as layout
+from scripts import bike_type_page as type_page
+
+ROOT = Path(__file__).resolve().parents[1]
+PAGE = ROOT / "docs" / "bike-blue-ticket-reaction-map.html"
+TOPIC = "bike-blue-ticket"
+PUBLIC = json.loads((ROOT / "docs/data/themes/bike-blue-ticket.json").read_text(encoding="utf-8"))
+SECTIONS = ["first-view", "split", "vote", "top-reasons", "system", "bike-blue-ticket-reading", "check", "trend", "method", "next"]
+
+
+class TypePageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = PAGE.read_text(encoding="utf-8")
+        cls.s = BeautifulSoup(cls.html, "html.parser")
+
+    def test_head_tags_are_closed_so_every_bs4_reads_the_same(self):
+        # <link> を閉じないまま bs4 に通すと、版（4.14 と 4.15）で出力が変わり、公開ページと生成結果が食い違う（免許返納で2026-12-19に発生）
+        head = self.html[: self.html.index("</head>")]
+        outside = re.sub(r"<(script|style)\b.*?</\1>", "", head, flags=re.S)
+        self.assertEqual(re.findall(r"<(?:link|meta)\b[^>]*?(?<!/)>", outside), [])
+
+    def test_type_marker_and_css(self):
+        self.assertEqual(len(self.s.select('meta[name="bike-type"][content="type-v1"]')), 1)
+        self.assertEqual(len(self.s.select('meta[name="bike-layout"]')), 1)  # 更新経路（bike_layout）が新デザインの印として読む
+        hrefs = [x["href"] for x in self.s.select('link[rel="stylesheet"]')]
+        self.assertIn("site-type.css?v=1", hrefs)
+        self.assertIn("bike-type.css?v=1", hrefs)
+        for gone in ("topic-modern.css", "first-view.css"):
+            self.assertFalse([h for h in hrefs if h.startswith(gone)], gone)  # 旧CSSを読まない
+        self.assertEqual(self.s.body["class"], ["bike-type"])
+        self.assertTrue((ROOT / "docs/bike-type.css").is_file())
+
+    def test_type_css_is_read_only_by_this_page(self):
+        for path in (ROOT / "docs").glob("*.html"):
+            if path.name == PAGE.name:
+                continue
+            self.assertNotIn("bike-type.css", path.read_text(encoding="utf-8"), path.name)
+
+    def test_section_order(self):
+        main = self.s.select_one("main")
+        ids = [e["id"] for e in main.select("#first-view, #split, #vote, #top-reasons, #system, #bike-blue-ticket-reading, #check, #trend, #method, #next")]
+        self.assertEqual(ids, SECTIONS)
+
+    def test_seo_and_structured_data_unchanged(self):
+        seo = json.loads((ROOT / "configs/theme-seo.json").read_text(encoding="utf-8"))
+        theme = seo["themes"][TOPIC] if isinstance(seo["themes"], dict) else next(t for t in seo["themes"] if t["id"] == TOPIC)
+        self.assertEqual(self.s.title.text, theme["headline"] + "｜SNS反応まっぷ")
+        self.assertEqual(self.s.h1.get_text(), theme["display_headline"])  # H1 は検索の計測中の題名と文字まで同じ
+        self.assertEqual(self.s.select_one('meta[name="description"]')["content"], theme["description"])
+        self.assertEqual(self.s.select_one('link[rel="canonical"]')["href"], "https://sns-reaction-map.jp/bike-blue-ticket-reaction-map.html")
+        self.assertFalse(self.s.select('meta[name="robots"]'))  # 見本だけに付けた noindex が本番に混ざらない
+        kinds = {json.loads(x.string)["@type"] for x in self.s.select('script[type="application/ld+json"]')}
+        self.assertTrue({"Article", "FAQPage", "BreadcrumbList"} <= kinds, kinds)
+        faq = [json.loads(x.string) for x in self.s.select('script[type="application/ld+json"]') if '"FAQPage"' in x.string][0]
+        visible = [T.get_text(strip=True) for T in self.s.select("#bop-faq details.qa1 > summary, #bg-faq dl.kv > div dt")]
+        self.assertEqual([q["name"] for q in faq["mainEntity"]], visible)  # 画面に出す「よくある質問」と構造化データが一致
+        for marker in ("SEO_META", "ARTICLE_JSON_LD", "FAQ_JSON_LD", "ADSENSE_TAG", "GA_TAG", "FIRST_VIEW_HEAD", "RESEARCH_CONDITIONS", "CLASSROOM", "PLANET_SECTION"):
+            self.assertEqual(self.html.count(f"<!-- {marker}_START -->"), 1, marker)
+            self.assertEqual(self.html.count(f"<!-- {marker}_END -->"), 1, marker)
+
+    def test_split_counts_come_from_public_data(self):
+        keys = type_page.KEYS  # 公開JSONの立場の並び（賛成・反対・どちらでもない）
+        short = type_page.SHORT
+        # 山なみの立場の名前（enforcement_support）→ 公開JSONの立場の id（…-enforcement-support）
+        by_id = {i["id"]: i for i in PUBLIC["issues"]}
+        rows = self.s.select("#split ul.stack > li")
+        self.assertEqual(len(rows), 1 + len(by_id))
+
+        def count(issue, key):
+            return next((x["count"] for x in issue["stances"] if x["id"].endswith(key.replace("_", "-"))), 0)
+
+        total = [0] * len(keys)
+        for issue in PUBLIC["issues"]:
+            for k, key in enumerate(keys):
+                total[k] += count(issue, key)
+        self.assertEqual(sum(total), PUBLIC["opinion_count"])
+        want_all = f"全体 {PUBLIC['opinion_count']}件。" + "、".join(f"{short[k]}{c}件" for k, c in zip(range(len(keys)), total))
+        self.assertEqual(rows[0].select_one(".sbar")["aria-label"], want_all)
+        for row in rows[1:]:
+            iid = row.select_one(".nm a")["href"][len("#issue-"):]
+            issue = by_id[iid]
+            counts = [count(issue, k) for k in keys]
+            slug = iid[len(TOPIC) + 1:]
+            self.assertEqual(row.select_one(".sbar")["aria-label"], f"{type_page.ROWNAME[slug]} {issue['count']}件。" + "、".join(f"{short[k]}{c}件" for k, c in zip(range(len(keys)), counts)))
+
+    def test_every_issue_has_a_short_row_name(self):
+        slugs = {i["id"][len(TOPIC) + 1:] for i in PUBLIC["issues"]}
+        self.assertEqual(slugs, set(type_page.ROWNAME))
+
+    def test_two_votes_keep_ids_and_machinery(self):
+        v1 = self.s.select_one("#vote .fv-vote")
+        self.assertEqual(v1["data-fv-topic"], "bike-blue-ticket-stance-v1")
+        self.assertEqual([b["data-fv-choice"] for b in v1.select("button[data-fv-choice]")], ["0", "1", "2", "3"])
+        self.assertTrue(v1.select_one(".fv-msg"))
+        v2 = self.s.select_one("details#vote-section")
+        self.assertEqual(v2["data-vote-topic"], "bike-blue-ticket-issue-stance-v1")
+        for ident in ("vote-step1", "vote-step2", "vote-result"):
+            self.assertTrue(v2.select_one("#" + ident), ident)
+        script = next(x.string for x in self.s.select("script") if x.string and "var TOPIC='bike-blue-ticket-issue-stance-v1'" in x.string)
+        self.assertIn("choiceIdx:selIssue*STANCES.length+stanceIdx", script)  # 集計の番号の計算を変えない
+        self.assertIn("var VOTE_ISSUES=[", script)
+        self.assertTrue(self.s.select_one("script[src^='first-view.js']"))
+        self.assertTrue(self.s.select_one("script[src^='vote-store.js']"))
+        for card in self.s.select("#top-reasons article.fv-reason"):
+            self.assertIn(card["data-fv-side"], ("yes", "no"))  # 投票後に反対側へ印を付けるために first-view.js が読む
+
+    def test_planet_is_kept_inside_one_fold(self):
+        fold = self.s.select_one("details#planet-fold")
+        self.assertTrue(fold.select_one("#planet-block"))
+        data = re.search(r"window\.PLANET_DATA=(\{.*?\});?</script>", self.html, re.S)
+        planet = json.loads(data.group(1).rstrip(";"))
+        self.assertEqual(planet["totals"]["opinions"], PUBLIC["opinion_count"])
+        self.assertEqual(len(self.s.select("#planet-block")), 1)
+        self.assertEqual(len(self.s.select('script#planet-data')), 1)
+        tail = self.html[self.html.index("</footer>"):]
+        self.assertIn("window.BikeReading", tail)  # 山を押すと下の論点が開く
+        self.assertIn("新デザインに載せた「前の対話式の山なみ」", tail)
+        self.assertIn("history.replaceState(null,'','#issue-'+h)", self.html[: self.html.index("</head>") + 400] + self.html)
+
+    def test_issue_panels_keep_reasons_counts_and_posts(self):
+        reread = json.loads((ROOT / "data/bike-blue-ticket_issues-reread.json").read_text(encoding="utf-8"))
+        for issue in PUBLIC["issues"]:
+            fold = self.s.select_one(f"#issue-{issue['id']}")
+            self.assertEqual(fold.name, "details")
+            self.assertIn("issue-panel", fold["class"])  # X埋め込みの読み込みがこの印を見る
+            self.assertEqual(fold["data-issue-panel"], issue["id"])
+            self.assertIn(f"{issue['count']:,}件", fold.select_one("summary small").text)
+            rows = fold.select("details.rs[data-reason]")
+            buckets = reread[issue["label"]]["buckets"]
+            self.assertEqual({r["data-reason"] for r in rows}, set(buckets))
+            for r in rows:
+                self.assertEqual(r.select_one("summary b").text, f"{buckets[r['data-reason']]['count']:,}件")
+            self.assertLessEqual(sum(int(r.select_one("summary b").text.replace(",", "").replace("件", "")) for r in rows), issue["count"])
+            for post in fold.select("details.original-posts"):
+                self.assertTrue(post.select("a.x-original-link, a[href*='x.com/']"))
+
+    def test_reason_rows_are_readable_by_first_view(self):
+        import first_view  # noqa: PLC0415
+
+        rows = first_view.reason_rows(ROOT, TOPIC, self.html)
+        self.assertTrue(rows)
+        for r in rows:
+            self.assertTrue(r["stances"], r)
+
+    def test_check_section_keeps_every_claim_and_source(self):
+        check = self.s.select_one("#check")
+        self.assertEqual(len(check.select("[data-claim]")), len(PUBLIC["claim_verification"]["claims"]))
+        self.assertEqual(len(check.select("[data-sunk]")), len(PUBLIC["ocean_layer"]["sunk_continents"]))
+        self.assertEqual(len(check.select("[data-concern]")), len(PUBLIC["ocean_layer"].get("veins", [])))
+        for claim in PUBLIC["claim_verification"]["claims"]:
+            node = check.select_one(f'[data-claim="{claim["id"]}"]')
+            self.assertIn(f"{claim['matched_post_count']}件", node.text)
+            for src in claim["sources"]:
+                if src.get("url"):
+                    self.assertTrue(node.select_one(f'a[href="{src["url"]}"]'), (claim["id"], src["url"]))
+
+    def test_classroom_research_and_background(self):
+        self.assertTrue(self.s.select_one("#bg-classroom div.classroom-section"))
+        self.assertTrue(self.s.select_one("#bg-classroom button.classroom-print-btn"))
+        self.assertTrue(self.s.select_one("#planet-block #caution, #planet-block .caution"))
+        for rid in ("bg-system", "bg-why", "bg-timeline", "bg-faq", "bg-unverified", "bop-faq", "bop-fines-list"):
+            self.assertTrue(self.s.select_one("#" + rid), rid)
+
+    def test_internal_anchors_and_old_anchor_targets_resolve(self):
+        ids = {e["id"] for e in self.s.select("[id]")}
+        for a in self.s.select('a[href^="#"]'):
+            target = a["href"][1:]
+            if target:
+                self.assertIn(target, ids, a["href"])
+        script = next(x.string for x in self.s.select("script") if x.string and "const aliases=" in x.string)
+        aliases = json.loads(re.search(r"const aliases=(\{.*?\})(?:,prefixes=|;?function resolve)", script, re.S).group(1))
+        for old, new in aliases.items():
+            self.assertIn(new, ids, (old, new))
+        for old in ("bike-open", "bop-count", "bop-age", "bop-fines", "bike-blue-ticket-reading", "bike-blue-ticket-background", "planet-block"):
+            self.assertTrue(old in ids or old in aliases, old)  # 旧ページで共有されたアドレスが迷子にならない
+
+    def test_no_past_dated_promises(self):
+        text = self.s.get_text(" ")
+        self.assertNotIn("次回の更新予定", text)
+
+    def test_related_links_point_to_indexable_pages(self):
+        for a in self.s.select("#next a.related-card"):
+            page = BeautifulSoup((ROOT / "docs" / a["href"]).read_text(encoding="utf-8"), "html.parser")
+            self.assertFalse(page.select('meta[name="robots"][content*="noindex"]'), a["href"])
+
+    def test_builder_reproduces_the_committed_page(self):
+        source = layout.source_for_refresh(ROOT)
+        with tempfile.TemporaryDirectory() as temp:
+            redesign.build(source, Path(temp), "release", as_of=PUBLIC["updated_on"])
+            first = (Path(temp) / redesign.PAGE).read_text(encoding="utf-8")
+        self.assertEqual(first, self.html)
+
+    def test_type_render_is_deterministic(self):
+        source = layout.source_for_refresh(ROOT)
+        redesign.TYPE_LAYOUT = False
+        try:
+            with tempfile.TemporaryDirectory() as temp:
+                redesign.build(source, Path(temp), "release", as_of=PUBLIC["updated_on"])
+                old = (Path(temp) / redesign.PAGE).read_text(encoding="utf-8")
+        finally:
+            redesign.TYPE_LAYOUT = True
+        self.assertNotIn('content="type-v1"', old)
+        self.assertEqual(type_page.render(old, ROOT), type_page.render(old, ROOT))
+
+
+class StructureGuardTests(unittest.TestCase):
+    """入力のページの形が変わったとき、古い結論を出さずに止まる。"""
+
+    def test_stops_on_a_page_without_the_expected_parts(self):
+        with self.assertRaises(ValueError):
+            type_page.render("<html><head></head><body><main></main></body></html>", ROOT)
+
+
+if __name__ == "__main__":
+    unittest.main()
