@@ -30,6 +30,16 @@ def verified_selectors(source: str, root: Path, theme: str) -> dict[str, str]:
 
     public = json.loads((Path(root) / "data/public/themes" / f"{theme}.json").read_text(encoding="utf-8"))
     expected = BeautifulSoup(theme_section(path, public, "findings"), "html.parser").select_one("#findings")
+    if nodes[0].name == "details" and "fold" in (nodes[0].get("class") or []):
+        # 型のページ：同じ欄を折りたたみにしたもの。見出し・本文の文字と件数が、作り直した結果と同じかを見る
+        head = expected.select_one(".panel-title") or expected.find("h2")
+        body = expected.get_text(" ", strip=True).replace(head.get_text(" ", strip=True), "", 1)
+        shown_head = nodes[0].select_one("summary span").get_text(" ", strip=True)
+        shown_body = nodes[0].select_one(".body").get_text(" ", strip=True)
+        norm = lambda t: re.sub(r"\s+", "", t)
+        if norm(shown_head) != norm(head.get_text()) or norm(shown_body) != norm(body):
+            raise ValueError(f"{theme}: #findings の内容が、公開JSONから作り直した結果と一致しません")
+        return {"#findings": "公開JSONから欄を作り直して、見出し・本文の文字と件数の一致を確認した件数"}
     if str(nodes[0]) != str(expected):
         raise ValueError(f"{theme}: #findings の内容が、公開JSONから作り直した結果と一致しません")
     return {"#findings": "公開JSONから欄を作り直して一致を確認した件数"}

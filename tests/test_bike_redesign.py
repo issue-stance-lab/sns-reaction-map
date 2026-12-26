@@ -481,6 +481,8 @@ def vote_defs(text: str) -> tuple[str, str, str]:
 class RedesignCandidateTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls._type_layout = redesign.TYPE_LAYOUT  # 新デザインの部品の検査なので、型に組み直す前のページに掛ける（型のページは tests/test_bike_type_page.py）
+        redesign.TYPE_LAYOUT = False
         cls.tmp = tempfile.TemporaryDirectory()
         out = Path(cls.tmp.name)
         cls.source_path = layout.source_for_refresh(ROOT)
@@ -495,6 +497,7 @@ class RedesignCandidateTests(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
+        redesign.TYPE_LAYOUT = cls._type_layout
         cls.tmp.cleanup()
 
     def test_same_input_same_output(self):
@@ -766,6 +769,16 @@ class RedesignCandidateTests(unittest.TestCase):
 
 
 class LayoutTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # 更新経路の振る舞いを見る。型の並びは tests/test_bike_type_page.py
+        cls._type_layout = redesign.TYPE_LAYOUT
+        redesign.TYPE_LAYOUT = False
+
+    @classmethod
+    def tearDownClass(cls):
+        redesign.TYPE_LAYOUT = cls._type_layout
+
     def _root(self, temp: str) -> Path:
         root = Path(temp)
         shutil.copytree(ROOT / "configs", root / "configs")

@@ -157,7 +157,7 @@ def reason_rows(p, issue_id, ST, ids=True):
         got = [int(x[1].replace(',', '')) if x else (0 if zero_ok else None) for x in nb]
         if any(g is None for g in got) or sum(got) != want:
             raise ValueError(f'立場の内訳の合計が理由の件数と違う {issue_id} {code}: {bd} / {want}')
-        rows.append(f'<details class="rs" id="fr-r-{issue_id}-{E(code)}"><summary><span>{E(T(li.select_one(".fr-reason-name")))}</span><b>{E(T(li.select_one(".fr-reason-n b")))}件</b></summary>'
+        rows.append(f'<details class="rs" id="fr-r-{issue_id}-{E(code)}" data-reason="{E(code)}"><summary><span>{E(T(li.select_one(".fr-reason-name")))}</span><b>{E(T(li.select_one(".fr-reason-n b")))}件</b></summary>'
                     f'<p>{E(voice)}</p><p class="note">立場の内訳：{E(bd)}</p></details>')
     return rows, lis
 
@@ -188,7 +188,8 @@ def panel_html(issues, ST, unpub_text=None, image=None, extra=None):
                 body += f'<details class="rest"><summary>ほかの理由を開く（残り{len(rows) - 4}つ）</summary>' + ''.join(rows[4:]) + '</details>'
             for fine in p.select('.fr-reasons .fr-fine'):
                 if T(fine):
-                    body += f'<p class="note">{E(T(fine))}</p>'
+                    excluded = f' data-excluded="{E(fine["data-excluded"])}"' if fine.get('data-excluded') else ''   # 理由に入れなかった件数（検査が読む）
+                    body += f'<p class="note"{excluded}>{E(T(fine))}</p>'
         else:
             unpub.append(i['id'])
             empty = p.select_one('.fr-empty')
@@ -204,13 +205,16 @@ def panel_html(issues, ST, unpub_text=None, image=None, extra=None):
             links = [a['href'] for a in p.select('.fr-posts a[href*="x.com/"], .fr-posts a[href*="twitter.com/"]')]
             if len(links) < len(posts):
                 raise ValueError('元投稿のリンクが足りない ' + i['id'])
-            for li, url in zip(posts, links):
+            for li in posts:
                 ps = li.select('p')
                 label = li.select_one('.fr-post-label')
                 ph += (f'<article class="post"><p><b>{E(T(label))}</b></p><p>{E(T(ps[1]))}</p>'
-                       f'<p class="note">{E(T(li.select_one(".fr-fine")))}　<a href="{E(url)}" target="_blank" rel="noopener noreferrer">Xで元の投稿を開く</a></p></article>')
+                       f'<p class="note">{E(T(li.select_one(".fr-fine")))}</p></article>')
+            # 元のX投稿は、開いたときに埋め込みを読み込む（add_x_embeds が、この枠のリンクから最大2件の埋め込みに置き換える）
+            ph += (f'<details class="original-posts"><summary>X（旧Twitter）で元の投稿を開く（{len(posts)}件）</summary><p>'
+                   + '　'.join(f'<a href="{E(u)}" target="_blank" rel="noopener noreferrer">{E(u)}</a>' for u in links[:len(posts)]) + '</p></details>')
             body += f'<details class="rest"><summary>投稿の例（編集部の要約{len(posts)}件）</summary>{ph}</details>'
-        out += fold(f'issue-{i["id"]}', E(title), f'分類名「{E(i["key"])}」　{i["count"]:,}件', body)
+        out += fold(f'issue-{i["id"]}', E(title), f'分類名「{E(i["key"])}」　{i["count"]:,}件', body, 'issue-panel', f' data-issue-panel="{i["id"]}"')
     return out, unpub
 
 

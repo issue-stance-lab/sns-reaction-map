@@ -18,6 +18,10 @@ from scripts.bike_blue_ticket_connected import (
 
 
 def verified_selectors(source: str, root: Path) -> dict[str, str]:
+    if 'name="bike-type"' in source:
+        # 型のページ（scripts/bike_type_page.py）の件数は、欄ごとに元データから数え直す
+        from scripts.bike_type_provenance import verified_selectors as type_page
+        return type_page(source, root)
     if 'name="bike-layout"' in source:
         # 新デザイン（scripts/bike_layout.py）の件数は、論点の欄ごとに数え直す
         from scripts.bike_redesign_provenance import verified_selectors as redesign
