@@ -36,7 +36,8 @@ def verify(source: str, root: Path, topic: str, label: str) -> dict[str, str]:
     badge = _text(expected.select_one(".fv-status b"))
     status = _text(expected.select_one(".fv-status")).replace(badge, "", 1)
     ans = soup.select_one("#first-view .answer")
-    if ans is None or _text(ans.select_one(".enacted")) != badge or _text(ans.select_one(".who")) != status:
+    # 状態の文は、答えの小さな字（.who）か、答えの本文の中のどちらかに、そのまま出ていること（副首都は答えの文に続けて書き、小さな字には施行の文を置く）
+    if ans is None or _text(ans.select_one(".enacted")) != badge or status not in _text(ans):
         raise ValueError(f"{label}（型）: 冒頭の状態の文が、作り直した結果と違います")
     want_buttons = [(b["data-fv-choice"], b["data-fv-against"], _text(b)) for b in expected.select(".fv-vote button")]
     got_buttons = [(b["data-fv-choice"], b["data-fv-against"], _text(b)) for b in soup.select("#vote .fv-vote button[data-fv-choice]")]
