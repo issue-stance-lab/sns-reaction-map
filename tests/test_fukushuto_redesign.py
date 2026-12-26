@@ -350,6 +350,8 @@ def protected(text: str, name: str) -> str:
 class RedesignCandidateTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls._type_layout = redesign.TYPE_LAYOUT  # 新デザインの部品の検査なので、型に組み直す前のページに掛ける（型のページは tests/test_fukushuto_type_page.py）
+        redesign.TYPE_LAYOUT = False
         cls.tmp = tempfile.TemporaryDirectory()
         out = Path(cls.tmp.name)
         cls.source_path = layout.source_for_refresh(ROOT)
@@ -364,6 +366,7 @@ class RedesignCandidateTests(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
+        redesign.TYPE_LAYOUT = cls._type_layout
         cls.tmp.cleanup()
 
     def test_same_input_same_output(self):
@@ -572,6 +575,8 @@ class CompactReadingTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        cls._type_layout = redesign.TYPE_LAYOUT  # 新デザインの部品の検査なので、型に組み直す前のページに掛ける（型のページは tests/test_fukushuto_type_page.py）
+        redesign.TYPE_LAYOUT = False
         cls.tmp = tempfile.TemporaryDirectory()
         cls.source_path = layout.source_for_refresh(ROOT)
         cls.source = cls.source_path.read_text(encoding="utf-8")
@@ -584,6 +589,7 @@ class CompactReadingTests(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
+        redesign.TYPE_LAYOUT = cls._type_layout
         cls.tmp.cleanup()
 
     def test_reading_folds_start_closed(self):
@@ -685,6 +691,15 @@ class CompactReadingTests(unittest.TestCase):
 
 
 class LayoutTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls._type_layout = redesign.TYPE_LAYOUT  # 新デザインの部品の検査なので、型に組み直す前のページに掛ける（型のページは tests/test_fukushuto_type_page.py）
+        redesign.TYPE_LAYOUT = False
+
+    @classmethod
+    def tearDownClass(cls):
+        redesign.TYPE_LAYOUT = cls._type_layout
+
     def _root(self, temp: str) -> Path:
         root = Path(temp)
         shutil.copytree(ROOT / "configs", root / "configs")
