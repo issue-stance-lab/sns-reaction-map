@@ -59,6 +59,8 @@ VOTE_CHOICE = "choiceIdx:issueIndex*stances.length+stanceIndex"
 # 新ページでは結果をその場に出すだけにする。元HTMLのこの1文が変わったら止まる
 VOTE_ARENA_SCROLL = ("if(shouldScroll!==false)setTimeout(function(){document.getElementById('issue-arena-section')"
                      ".scrollIntoView({behavior:'smooth'});},450);")
+# 型（docs/site-type.css）の並びに組み直すか。免許返納・消費税減税・憲法改正・生成AIと著作権・賃貸・皇室典範・自転車の青切符・副首都と同じ。旧デザインの検査だけを回すテストは False にする
+TYPE_LAYOUT = True
 PROTECTED_BLOCKS = ("SEO_META", "ARTICLE_JSON_LD")
 INTEGRATIONS = ("ADSENSE_TAG", "GA_TAG")
 OPENING_ID = "school-nickname-open"
@@ -589,6 +591,12 @@ def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path
     except ImportError:
         from first_view import apply as add_first_view  # type: ignore[no-redef]
     page = add_first_view(page, "school-nickname-ban", root)  # 最初の1画面（configs/first-view.json）
+    if TYPE_LAYOUT:
+        try:
+            from .nickname_type_page import render as to_type_page
+        except ImportError:
+            from nickname_type_page import render as to_type_page  # type: ignore[no-redef]
+        page = to_type_page(page, root, mode, as_of)  # 型（docs/site-type.css）の並びに組み直す
     temporary.write_text(page, encoding="utf-8")
     temporary.replace(target)
     manifest = {
