@@ -25,6 +25,10 @@ try:
     from . import type_page_lib as L
 except ImportError:  # scripts/ を import 経路に入れて直接動かすとき
     import type_page_lib as L  # type: ignore[no-redef]
+try:
+    from . import minority_card_lib as MC
+except ImportError:
+    import minority_card_lib as MC  # type: ignore[no-redef]
 
 E, T, one, fold, fix = L.E, L.T, L.one, L.fold, L.fix
 TOPIC = "bukatsu-chiiki"
@@ -458,5 +462,6 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
         from .bukatsu_redesign.x_embeds import add_x_embeds  # type: ignore[no-redef]  # noqa: PLC0415
 
     out = L.close_void_tags_everywhere(add_x_embeds(out))
+    out = MC.wire_page(out, TOPIC)  # 投票後のカード「投稿で語られた割合」（読むだけ。scripts/minority_card_lib.py）
     # add_x_embeds が属性を並べ替える。部活動の最新の型の印は、他の検査・生成器が「name の次に content」の形で探すので、その形に戻す
     return out.replace('<meta content="redesign-v2" name="bukatsu-layout"/>', '<meta name="bukatsu-layout" content="redesign-v2"/>')

@@ -226,7 +226,8 @@
 <!-- FIRST_VIEW_HEAD_START -->
 <script defer="" src="first-view.js?v=1"></script>
 <!-- FIRST_VIEW_HEAD_END -->
-<style>.x-embed{margin:20px 0;padding:0 0 18px;border-bottom:1px solid #dce6ee;min-width:0}.x-embed-host{max-width:550px;width:100%;margin:auto}.x-embed-host iframe{max-width:100%!important}.x-original-link{display:inline-block;font-size:12px;min-height:32px}.x-embed-status{margin:8px 0}.x-embed-host .twitter-tweet{margin:0 auto!important}</style></head>
+<style>.x-embed{margin:20px 0;padding:0 0 18px;border-bottom:1px solid #dce6ee;min-width:0}.x-embed-host{max-width:550px;width:100%;margin:auto}.x-embed-host iframe{max-width:100%!important}.x-original-link{display:inline-block;font-size:12px;min-height:32px}.x-embed-status{margin:8px 0}.x-embed-host .twitter-tweet{margin:0 auto!important}</style><link rel="stylesheet" href="minority-card.css?v=1"/>
+</head>
 <body class="bukatsu-type">
 <script>(function(){var ids=["bukatsu-chiiki-hiyo", "bukatsu-chiiki-kakusa", "bukatsu-chiiki-kyoiku", "bukatsu-chiiki-kyoin", "bukatsu-chiiki-seido", "bukatsu-chiiki-sonota", "bukatsu-chiiki-ukezara"],h=decodeURIComponent(location.hash.slice(1));if(ids.indexOf(h)>=0)history.replaceState(null,'','#issue-'+h);})();</script>
 <header class="site-header modern-site-header theme-site-header"><div class="shell header-inner"><a aria-label="SNS反応まっぷ トップ" class="logo" href="./"><img alt="" class="logo-mark" src="images/brand/mark.svg"/><span class="logo-text">SNS反応まっぷ</span></a><nav aria-label="メインナビゲーション" class="main-nav"><a href="./#topics">テーマ一覧</a><a class="primary-button" href="./#entries">疑問から探す</a></nav></div></header>
@@ -2283,6 +2284,7 @@ SNS上の意見の推移（2026年12月6日時点）。世論調査ではあり�
   };
 })();
 </script>
+<script src="minority-card.js?v=1" data-json="data/themes/bukatsu-chiiki.json" data-event="bukatsu-chiiki-vote:result" data-ids="bukatsu-chiiki-hiyo,bukatsu-chiiki-ukezara,bukatsu-chiiki-kyoin,bukatsu-chiiki-kyoiku,bukatsu-chiiki-kakusa,bukatsu-chiiki-seido,bukatsu-chiiki-sonota"></script>
 <script>
 (function(){
   'use strict';
@@ -2323,7 +2325,7 @@ SNS上の意見の推移（2026年12月6日時点）。世論調査ではあり�
     var iss=VOTE_ISSUES[issueIdx];
     var st=STANCES[stanceIdx];
     var arenaIdx=V2I[issueIdx];
-    selIssue=issueIdx;
+    selIssue=issueIdx;document.dispatchEvent(new CustomEvent('bukatsu-chiiki-vote:result',{detail:{issueIdx:issueIdx}}));
     step1.style.display='none';step2.style.display='none';result.style.display='block';
     document.getElementById('vote-position-label').textContent='論点：'+iss.k+'　賛否：'+st.k;
     document.getElementById('vote-position-text').textContent=iss.desc;
