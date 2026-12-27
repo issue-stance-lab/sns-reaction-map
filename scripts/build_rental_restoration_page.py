@@ -245,7 +245,7 @@ def build_body(data: dict, content: dict, theme_seo: dict, period: str) -> str:
 <div class="rr-page">
 <header class="rr-head"><p class="rr-crumb">暮らし・お金 ／ 賃貸の退去費用</p><h1>退去費用</h1>
 <div class="theme-byline"><b>SNS反応まっぷ編集部</b><span>更新 <time datetime="{theme_seo['dateModified']}">{jp(theme_seo['dateModified'])}</time></span><span>収集 {data['collected']}件・意見 {data['opinions']}件</span><a href="about.html#method">調査方法 ›</a></div>
-<p class="rr-lead">困ったときに検索する6つの疑問に、民法と国土交通省のガイドラインで答えます。そのあとに並べたのは、SNSの意見の割れ方です。</p>
+<p class="rr-lead">{esc(content["lead"])}</p>
 <!-- RESEARCH_CONDITIONS_START --><div class="cap-research" id="research-conditions"><p class="caution" id="caution">Yahoo!リアルタイム検索で集めた公開投稿のサンプルです。社会全体の世論調査ではありません。<br/>取得期間: {period}／収集{data['collected']}件・<b>意見{data['opinions']}件</b>／更新 {theme_seo['dateModified']}</p></div><!-- RESEARCH_CONDITIONS_END -->
 <nav class="rr-index" aria-label="この記事で答える疑問"><ol>{index}</ol></nav></header>
 {vote_tools()}{sections}
