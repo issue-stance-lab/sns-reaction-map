@@ -10,8 +10,10 @@ import subprocess
 from pathlib import Path
 import yaml
 
-ISSUES = ['抑止・安全保障','原子力の安全・法制度','費用・優先順位','技術・運用・人員','核兵器・国際関係','検討の進め方','その他']
-STANCES = ['賛成','反対','条件付き・慎重','中立・情報']
+try:
+    from .nuclear_submarine_taxonomy import ISSUES, STANCES
+except ImportError:
+    from nuclear_submarine_taxonomy import ISSUES, STANCES
 MODEL = 'deepseek-v4.1-flash'
 PROVIDER = 'opencode-go'
 

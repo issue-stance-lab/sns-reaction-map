@@ -63,9 +63,10 @@ def theme_block(source, published, next_date):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--publication-date',required=True,help='承認後の実際の公開日 YYYY-MM-DD')
-    p.add_argument('--stage',type=Path,default=ROOT/'.staging/nuclear-submarine/completion',help='本文確認済みの候補')
+    p.add_argument('--stage',type=Path,default=ROOT/'.staging/nuclear-submarine/intensity-wave-v2',help='最終の本文確認済み候補')
+    p.add_argument('--origin-stage',type=Path,default=ROOT/'.staging/nuclear-submarine/completion',help='初回の収集と確認記録')
     p.add_argument('--output',required=True,type=Path,help='非公開の候補ディレクトリ')
-    a=p.parse_args(); new_opinions=count_new_opinions(a.stage); published,next_date=dates(a.publication_date,new_opinions)
+    a=p.parse_args(); new_opinions=count_new_opinions(a.origin_stage); published,next_date=dates(a.publication_date,new_opinions)
     out=a.output.resolve()
     staging_root=(ROOT/'.staging').resolve()
     if out == staging_root or not out.is_relative_to(staging_root):

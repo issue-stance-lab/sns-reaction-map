@@ -211,6 +211,10 @@ def check_vote_registration(slug: str, html_path: str) -> None:
     topic = re.search(r"var TOPIC\s*=\s*'([^']+)'", html) or re.search(
         r"""topic_id['"]?\s*[:=]\s*['"]([^'"]+)['"]""", html
     )
+    first_view = False
+    if not topic:
+        topic = re.search(r'data-fv-topic=["\']([^"\']+)["\']', html)
+        first_view = topic is not None
     if not topic:
         warn("投票トピック登録", "ページから TOPIC を読み取れなかった（手で確認すること）")
         return
@@ -222,6 +226,16 @@ def check_vote_registration(slug: str, html_path: str) -> None:
             f"{topic_id} が TOPIC_CHOICES に無い。投票は invalid_topic で全部弾かれる"
             "（ページ側は無言で失敗する）",
         )
+        return
+
+    if first_view:
+        choices = [int(value) for value in re.findall(r'data-fv-choice=["\'](\d+)["\']', html)]
+        expected = registered[topic_id]
+        if sorted(choices) != list(range(expected)):
+            ng("投票選択肢数", f"{topic_id}: ページの選択肢 {choices} / 登録 {expected}件")
+        else:
+            ok("投票選択肢数", f"{topic_id} = {expected}")
+        warn("supabase デプロイ", "index.ts の変更は公開時に投票先のデプロイが必要です")
         return
 
     issues = re.search(r"var VOTE_ISSUES\s*=\s*\[(.*?)\];", html, re.S)
