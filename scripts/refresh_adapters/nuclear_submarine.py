@@ -24,8 +24,12 @@ def build(root: Path, stage: Path, current_date: str) -> dict[Path, Path]:
     refresh_completion.validate(root, TOPIC, candidate, stage / 'editorial-completion.json', wave_path=stage/'new-only.json')
     before = (root / PAGE).read_text(encoding='utf-8')
     rows = json.loads(candidate.read_text(encoding='utf-8'))
-    first = build_nuclear_submarine_page.build(rows, root=root)
-    second = build_nuclear_submarine_page.build(rows, root=root)
+    seo = json.loads((root / 'configs/theme-seo.json').read_text(encoding='utf-8'))
+    theme = next((entry for entry in seo['themes'] if entry.get('id') == TOPIC), None)
+    if theme is None:
+        raise ValueError('公開SEO設定と公開日が未確定です')
+    first = build_nuclear_submarine_page.apply_seo(build_nuclear_submarine_page.build(rows, root=root), theme, seo)
+    second = build_nuclear_submarine_page.apply_seo(build_nuclear_submarine_page.build(rows, root=root), theme, seo)
     if first != second:
         raise ValueError('同一入力からのページ生成結果が一致しません')
     if vote_fingerprint(before) != vote_fingerprint(first):

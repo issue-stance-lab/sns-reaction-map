@@ -19,7 +19,7 @@ class NuclearPageTest(unittest.TestCase):
     def test_production_assets_and_no_post_text(self):
         result = page.build([row('1', '賛成'), row('2', '反対')])
         self.assertNotIn('非公開本文', result)
-        self.assertNotIn('noindex', result)
+        self.assertIn('noindex', result)
         self.assertIn('vote-config.js', result)
         self.assertIn('location.hostname!=="sns-reaction-map.jp"', result)
         self.assertIn('id="vote-redo-btn"', result)

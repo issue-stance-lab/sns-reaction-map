@@ -15,6 +15,8 @@ class NuclearAdapterTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp);stage=root/'stage';stage.mkdir();(root/'docs').mkdir();(root/'configs').mkdir()
             cfg=ROOT/'configs/nuclear-submarine-reaction-map.json';(root/'configs/nuclear-submarine-reaction-map.json').write_bytes(cfg.read_bytes())
+            seo={'site_url':'https://example.jp/','organization':{'name':'編集部','url':'about.html'},'themes':[{'id':'nuclear-submarine','headline':'原潜の保有','display_headline':'原子力潜水艦を保有する？','description':'説明','url':'nuclear.html','image':'ogp/default.png','datePublished':'2026-12-28','dateModified':'2026-12-28'}]}
+            (root/'configs/theme-seo.json').write_text(json.dumps(seo,ensure_ascii=False),encoding='utf-8')
             (root/adapter.PAGE).write_text(build(rows),encoding='utf-8');(stage/'cumulative-candidate.json').write_text(json.dumps(rows,ensure_ascii=False),encoding='utf-8')
             with patch.object(adapter.refresh_completion,'validate') as validate:
                 result=adapter.build(root,stage,'2026-12-28')
