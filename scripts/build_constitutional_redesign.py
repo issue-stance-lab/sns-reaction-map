@@ -554,6 +554,11 @@ def build(source_page: Path, output_dir: Path, mode: str = "preview", root: Path
         from constitutional_type_page import render as to_type_page  # type: ignore[no-redef]
     if TYPE_LAYOUT:
         page = to_type_page(page, root, mode, as_of)  # 型（docs/site-type.css）の並びに組み直す
+    try:
+        from .search_entry_metadata import apply as apply_search_metadata
+    except ImportError:
+        from search_entry_metadata import apply as apply_search_metadata
+    page = apply_search_metadata(page, root, "constitutional-amendment")
     temporary.write_text(page, encoding="utf-8")
     temporary.replace(target)
     manifest = {
