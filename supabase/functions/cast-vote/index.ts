@@ -27,6 +27,7 @@ const TOPIC_CHOICES: Record<string, number> = {
   "henoko-student-accident-stance-v1": 4,
   "koshitsu-tenpakai-stance-v1": 4,
   "nuclear-submarine-stance-v1": 4,
+  "proportional-seat-reduction-stance-v1": 4,
   "rental-restoration-stance-v1": 4,
   "school-nickname-ban-stance-v1": 4,
 };
