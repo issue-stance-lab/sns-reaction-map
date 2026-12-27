@@ -27,6 +27,8 @@ EXPECTED = {
     "koshitsu-tenpakai": [("男系維持 vs 女系容認", "patrilineal-matrilineal"), ("旧宮家男系男子の養子制度", "former-royal-adoption"),
                           ("国会審議・成立手続き", "legislative-process"), ("女性天皇と女系天皇の違い", "female-emperor"),
                           ("愛子さま・皇族の地位", "princess-aiko"), ("その他・判断困難", "other")],
+    "constitutional-amendment": [("改憲全般", "general"), ("9条・自衛隊", "article9"), ("緊急事態条項", "emergency"),
+                                 ("国民投票・広告", "referendum"), ("政党・発議手続き", "procedure"), ("情報・議論の質", "deliberation")],
 }
 PAGE_FILES = {t: f"{t}-reaction-map.html" for t in MC.THEMES}
 
