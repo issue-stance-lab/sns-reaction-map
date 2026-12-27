@@ -25,7 +25,7 @@ class NuclearStagingTest(unittest.TestCase):
         page = module.render(rows)
         self.assertEqual(page, module.render(rows))
         self.assertIn('意見2件。署名・定型1件', page)
-        self.assertIn('意見3件中約66.7％', page)
+        self.assertIn('3件中、反対2件で約66.7％', page)
         self.assertNotIn('公開してはいけない投稿本文', page)
         self.assertIn('window.SNS_VOTE_CONFIG={}', page)
 
@@ -39,10 +39,10 @@ class NuclearStagingTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             source = Path(d) / 'in.json'
             source.write_text(json.dumps([row('1','賛成')], ensure_ascii=False))
-            result = subprocess.run([sys.executable, str(SCRIPT), '--input', str(source), '--output', str(ROOT / 'docs/nuclear-submarine-reaction-map.html')], capture_output=True, text=True)
+            result = subprocess.run([sys.executable, str(SCRIPT), '--input', str(source), '--output', str(ROOT / 'docs/nuclear-staging-forbidden-test.html')], capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('公開ゲート未完了', result.stderr)
-            self.assertFalse((ROOT / 'docs/nuclear-submarine-reaction-map.html').exists())
+            self.assertFalse((ROOT / 'docs/nuclear-staging-forbidden-test.html').exists())
 
 if __name__ == '__main__':
     unittest.main()
