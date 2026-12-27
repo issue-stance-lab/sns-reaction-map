@@ -29,6 +29,8 @@ EXPECTED = {
                           ("愛子さま・皇族の地位", "princess-aiko"), ("その他・判断困難", "other")],
     "constitutional-amendment": [("改憲全般", "general"), ("9条・自衛隊", "article9"), ("緊急事態条項", "emergency"),
                                  ("国民投票・広告", "referendum"), ("政党・発議手続き", "procedure"), ("情報・議論の質", "deliberation")],
+    "bukatsu-chiiki": [("費用・家庭負担", "hiyo"), ("受け皿・指導者", "ukezara"), ("教員の働き方", "kyoin"), ("教育的意義・機会", "kyoiku"),
+                       ("地域格差", "kakusa"), ("制度・移行プロセス", "seido"), ("その他・わからない", "sonota")],
 }
 PAGE_FILES = {t: f"{t}-reaction-map.html" for t in MC.THEMES}
 
