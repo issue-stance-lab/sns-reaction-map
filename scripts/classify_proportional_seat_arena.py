@@ -10,8 +10,7 @@ import subprocess
 from pathlib import Path
 import yaml
 
-ISSUES = ['民意・多様な代表','定数・人口と議会機能','小選挙区との配分','議席配分方式・制度設計','審議・進め方','政治不信・改革の優先順位','その他']
-STANCES = ['比例削減に賛成','比例削減に反対','条件付き・慎重','中立・情報']
+from proportional_seat_reduction_taxonomy import ISSUES, STANCES
 MODEL = 'deepseek-v4.1-flash'
 PROVIDER = 'opencode-go'
 

@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 from build_defense_funding_staging import render
 from verified_stage import verify
+from additional_theme_page import decorate
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPIC = 'defense-funding-stance-v1'
@@ -39,7 +40,7 @@ def build(rows):
     page, count = re.subn(r'<script>document\.querySelectorAll\(.*?</script></body></html>\Z', lambda _: redo, page, flags=re.S)
     if count != 1 or 'noindex,nofollow' not in page or 'data-fv-topic="' + TOPIC + '"' not in page:
         raise ValueError('投票部分の変換を確認できません')
-    return page
+    return decorate(page, rows, "defense-funding")
 
 
 def main():

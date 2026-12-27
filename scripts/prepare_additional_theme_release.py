@@ -44,7 +44,6 @@ def build(theme, publication_date, output):
     new_registry = text[:match.start(2)] + block + text[match.end(2):]
     page = importlib.import_module(MODULES[theme]).build(json.loads((stage/'cumulative-candidate.json').read_text(encoding='utf-8')))
     # SEO生成器がメタデータをまとめて差し替える位置を設ける。
-    page = page.replace('<title>', '<meta name="description" content=""><title>', 1)
     page = apply(page, draft, site)
     cases = json.loads((ROOT/'configs/site-cases.json').read_text(encoding='utf-8'))
     case = json.loads((ROOT/'configs/release-drafts'/f'{theme}-case.json').read_text(encoding='utf-8'))
