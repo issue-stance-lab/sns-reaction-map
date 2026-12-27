@@ -182,7 +182,8 @@ def render(page: str, root: Path, mode: str = "release", as_of: str | None = Non
     status_text = T(fv.select_one(".fv-status")).replace(status_b, "", 1).strip()
     fact = T(fv.select_one(".fv-fact"))
     fnote = T(fv.select_one(".fv-note"))
-    answer = status_text + "。" + fact
+    lead = T(one(".nop-lead", opening))
+    answer = lead.split("。", 1)[0] + "。" + status_text + "。" + fact
     who = fnote
 
     # ---------------- 国の資料の答え（Q1 本当に禁止なの？／Q2 なぜ始まったの？） ----------------
