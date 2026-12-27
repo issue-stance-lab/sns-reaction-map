@@ -23,7 +23,8 @@ def classify_batch(batch, *, runner=subprocess.run):
               '世論調査の数字への感想だけで本人の賛否を推測しない。関連なしなら relevant=false、opinion=false、issue=その他、stance=中立・情報。'
               '関連ありでも意見なしなら opinion=false、stance=中立・情報。'
               f'issue は {json.dumps(ISSUES, ensure_ascii=False)}、stance は {json.dumps(STANCES, ensure_ascii=False)} のいずれか。'
-              '各要素に id、relevant、opinion、issue、stance、summary（原文を転載しない40字以下）、confidence を持つJSON配列だけを返す。入力: '
+              'intensity は表現の強さで low（控えめ）、medium（明確）、high（強い断定や激しい非難）のいずれか。'
+              '各要素に id、relevant、opinion、issue、stance、intensity、summary（原文を転載しない40字以下）、confidence を持つJSON配列だけを返す。入力: '
               + json.dumps(payload, ensure_ascii=False))
     proc = runner(['hermes','--oneshot',prompt], capture_output=True, text=True, timeout=240)
     text = (proc.stdout or '') + '\n' + (proc.stderr or '')
@@ -44,6 +45,7 @@ def classify_batch(batch, *, runner=subprocess.run):
     for source, c in zip(batch, data):
         if (c.get('issue') not in ISSUES or c.get('stance') not in STANCES
                 or type(c.get('relevant')) is not bool or type(c.get('opinion')) is not bool
+                or c.get('intensity') not in ('low','medium','high')
                 or type(c.get('confidence')) not in (int, float) or not 0 <= c['confidence'] <= 1):
             raise ValueError('分類結果が論点体系と一致しません')
         if not c['relevant']:

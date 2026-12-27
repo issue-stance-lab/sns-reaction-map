@@ -14,7 +14,7 @@ class ClassifierTest(unittest.TestCase):
         self.assertEqual(issues,set(classifier.ISSUES))
         self.assertEqual(stances,set(classifier.STANCES))
     def test_model_output_is_normalized(self):
-        value=[{'id':0,'relevant':True,'opinion':True,'issue':'その他','stance':'賛成','summary':'意見','confidence':0.9}]
+        value=[{'id':0,'relevant':True,'opinion':True,'issue':'その他','stance':'賛成','summary':'意見','confidence':0.9,'intensity':'medium'}]
         run=lambda *args,**kw:SimpleNamespace(stdout=json.dumps(value),stderr='',returncode=0)
         row=classifier.classify_batch([{'tweet_id':'1','text':'本文'}],runner=run)[0]
         self.assertEqual(row['classification']['main_issue'],'その他')
