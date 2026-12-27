@@ -139,6 +139,8 @@ class TypePageTests(unittest.TestCase):
         # 2問目のボタン（7論点×3立場）はスクリプトが作る。そのスクリプトが旧ページと同じであることを下で確かめる
         js_old = next(sc.string for sc in old.select("script") if sc.string and "var TOPIC='ai-copyright-issue-stance-v1'" in sc.string)
         js_new = next(sc.string for sc in self.s.select("script") if sc.string and "var TOPIC='ai-copyright-issue-stance-v1'" in sc.string)
+        # 投票後のカード用の合図1行（minority_card_lib）だけが増える。送信の計算式・保存は同じ
+        js_new = re.sub(r"document\.dispatchEvent\(new CustomEvent\('ai-copyright-vote:result',\{detail:\{issueIdx:issueIdx\}\}\)\);", "", js_new)
         self.assertEqual(js_old, js_new)
         self.assertIn("choiceIdx", js_new)
         for name in ("vote-config.js", "vote-store.js", "first-view.js"):
