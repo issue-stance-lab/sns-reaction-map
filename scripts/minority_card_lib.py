@@ -46,7 +46,7 @@ def event_name(theme: str) -> str:
 
 # カードに出す論点名を、投票ボタンの名前に揃えるテーマ（公開データの論点名と言葉がずれているテーマだけ。1テーマずつ足す）
 # 「その他」は投稿の区分の名前なので、投票ボタンの「その他・わからない」ではなく公開データの「その他」のまま出す
-LABELED: tuple[str, ...] = ("ai-copyright",)
+LABELED: tuple[str, ...] = ("ai-copyright", "koshitsu-tenpakai")
 
 
 def vote_labels(vote_js: str) -> list[str]:
