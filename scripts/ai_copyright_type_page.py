@@ -29,6 +29,10 @@ try:
     from .elderly_type_page import _close_void_tags, _top_level_blocks
 except ImportError:
     from elderly_type_page import _close_void_tags, _top_level_blocks  # type: ignore[no-redef]
+try:
+    from . import minority_card_lib as MC
+except ImportError:
+    import minority_card_lib as MC  # type: ignore[no-redef]
 
 TOPIC = "ai-copyright"
 PAGE_NAME = "ai-copyright-reaction-map.html"
@@ -704,7 +708,8 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
     # X投稿は開いたときに読み込む（他テーマと同じ部品）
     from bukatsu_redesign.x_embeds import add_x_embeds  # noqa: PLC0415
 
-    return _close_void_tags_everywhere(add_x_embeds(out))
+    # 投票後のカード「投稿で語られた割合」（読むだけ。scripts/minority_card_lib.py）
+    return MC.wire_page(_close_void_tags_everywhere(add_x_embeds(out)), TOPIC)
 
 
 VOID_TAGS = "area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr"
