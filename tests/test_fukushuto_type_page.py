@@ -45,7 +45,7 @@ class TypePageTests(unittest.TestCase):
         self.assertEqual(len(self.s.select('meta[name="fukushuto-layout"]')), 1)  # 更新経路（fukushuto_layout）が新デザインの印として読む
         hrefs = [x["href"] for x in self.s.select('link[rel="stylesheet"]')]
         self.assertIn("site-type.css?v=1", hrefs)
-        self.assertIn("fukushuto-type.css?v=1", hrefs)
+        self.assertIn(f"fukushuto-type.css?v={type_page.CSS_VERSION}", hrefs)
         for gone in ("topic-modern.css", "first-view.css"):
             self.assertFalse([h for h in hrefs if h.startswith(gone)], gone)  # 旧CSSを読まない
         self.assertEqual(self.s.body["class"], ["fukushuto-type"])

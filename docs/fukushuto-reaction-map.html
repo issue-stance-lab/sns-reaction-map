@@ -122,7 +122,7 @@
 <!-- FAQ_JSON_LD_END -->
 <link href="site-header-footer.css" rel="stylesheet"/>
 <link href="site-type.css?v=1" rel="stylesheet"/>
-<link href="fukushuto-type.css?v=1" rel="stylesheet"/>
+<link href="fukushuto-type.css?v=2" rel="stylesheet"/>
 <style id="legacy-planet-css">.legacy-planet{--ai:#24407a;--ink:#1b2636;--line:#d9d3c4;--muted:#5b6575;--paper:#f5f2ea;}
 .fu-research{margin:10px 0 0}
 .fu-research .caution{margin:0;font-size:13px;line-height:1.75;color:var(--muted)}
@@ -1376,6 +1376,7 @@ try {
 </div>
 <footer class="site-footer"><img alt="" class="footer-landscape" loading="lazy" src="images/site-v2/footer-map.svg"/><div class="footer-inner"><div><div class="footer-brand"><img alt="" src="images/brand/mark.svg"/><h3>SNS反応まっぷ</h3></div><p>SNSの公開投稿サンプルから、意見が割れる理由と論点を整理する独立メディアプロジェクトです。</p></div><div><h4>テーマ</h4><div class="footer-links"><a href="consumption-tax-cut-reaction-map.html">消費税減税</a><a href="elderly-license-revocation-reaction-map.html">高齢者の運転免許返納</a><a href="constitutional-amendment-reaction-map.html">憲法改正論議</a></div></div><div><h4>サイト情報</h4><div class="footer-links"><a href="about.html">サイトについて</a><a href="/">Issue Stance Labについて</a><a href="about.html#operator">運営者情報</a><a href="about.html#method">調査・編集方法</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdySbMYxEsLOYmI4jsqjIkSGl6WHF78qLlypOmXAg9tVDy2FQ/viewform" rel="noopener" target="_blank">お問い合わせ・訂正依頼</a><a href="privacy.html">プライバシーポリシー</a><a href="disclaimer.html">免責事項</a><a href="image-policy.html">画像制作方針</a></div></div></div><div class="footer-bottom"><span>© 2025–2026 SNS反応まっぷ</span><span>公開投稿のサンプルをAIで論点整理</span></div></footer>
 <script>window.FukushutoReading={select:function(id){var t=document.getElementById('issue-'+id);if(!t)return false;for(var d=t.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;return true;}};</script>
+<script src="fukushuto-minority-card.js?v=1"></script>
 <script>
 (function(){
   var TOPIC='fukushuto-issue-stance-v1';
@@ -1417,6 +1418,7 @@ try {
     var st=STANCES[stanceIdx];
     var arenaIdx=V2I[issueIdx];
     selIssue=issueIdx;
+    document.dispatchEvent(new CustomEvent('fukushuto-vote:result',{detail:{issueIdx:issueIdx}}));
     step1.style.display='none';
     step2.style.display='none';
     result.style.display='block';
