@@ -277,3 +277,20 @@ themes:
     published_at: 2026-12-12
     updated_at: 2026-12-12
     collect_delta: 287
+  nuclear-submarine:
+    title: 原子力潜水艦の保有
+    html: docs/nuclear-submarine-reaction-map.html
+    sample_file: social-samples/nuclear-submarine_hermes_arena_classified.json
+    refresh_config: configs/topics/nuclear-submarine.yaml
+    sample_period: "2026-12-27"
+    sample_period_source: fetched_at_only
+    sample_source: Yahooリアルタイム検索
+    collect: done
+    classify: partial
+    classify2d: n-a
+    main_issue: partial
+    page_v3: todo
+    manga_data: todo
+    manga_img: todo
+    published: todo
+    page_update_mode: migration
