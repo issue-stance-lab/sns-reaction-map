@@ -29,6 +29,8 @@ except ImportError:  # scripts/ を import 経路に入れて直接動かすと�
 E, T, one, fold, fix = L.E, L.T, L.one, L.fold, L.fix
 TOPIC = "fukushuto"
 PAGE_NAME = "fukushuto-reaction-map.html"
+CSS_VERSION = "2"  # fukushuto-type.css の版（変えたら上げる）。共有の site-type.css の版は変えない
+MINORITY_CARD_VERSION = "1"  # fukushuto-minority-card.js の版
 KEYS = ["法案賛成・推進", "法案反対", "中立・情報"]  # 山なみのデータでの立場の名前（内訳の文の中の名前でもある）
 SHORT = ["賛成・推進", "反対", "中立・情報"]  # 冒頭の凡例と同じ
 CLS = ["c-yes", "c-no", "c-mid"]
@@ -329,7 +331,7 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
     planet_style = f'\n<style id="legacy-planet-css">{L.planet_css(root, "scripts/fukushuto_redesign", PLANET_SELECTORS, (":root", "body.fukushuto-layout"))}</style>'
     for tag in ('<link rel="stylesheet" href="fukushuto-type.css?v=1"/>', '<link rel="stylesheet" href="fukushuto-type.css?v=1">'):
         if tag in out:
-            out = out.replace(tag, tag + planet_style, 1)
+            out = out.replace(tag, tag.replace("?v=1", f"?v={CSS_VERSION}") + planet_style, 1)
             break
     if "legacy-planet-css" not in out:
         raise ValueError("型のページ: 型のCSSの読み込みが見つかりません")
@@ -388,7 +390,12 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
     legacy_hash = (f"(function(){{var ids={issue_ids},h=decodeURIComponent(location.hash.slice(1));"
                    "if(ids.indexOf(h)>=0)history.replaceState(null,'','#issue-'+h);})();")
     out = out.replace('<body class="fukushuto-type">\n', f'<body class="fukushuto-type">\n<script>{legacy_hash}</script>\n', 1)
-    tail = (f'<script>{reading_shim}</script>\n<script>{vote_js}</script>\n'
+    # 投票後のカード用に、結果を出した直後に合図を1つ出す（送信・保存・件数には触れない。カードは公開JSONを読むだけ）
+    signal = "selIssue=issueIdx;\n    step1.style.display='none';"
+    if vote_js.count(signal) != 1:
+        raise ValueError("型のページ: 投票の結果表示の位置が見つかりません")
+    vote_js = vote_js.replace(signal, "selIssue=issueIdx;\n    document.dispatchEvent(new CustomEvent('fukushuto-vote:result',{detail:{issueIdx:issueIdx}}));\n    step1.style.display='none';", 1)
+    tail = (f'<script>{reading_shim}</script>\n<script src="fukushuto-minority-card.js?v={MINORITY_CARD_VERSION}"></script>\n<script>{vote_js}</script>\n'
             f'<script>{glue}</script>\n<script>{alias}</script>\n<script>{restore}</script>\n')
     out = out.replace('<script src="share-x-btn.js"></script>', tail + '<script src="share-x-btn.js"></script>', 1)
     try:
