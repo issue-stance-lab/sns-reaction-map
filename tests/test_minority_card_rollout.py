@@ -39,6 +39,8 @@ EXPECTED = {
     "henoko-student-accident": [("政治的中立性", "neutrality"), ("安全管理・事故原因", "safety"), ("追悼と被害者の尊厳", "victim-dignity"),
                                 ("平和教育の萎縮", "peace-education"), ("政治利用・基地問題", "base-politics"), ("報道・行政の伝え方", "public-response")],
 }
+# 論点名がずれていて、まだカードの名前を投票ボタンに揃えていないテーマ（揃えたら、そのテーマの行を消す。最後は空になる）
+PENDING_LABEL_FIX = {"ai-copyright", "koshitsu-tenpakai", "elderly-license-revocation", "bike-blue-ticket", "henoko-student-accident"}
 PAGE_FILES = {t: f"{t}-reaction-map.html" for t in MC.THEMES}
 
 
@@ -105,7 +107,7 @@ class RolledOutPageTest(unittest.TestCase):
         for theme in MC.ROLLED_OUT:
             with self.subTest(theme=theme):
                 page = (ROOT / "docs" / PAGE_FILES[theme]).read_text(encoding="utf-8")
-                tag = MC.script_tag(theme)
+                tag = MC.script_tag(theme, MC.vote_labels(MC._find_vote_script(page, theme).group(1)))
                 self.assertEqual(page.count(tag), 1)
                 self.assertLess(page.index(tag), page.index("VoteStore.cast("))  # 読み込みが投票スクリプトより前（保存済みの投票の復元でも合図を受ける）
                 self.assertEqual(page.count(f"'{theme}-vote:result'"), 1)
@@ -119,6 +121,32 @@ class RolledOutPageTest(unittest.TestCase):
                 kinds = {i["id"]: i["kind"] for i in data["issues"]}
                 for vote_label, suffix in EXPECTED.get(theme, []):
                     self.assertEqual(kinds[f"{theme}-{suffix}"] == "other", vote_label.startswith("その他"), vote_label)
+
+    def test_card_names_match_vote_button_names(self):
+        """カードに出す論点名は、そのページの投票ボタンの名前と同じ言葉にする（「その他」だけは投稿の区分名として公開データのまま）。
+        言葉がずれているテーマは LABELED に入れ、data-labels でボタンの名前を渡す。ずれが無いテーマは渡さない。"""
+        self.assertLessEqual(set(MC.LABELED), set(MC.ROLLED_OUT))
+        for theme in MC.ROLLED_OUT:
+            if theme in PENDING_LABEL_FIX:
+                self.assertNotIn(theme, MC.LABELED)
+                continue
+            with self.subTest(theme=theme):
+                page = (ROOT / "docs" / PAGE_FILES[theme]).read_text(encoding="utf-8")
+                data = json.loads((ROOT / f"docs/data/themes/{theme}.json").read_text(encoding="utf-8"))
+                public = {i["id"]: i["label"] for i in data["issues"]}
+                labels = vote_labels(page)
+                ids = [f"{theme}-{i}" for i in MC.THEMES[theme]["ids"]]
+                attr = re.search(r'data-labels="([^"]*)"', MC.script_tag(theme, labels)) if theme in MC.LABELED else None
+                shown = dict(zip(ids, (attr.group(1).split("|") if attr else [""] * len(ids))))
+                tag_in_page = re.search(r'<script src="minority-card\.js[^>]*>', page).group(0)
+                self.assertEqual("data-labels=" in tag_in_page, theme in MC.LABELED)
+                if attr:
+                    self.assertIn(attr.group(0), tag_in_page)
+                for issue_id, button in zip(ids, labels):
+                    if button.startswith("その他"):
+                        self.assertEqual(shown[issue_id], "")
+                        continue
+                    self.assertEqual(shown[issue_id] or public[issue_id], button, issue_id)  # 画面に出る名前 = 投票ボタンの名前
 
     def test_not_rolled_out_pages_do_not_load_card(self):
         for page in (ROOT / "docs").glob("*.html"):
