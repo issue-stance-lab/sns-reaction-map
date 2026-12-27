@@ -53,6 +53,7 @@ def classify_batch(batch, *, runner=subprocess.run):
         c.pop('id')
         c.update(is_relevant=c['relevant'], is_opinion=c['opinion'], main_issue=c['issue'])
         result.append({**source, 'classification':c, 'model':MODEL, 'provider':PROVIDER,
+                       'model_source':'設定値（応答側のモデル識別子は未取得）',
                        'classified_at':datetime.datetime.now(datetime.timezone.utc).isoformat()})
     return result
 
