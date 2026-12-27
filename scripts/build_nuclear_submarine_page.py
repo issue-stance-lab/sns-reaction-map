@@ -62,7 +62,10 @@ def build(rows, root=ROOT):
               'id="share-x"', 'id="vote-redo-btn"', 'G-K10S4YCZFH')
     # GA reads are restricted to the production host, like other theme pages.
     ga = '''<script>(function(){if(location.hostname!=="sns-reaction-map.jp")return;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-K10S4YCZFH";document.head.appendChild(s);gtag("js",new Date());gtag("config","G-K10S4YCZFH");})();</script>'''
-    page = page.replace('</head>', ga + '</head>')
+    adsense = '<script>(function(){if(location.hostname!=="sns-reaction-map.jp")return;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2542211932832864";document.head.appendChild(s);})();</script>'
+    assets = '<link rel="stylesheet" href="topic-modern.css?v=32"><script src="topic-modern.js?v=13" defer></script><style>.st .note{margin:3px 0}.st .sec{padding-top:10px}.st section.stats.sec{margin:0!important}.st section.stats.sec .note{margin-top:4px}</style>'
+    page = page.replace('</head>', ga + adsense + assets + '</head>')
+    page = page.replace('<body>', '<body style="--topic-hero-image:none;">', 1)
     note = (f'<!-- RESEARCH_CONDITIONS_START --><p class="note">'
             f'Yahooリアルタイム検索で取得した公開投稿{len(rows)}件。取得期間: {period}。'
             '社会全体の世論調査ではありません。</p><!-- RESEARCH_CONDITIONS_END -->')
