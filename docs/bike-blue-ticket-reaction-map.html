@@ -242,7 +242,8 @@
 <!-- FIRST_VIEW_HEAD_START -->
 <script defer="" src="first-view.js?v=1"></script>
 <!-- FIRST_VIEW_HEAD_END -->
-<style>.x-embed{margin:20px 0;padding:0 0 18px;border-bottom:1px solid #dce6ee;min-width:0}.x-embed-host{max-width:550px;width:100%;margin:auto}.x-embed-host iframe{max-width:100%!important}.x-original-link{display:inline-block;font-size:12px;min-height:32px}.x-embed-status{margin:8px 0}.x-embed-host .twitter-tweet{margin:0 auto!important}</style></head>
+<style>.x-embed{margin:20px 0;padding:0 0 18px;border-bottom:1px solid #dce6ee;min-width:0}.x-embed-host{max-width:550px;width:100%;margin:auto}.x-embed-host iframe{max-width:100%!important}.x-original-link{display:inline-block;font-size:12px;min-height:32px}.x-embed-status{margin:8px 0}.x-embed-host .twitter-tweet{margin:0 auto!important}</style><link rel="stylesheet" href="minority-card.css?v=1"/>
+</head>
 <body class="bike-type">
 <script>(function(){var ids=["bike-blue-ticket-enforcement-support", "bike-blue-ticket-infrastructure-first", "bike-blue-ticket-license-requirement", "bike-blue-ticket-other", "bike-blue-ticket-road-safety", "bike-blue-ticket-rule-ambiguity"],h=decodeURIComponent(location.hash.slice(1));if(ids.indexOf(h)>=0)history.replaceState(null,'','#issue-'+h);})();</script>
 <header class="site-header modern-site-header theme-site-header"><div class="shell header-inner"><a aria-label="SNS反応まっぷ トップ" class="logo" href="./"><img alt="" class="logo-mark" src="images/brand/mark.svg"/><span class="logo-text">SNS反応まっぷ</span></a><nav aria-label="メインナビゲーション" class="main-nav"><a href="./#topics">テーマ一覧</a><a class="primary-button" href="./#entries">疑問から探す</a></nav></div></header>
@@ -1538,6 +1539,7 @@ try {
 })();
 </script>
 <script>window.BikeReading={select:function(id){var t=document.getElementById('issue-'+id);if(!t)return false;for(var d=t.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;return true;}};</script>
+<script src="minority-card.js?v=1" data-json="data/themes/bike-blue-ticket.json" data-event="bike-blue-ticket-vote:result" data-ids="bike-blue-ticket-enforcement-support,bike-blue-ticket-infrastructure-first,bike-blue-ticket-road-safety,bike-blue-ticket-license-requirement,bike-blue-ticket-rule-ambiguity,bike-blue-ticket-other"></script>
 <script>
 (function(){
   'use strict';
@@ -1575,7 +1577,7 @@ try {
 
   function showVote(issueIdx,stanceIdx,shouldScroll){
     var iss=VOTE_ISSUES[issueIdx];var st=STANCES[stanceIdx];
-    selIssue=issueIdx;
+    selIssue=issueIdx;document.dispatchEvent(new CustomEvent('bike-blue-ticket-vote:result',{detail:{issueIdx:issueIdx}}));
     step1.style.display='none';step2.style.display='none';result.style.display='block';
     document.getElementById('vote-position-label').textContent='論点：'+iss.k+'　賛否：'+st.k;
     document.getElementById('vote-position-text').textContent=iss.desc;
