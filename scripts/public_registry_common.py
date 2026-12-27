@@ -57,6 +57,8 @@ CLAIM_AUDIT_SOURCES = {
 # 論点をそのまま短い問いに言い換えたもので、新しい主張は加えていない。段階6の総合レビューで
 # 独立レビューを受けるまで、この文言はどのページにも表示しない。
 QUESTIONS: dict[str, str] = {
+    "defense-funding": "防衛費の増額と財源をどう考えるか",
+    "proportional-seat-reduction": "衆院比例代表の定数を削減すべきか",
     "nuclear-submarine": "日本は原子力潜水艦を保有すべきか",
     "bukatsu-chiiki": "学校の部活動を地域へ移すべきか",
     "ai-copyright": "生成AIによる著作物の無断学習をどこまで認めるか",
