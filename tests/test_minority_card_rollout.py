@@ -24,6 +24,9 @@ EXPECTED = {
     "ai-copyright": [("学習データ・無断利用", "learning-data"), ("法制度・規制整備", "legal-framework"), ("利用者モラル・倫理", "user-ethics"),
                      ("クリエイター保護・権利", "creator-rights"), ("技術競争・AI推進", "tech-promotion"),
                      ("AI生成物の権利・創作性", "generated-work-rights"), ("その他・わからない", "other")],
+    "koshitsu-tenpakai": [("男系維持 vs 女系容認", "patrilineal-matrilineal"), ("旧宮家男系男子の養子制度", "former-royal-adoption"),
+                          ("国会審議・成立手続き", "legislative-process"), ("女性天皇と女系天皇の違い", "female-emperor"),
+                          ("愛子さま・皇族の地位", "princess-aiko"), ("その他・判断困難", "other")],
 }
 PAGE_FILES = {t: f"{t}-reaction-map.html" for t in MC.THEMES}
 
