@@ -36,6 +36,8 @@ EXPECTED = {
                                    ("その他・わからない", "other")],
     "bike-blue-ticket": [("取締り強化", "enforcement-support"), ("インフラ整備が先", "infrastructure-first"), ("車道走行への不安", "road-safety"),
                          ("免許制が必要", "license-requirement"), ("ルールが曖昧", "rule-ambiguity"), ("その他・わからない", "other")],
+    "henoko-student-accident": [("政治的中立性", "neutrality"), ("安全管理・事故原因", "safety"), ("追悼と被害者の尊厳", "victim-dignity"),
+                                ("平和教育の萎縮", "peace-education"), ("政治利用・基地問題", "base-politics"), ("報道・行政の伝え方", "public-response")],
 }
 PAGE_FILES = {t: f"{t}-reaction-map.html" for t in MC.THEMES}
 
