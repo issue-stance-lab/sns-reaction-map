@@ -1,0 +1,713 @@
+{
+  "schema_version": 1,
+  "topic": "proportional-seat-reduction",
+  "method": "元の本文確認済み判定にモデルによる表現強度候補を追加。別担当 Claude が全件独立照合し、修正24件を再照合。報告に時刻がないため受領時刻を記録。",
+  "editorial_reviewer": "Codex gpt-6.1-terra",
+  "independent_reviewer": "別担当 Claude",
+  "report_received_at": "2026-12-27T23:39:06.709725+00:00",
+  "candidate_sha256": "f52533994f4ccd2adae46367bd343add37c6f3889b3c0acebd8baa79c02c0ec7",
+  "items": [
+    {
+      "post_key": "7464ae235da19843a0584c0d45beac8fa73b244a5e53bb9a43e1e0746ee7fd9a",
+      "text_sha256": "80993b6ed4ab2aff089164d65512ccb52a599e0f32316d520b1c7c6a9e53c122",
+      "reason_sha256": "1ddc3cddf7d7f208f2ef4dd68b0d2bdb774230dbfa2f953f16a93af02a3f706f",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "e82b4875a8f523d2a769c1f685ca06cc96301f0a30016e12a6abe2b683f1c290",
+      "text_sha256": "9c5a1a8b17da3de3b2e55da0e0ae0baa96e7537ed65eccba05955527653c73fc",
+      "reason_sha256": "9703578ba10ba225571bbfec0ab1301f071333ff027bf29f94e6c1a051321e72",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "9f891415e1b0074ada13ea3afd10339db5d8dd12fc95d37ea826878ea3ce074b",
+      "text_sha256": "2a82bf57a7c3c2c2579bd5c633d1ed099c75d1c99d4f8a37571818e138c5b235",
+      "reason_sha256": "f152ad9fb534a026092c6c6a85b4a8783b3837883f6e3528b9b3152b0b4965db",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "ce31542e3bc9591ef2d60d2fd2d0f20c54ac28ec6f0a6004d8be5b1cf4a8b89d",
+      "text_sha256": "ecdf15f3b24d11ac6ef0bd61d589090ec864231d5f2fc3a94eea56b60f9f3a61",
+      "reason_sha256": "072016ee7221fbdefb7e22bc4149a6d65b24d276a885c55cdd4bdd9793fc9b61",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "5302d7c5b83f680faf02f99e001d608dfe84b90ca1796f8d045586195fffce50",
+      "text_sha256": "57b363bc6cbe86eaa5e7829d341eabf3e8deacaf067e4b26da733c0d31927bff",
+      "reason_sha256": "f1172f704a1ea80cd70f4e235181574cd565faa903bd686bbcb2ab299a4875d7",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "84db0bcc59f79ceba99697f4dee51810a5515828efc634a964719e3bcb077bf6",
+      "text_sha256": "4074969269c6ae7993ec14a312f6f0b26398947a8222028ac1cbb6a70a422b32",
+      "reason_sha256": "372fe8d42526cca0506ab6e623f1abfe13603b48bab09c4b2918f99c285887bb",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "fd5583a692d941ba76cdb34608551f1b6a964e7c546520cb6614503e1b154584",
+      "text_sha256": "2c69f6323d8691315a4a7c53bb15a1178f1853734cda95bd103c477e83afcca7",
+      "reason_sha256": "30bfc26285bddd5000b6c1155ec128f0f3fd60014210b9a0edc393c28d169c7a",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "f1767f842356292c76731a7e4f0948561c8cac9d81cb706b4f09922b8bafb902",
+      "text_sha256": "f25d5fb3623cd6e9eeaf0a6723d8d76c660125629d9133749fe378918fe870c2",
+      "reason_sha256": "7ea261457c9f21c294e1a6b36984b3c89fae0e16629e26794f9eabde0905a2d7",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "14264ba2e17be63ae14e002485bd518135677c8daf81296c63a768071e355b59",
+      "text_sha256": "c905b9af2e00001c4f8d3f5269e808f686290a390d95519094e24f5e79a67cb1",
+      "reason_sha256": "17d32c09d2ab90a318ab9eb90cf5e7e8088ad4090462c1927fe4cb6da89ca361",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "d7ef6f4ab54752f0f48184cd165b88d1b6c34b05fa1f443728df58ba013b4309",
+      "text_sha256": "486021a571f9f5dcc7580dd8281a76acecc43587972db05f536ec8a2ddd6acb1",
+      "reason_sha256": "a2d407962e54a8cf6be8621a195a13ba745476d35b3bd04fb6cd61646f1bb350",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "8ac4e0b8ed05c50c89ddcfc67fe45e35ec74b125dec920bb8cd7b1d889500ffe",
+      "text_sha256": "b47d090858dae57190a31fcf0cb8ef5eb73c975592840ee09fc7117a033392e0",
+      "reason_sha256": "c8852ce49f1522648db63501c377e4843f27a51d7af3b420d642476b9db52d0b",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "79ddf93d1538d5a464b90f77cd6bace5e9b063b13c3dcf16f29ce4eb3884a317",
+      "text_sha256": "aa2bd9e850207b7c688b9c9055a06247d9281df3c987bfcc2a0c97764e2fc73f",
+      "reason_sha256": "24eba016293e52334b0ffc1df3d87225d5cfe3b51d47fa77d0abc316b8aabdb7",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "d799da8ec43352091ef57be9046f8c8bacda844814a3c9e63cdd57b2cde29503",
+      "text_sha256": "dfeaa0aea986cae07469f7470c65f9f69a3393ed7c2856cd2619c8b787c8fe43",
+      "reason_sha256": "cd67bf69d50446507dd59927c693e4c143670a2ae89debd46d5d36ba1ce78b51",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "e44bfa666278619b21384837b8c24e7d9fa187dcc8d5b61a023940112d44c660",
+      "text_sha256": "b3dab7880dc3cb753c732d750d45ede14ca9440acff4c620039c5c2732ea91bf",
+      "reason_sha256": "d0156e254a052ffbfa6ae0415275ca93d18991ca83ea9288fb125690048207fb",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "9489b631d303781f0391498f7006c2dd22fe3d7cf191583e181376af991ca275",
+      "text_sha256": "c14a6992a2ead2aff36c7201489d31222c46e72283559f4158fdc8b1a0ce9fb9",
+      "reason_sha256": "3198170c1fd79593efe29c1b63ba0dab55335a7c3d3cf7c24d89f81f3f0348c2",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "cc52f6baa55864fcf0cf0792b190e0f3af335ba0a991fc12f904247ef99ac06d",
+      "text_sha256": "699ab57196751d2f736683c3ece8cf963225b4e4100b011187ee051ebb692313",
+      "reason_sha256": "e6886ce61d71d297808b5abf7551566b8dbda16ea55a8a0b83638c63a07ba31b",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "313ac3fac0f2767884e51b0bcdfe0122aa372ca6ade4dcb589ddbfc055932207",
+      "text_sha256": "a6ee127c807f7bb066ef7009225ae6a88ea30511a106ef44c5efe835ed0f4f6b",
+      "reason_sha256": "065640d0576cba81c0b6fe2249c0e3a1c4a8e9d1f616ad21bb786e0785a2ed1a",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "31ee23fe7f9f64f9a6102d846fc6b374a6dce0d53d6c0bbd3fbe888cd0f4cfd0",
+      "text_sha256": "a94e4a56fd5874e59d7351000a72a50277f0ec610061f3be6178c4546b54e809",
+      "reason_sha256": "2e657f20b06208e10d3b51b80a5111676dd1a146994e8fd041cd7e56a03bdd76",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "a7d74ed0e934e0f9e597f9839d51dc0e9e1c4807d5048cf63dea2316f56fbc0f",
+      "text_sha256": "b5f67ab7e29b9a32f228d4223917c8a44698a97c453392f62d2e8086d7e0dbea",
+      "reason_sha256": "a22855ed48ce3d8cecb2fbc5efd8f519f4cf3902c371e7044369a268e8ccfa0c",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "5721f6ccf931022b5b0016d4fe412563ec47fcc864a2517963d8c4f3cbc4f7ef",
+      "text_sha256": "b7b57df6cb97436abf125ef52a3f958d94a0bd1de3f2155e2d47e26c090c0195",
+      "reason_sha256": "3440c3d7a7561ebd206c688d392f6f0887664d85b0a236f16c19c4a98037f426",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "c5166b366508c6cf98951714079ce0de1520081b5a548e9cad40af18e384fc35",
+      "text_sha256": "264f3e2d3c1e41e338ae6ce390e30de71835d45bdc9dc89e9ddcd17ff938de8f",
+      "reason_sha256": "0bb1c50f10a730a9507f7e4d6cfeae61ff7d600f45f388223a3a11de7b8c2204",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "2fc06a608390bed7852bb7f3f7fa5430c28e9da957a57a82151d3ca1913612a1",
+      "text_sha256": "5978e27b1ba0b784d29b0996df340d3139e19e06df2fd63978996578c3224d34",
+      "reason_sha256": "8a1cb4381de55aba033bd73dc0d3659a9cfeff415948de98707ae5b7ef400700",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "377edcdc7df607fcd2fce46e7639840914e11af8fb14730a6681fb356186472c",
+      "text_sha256": "932a9b712ce983f62a285e7c36f243a28cfda378665ba288081e8951d51b77e4",
+      "reason_sha256": "d7151da88198a7f2b1e1c3785a80d739bd62aac992ee0d89b6896f0ef16170ed",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "53a1eaf8b926776ffb1183532cf8b868d27b35d998edf60f47ec0109835d9385",
+      "text_sha256": "a7ea8923b356cf22056851ab9f9d0da8f68f91d9fea8c3afba8abd34dfdac8b1",
+      "reason_sha256": "cc27d767679c79dac4d7f34a5b6f8c315794eb14e02e1b50a0bc7c36bcef56c8",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "8e36bcd81fac7e05d6a6d301968fe911cb5646c158ea3cb60e24468e59710334",
+      "text_sha256": "cb5644fb0a9a30bde3a90270072134705dcadf3ac4dd75b9a7f6825aa0d568e0",
+      "reason_sha256": "08fcb57811a258b956a16760f7f6f3558fdc99350555d7d4101dd0a5aa38d314",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "4e0ec67874e243e72ace846022bbce7d29909791381f9691aa78b49b076804c7",
+      "text_sha256": "ca1e6c5ace1d7d5d68b4f34582647144dc267aed29dc30891a94fefc157b6f5e",
+      "reason_sha256": "d089622b7aede2c4097ddb407eb3a37ad4016882068ead5325c6af8c885d2ac9",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "a6e8827217e9bd064d233527ba1ed1e3e2c4883bcf4679a9f790d01c3ec1ad66",
+      "text_sha256": "b13683eb69bcb4699e91b881cb377826d995f2c3e5d2d18eb10db79664c5cf77",
+      "reason_sha256": "57b4d1bbd99a77c5025f8ee0eee4e3ff4d642e8a54d18302b53541a476532970",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "3722750055228afd83bc76662252ab8b0f6b3f2a0ac0753e5d5222377e5aef84",
+      "text_sha256": "9f663b2ba049069f0b2c98380660980a9817c3f67bec88d5fc0f59e7077156e6",
+      "reason_sha256": "8174e73b52af9b076d3723289bf03b4516972ae5b757165f1a6a41dc2b4e52a7",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "e7c588e9d5f7385ee3278cf9b527a16c6d8024eb7054c64264b2a2ec97c9a884",
+      "text_sha256": "8676cec9fe8c5ddcca1535b185ab6eba9865ee9b63e5a6da544cb9a496dd9f58",
+      "reason_sha256": "94c2a58d57f457e3f943e01e9291e3e7b654a8a588c2d507d4a366b95e64e4d1",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "f5e7ea0591872f2f50cbcf0bc6b0533938031ab8c722902b8a8c65e1d9526390",
+      "text_sha256": "7b520acf307138d70748c29eecceb5da5abe74c4cae3dec788b5912ba1dc6f43",
+      "reason_sha256": "9593036a4df893a61cbc74912e5c60a6d326502d71cbe826c55c6ca06559bb4c",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "03951fe8ace2409998209ffba0e566344af883df4a1ad232f2063ae0a61bfe4e",
+      "text_sha256": "a90ac72b12ec9a4e1b0b2a4aa771c3d97e05006c3bd7304d565c0432141c84cb",
+      "reason_sha256": "b4fdfedca7abc634b2760a59da79d9be500688c201404d255f45029f860a424c",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "0e83333ebbcd674337ab76d7c29d7962f1518d9b13319eab492786a6094d54b2",
+      "text_sha256": "2145c998155f14d69e7711ef9a615b097dee361862630190d37197fac9894d8a",
+      "reason_sha256": "08e46879439d84b2c358483ac561f3b0a3eac49bdbe00441b290d7fae0e5e13c",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "e7ccbb6ddf2e8448adad24741df948feed95679a2b891808e5f901025fa2170f",
+      "text_sha256": "982aa1da366b843bd7a303e35e5362b52d8ff57c4f04030d2e2204d2bcd1e16a",
+      "reason_sha256": "02d1d83b2bd8dee33de1d249d841dc4a2862216326c90527ebc2628de4e45a85",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "5f459213fbc09c3fea6c3aa9b91ce73375173068eea8c3221f0bf2d660ccb2ae",
+      "text_sha256": "76414ef26eee32be45ce461a3ef7505f2fb906b64de5bd4f0e21579164fc749b",
+      "reason_sha256": "8334ca49908393da08e1e9e2cbe94dc8f1ef1f73bab2bab51d6736f7870bddbd",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "658ec3661f9ca7d3458dcd81666f96efae009b0c9d5809a0043cb4c9e4eadbf1",
+      "text_sha256": "0bfac00f8c053a793b4ab8ef42c20f9de57ea73aee45b0f6682719ede0fb1d82",
+      "reason_sha256": "f8b39d093157a4537aa363c00cb8559787ee4932bbb8ccc49752b009685a184c",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "15df7b372b87b889de6c2b815257ea7bf95a92ec698b9bc0ed811d8df1d33833",
+      "text_sha256": "6837bd88830bf8902f91e5865cc5a35c467dfcc2988dd74bc51248b1a26d3021",
+      "reason_sha256": "79cd1c522da722e4879e976e96977fad3b35b7df0febe4321ea6ef2649ec97b7",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "af57692077bca9909c45af8deee4ecd0cdd4e74536004e898fb56be369144bc6",
+      "text_sha256": "438c94aa4fc9a9c688ac74c5f6d291078fcf988e6bf28678354e69a351f45e48",
+      "reason_sha256": "2260e31bfa2cc94c0baae5adb07735728248ff97a870e6036022a2606cfc9414",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "34d6395402661e1d6cc9c641c61e7b720f47d1c301ba844a5c36fe9945937f3c",
+      "text_sha256": "d195cd54241ebc066adbf3de379e1c3231b5a42b4c7a54e06e354836b9a03e9d",
+      "reason_sha256": "358c892b87866cbb25ce96738bffee43cdf36bfa334e0db05e3f8706628e139a",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "056a33ffc6c034894be21116806f3b30f2d82c9c96d83f4ea734f63ff398fe86",
+      "text_sha256": "78415b4849e25a202c5d6790fe64359a68d090f3b8df3bd9e59cf791157d1d17",
+      "reason_sha256": "426d3614f9793a44990512acc0f82fcd3fcee1df1d96ced7d6a8046044000068",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "ed90a5c009b36499c8a9a106852af62559544ca1ff39b70b91e794eedd007958",
+      "text_sha256": "3e4b5879d2ff3c7a515f31f096280ccb5aa1400523b0eab2701666429317d66c",
+      "reason_sha256": "d442ed20ec6f62dd59254c6ee51c8201161d0b39d0a9635f6856f50178c44529",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "204efa6e81f4a01f98d3c56a7a0d488615b9e92704d863eab94676266204f15a",
+      "text_sha256": "69aedad504c13bb974fca8fe1aad428b1afd920fb7c69818d374b9a27b82ff03",
+      "reason_sha256": "8e70784affcf3c32f54445012795f9f1b8ab7546e052ba4e3d3c4eaecc15a245",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "306086e5030e3a4ed27ffb70a12a59afdb2ddb5e5c0b0fe9e1ca9a1fc5b76f08",
+      "text_sha256": "4f0cc65d106cb4054ed91b0d74a1e9a5931c29d16d26be44ee677a7f436ca3df",
+      "reason_sha256": "48795a2a537a14582d0cccbfcaf23b01835a418fce2542497d80c62fc58e6eff",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "a2a57b0d5c4bce0ee6309214907f39a87022c8f8f70ba1d3ae2b300491f8ff77",
+      "text_sha256": "e588ce7c05559612f2c291c6b6a3b086ed6c12920ed39bc155d686433ae32f68",
+      "reason_sha256": "49f24185a865004ce8284e5e233f2f778032622a4f4b53fd1b561bc7c1571856",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "028a12c375d0ea189b9e6d53b346dc28a9831a31777da3f493e87073f2961858",
+      "text_sha256": "78e8305fad98f454474c3c21c70681e5752a0bbf3350e725660bb3b78166e096",
+      "reason_sha256": "f7f966080c8c893a625bd1caa5b97da8c5cc51e243d0eb47458cbedd16ab4722",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "f07158f047b1eeb4013c85e2527aa2d61e0389cd7af00252f1287c919175a01e",
+      "text_sha256": "b0495131f160af77b3f2a87d57554ea74496390e89c51b94cb8414e1631a8581",
+      "reason_sha256": "27027d14536ceaa184b2e42eaa05e1b4cd7c2a2882d564dc3990fb2879db4def",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "4f528657e0613b1114ae607b8132688d64359c65b760d1c57d8a237143693b34",
+      "text_sha256": "6fed859c82d07279baa29750861c62b989b019d79c3d46f647a987a60eca9ad7",
+      "reason_sha256": "beafdb4605b3def36871688c64bfdc71f0fe8793d324900feb925d264efbffe3",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "86a680101e28f973a3db4870029aabd4bf68bbae888f744e55f817f9c39dd596",
+      "text_sha256": "65e7806e873747ea5143fd41c685fbe37bc6bf8eb965438ebbc160df20ec7b0d",
+      "reason_sha256": "d385a620b5a80bbe034f1a50e0e9b6d057bddd9cee3a43ab8fbcf6fa43eba3f7",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "4b963cfe10fabf1c1c621768cd39c072e9fe924883b55de5ca0b89af2ec61be1",
+      "text_sha256": "0bf9c7de5ac954af1314ac955295843c88b0823e9efa1ca5756f994d7657cd7d",
+      "reason_sha256": "885103d7fcc04ae0e699dd43114767bac373c4f0f13f5814ec9d29b61bd4fa15",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "8301c5ce94c30cd65331aea6bd73deae2a750d9c7c9628d1d9e6ccfd445b603a",
+      "text_sha256": "365cb84b81fdad56dfc424fba5f2ecfd55df3cf4e3c5dd23bc13a9bde0dbffed",
+      "reason_sha256": "b76ad18e2aefc5b2acc46586833066cb7f25c688df155ebe7cf566f06cd7d74e",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "a8219dbfcde8574e3d8c729c720288a614e0a4386bce1dbf415a0766fb0df972",
+      "text_sha256": "480e8df43267de2ff9d149a0dcb3e0ab09c7a3e542aa8f23690dfdc1943e9376",
+      "reason_sha256": "e9b81b6b732266e1f1fe3612190e8bf46d4ac48886529d436ef7685d0bd2f254",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "0efe9ae69c31c229f6de3bec5955cbd156f7593eb568baa548f3c9488e99a20f",
+      "text_sha256": "aeaa7d9bd13bb33dbcbe8c55cd23175ae1390229c44f8f2f0f439af9104e6ec8",
+      "reason_sha256": "133fe36cf941111ac91910de8f29f769662dc6977d6aecd48427842cec027b38",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "6491e1b9e521ec6242562485bd9eea765d57ec091530b6e138a7a2af1a1f2e0d",
+      "text_sha256": "6beddaa4a6df4ab9e4b04913a4c032aa00b27a78239c99e6939b2b51a26e3ec7",
+      "reason_sha256": "df58fb93e039e6d7b903ee6de5aa79813d4960cee63ee85c357d3cd324be1177",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "5d5f2903166a3c38320b9c8739ba0bdb6533f17a3fb190689eeafbca13b163a5",
+      "text_sha256": "75d97002fa13a1532210001c65b78f91ca9dd45c18ddd680b96f0ab6063160a3",
+      "reason_sha256": "ef54ba83fa42231aec1c5a35b57be68406698f942684b144d11ff15278ce97e0",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "a134ca845ba9fbf19c7adab86f717a00e76bbceee6b5c313ce9858c4209564f6",
+      "text_sha256": "12df68f60dfee90fe80756b4a663c2fd45e331f1b1065c40a785cf5a9c4d3d72",
+      "reason_sha256": "0486b1d0b402f3646d326d8a9f178fcc49148dd2d3e9f46c5201a8cf363e81d0",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "6605115ec923e46ef030e1eb045aab1cd624e9be8be498671b9c892047614eed",
+      "text_sha256": "a9a8d65d0b8453468a06de088c6eb1b73f64bd0db50453c72f5d63b34d190d88",
+      "reason_sha256": "3247b90444b6907998b916270cd0380d1ac700ad72a8268cea975ab9121575af",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "420dea617a18d5e1a57ff3bf44d4704fce1c6e67168fe7eb69947244f46e208b",
+      "text_sha256": "9e03c99bdd97e3665d9ebb09087fbdb9fe391853d94e3e47c42c3a353648734e",
+      "reason_sha256": "e7faa3605922e05e304f7516d60b06c9ad0c3519651ba3eaa59294c0dd507f23",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "ff9e6abc7e5c5cbb0aa4352e9db6556df40bc6c654f5ec3bfd4c84619d854fdf",
+      "text_sha256": "a687ad17f68f1495ab57301ce450213c5d0bf7491da1f1772bf5a440e381ca55",
+      "reason_sha256": "14c31708185db5a920065a05729e5f94017e9e429fdf34434e3bececa547105b",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "f0d63d7736944c363cb64aae65ccdb8b6204d3e67b1e25b7dff114eb45c7e699",
+      "text_sha256": "e5c2b48330d7bdaef9a69137e47ea0e2a8609bdf71f5b0193c1ae8325965189a",
+      "reason_sha256": "500b409ecdbf99432acc74e29cc88b0fef9b13aff509164a1b5fa0fd5c121616",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "47ead5b6f06e661ddd9658051c06719810e14aad61c8b3f1bfc809362fe53073",
+      "text_sha256": "35be0d57543e13016942e75c7e6389dc35c448396b9e0e3bd584ce84e6c8ac5d",
+      "reason_sha256": "ba9ed23a595111719616602de4992f02d79dea0205119ff999e1ad04ad7cd029",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "c99eb13518c18a49e9c6f76b753a7af71cb786fbff74967612b44033dc903f60",
+      "text_sha256": "4da9e70ed565ab4e3f222e8f707a054d8cb8f6968ed57ab8bcbc02043eb89303",
+      "reason_sha256": "681028175e606c83f2cfa6c099b42d6a2f2cd1231846834677111f5efd0f6137",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "bef27c91f0c7529aa2024565122149957113e78c449e1ffee05d776d8ab1fa91",
+      "text_sha256": "1035a8180f4dadb0cc1a0d1dbf25ba9eae10dd412f4150cebf6f4e958ae91c7a",
+      "reason_sha256": "25767e123c3a9708ae82e3aa484e2b4a60169aae7fc7a1ed7dacad99f2c19717",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "0c1ebb6e304fce139dd863fb8afef6f0c8f2d763126ea4997637873d79e37e69",
+      "text_sha256": "551c9f681fa8d15c9eda15033508b2fefa17528fcbdbe51f304156554864e8af",
+      "reason_sha256": "055d135e31c45a3ba57d07da97f19a74fd20ac8e39feb47c491727266d2eca0e",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "cfcd765052ec7cffbd47aad3818817ad691865aad61513c52cfea2e7ca9c0ad7",
+      "text_sha256": "1540c7f37512a2e2b348c1932803ee99ddf6ccd49a8228f71b67fc781528e19d",
+      "reason_sha256": "b2919f34a8e3459cb508536beba999ef45f2401d651e5040d66dc405ab33ff66",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "ce79f6c78195301a3fb2ce87bc590b5e38b2646b4b6ed5f782aee9143086145a",
+      "text_sha256": "934de0602d42fe9b650400c55574ca2464708c9240b3b17afb53375f0127ac61",
+      "reason_sha256": "eb3b05bc0a13b079ffd36df5df9cbff34337b87f68f44d42622517cbccb7f137",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "d424cb4e132a314bd93471bf6c77b88071be9285fec15448dc90a983a91d7cd7",
+      "text_sha256": "9950aa2f6caccefc4a4dfa56911bf033713bebdbc5cecc5f7a0df651c3ea8aeb",
+      "reason_sha256": "9d474c61b54429da8a30f0f43fb6493297f72ffcb57926ae35ffd5037a1c31d8",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "ee95c31c9d723fcba190e796e271d19231952c8442051beb2ca630d38b6aec5e",
+      "text_sha256": "cfd563974f28f8a2a2b131361aef51bf18b428b6706690b2b975afc272010146",
+      "reason_sha256": "257355db8d193fb85b5888f9ed7915d6a2a466078baa484dace1e7a895e9f0df",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "88415b54cb5111044192174f5c66b6fb373bb7b98b661cc15d1f39aa6b9ef1f3",
+      "text_sha256": "f08354689a600f0f9148f6c609d3dddc07ea5f3808fe890d9891e29deb07b503",
+      "reason_sha256": "1c94444396fec20300da5341d7062a6efb98620b5e41ce312eba622257ee25a7",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "b4e9acd36b588b71be823d33ad9b576f3092f417a98fd632b40b4aa59a1951e4",
+      "text_sha256": "21d66dd9b70898869bcbce5576421b55d21ba974181b1efd3d0cecebd4ff6cb1",
+      "reason_sha256": "a35fc0a5558a46a3080c381191f9ef265544b80b87d9b9c1f5d743ddf20e047c",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "d2cfe81cdb47f4f860d817efc83db33c8e8f5ceaae2af1f0ae8b7b6823f3037e",
+      "text_sha256": "27c584bc76f2dd7b75161b80d13a5a966bdf687c733c65b39269d5f7a6e55515",
+      "reason_sha256": "5de23c2eddeba674280097057053f33ed561c0da5eae17c3657e5a924c955bcf",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "3723a190b4e990a7cd7544080a964cb2f1455e9347bd722d2a2c3e3157162963",
+      "text_sha256": "b1513ad30207131f05ca2c8719f28f2fe4cc23e948af8ad606e620b5fa4547f4",
+      "reason_sha256": "acb980dff11ff0463449300dc7af347c250c480686f7655a7d45c9474c370274",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "5ebc16e7a99fce82482d02243a3ec07e80588ada7a4cead87ee119d96422b3ca",
+      "text_sha256": "5b4762424a6ce4857aa65e4000e958cccad16706411610fc628af6192d9ad535",
+      "reason_sha256": "562226d15e1eb805f4ea19e5e3777fc28e8c6c654f9ab0d2a4cd0f0bb8d24888",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "5c6ce0a0cf836355764985e23c3bae392bd8e62b6167e27831d956fcb05591d0",
+      "text_sha256": "4699fe3b4be3a9b494689fe45c9320dceba85f946dad7f909d4b7a98e97ea05d",
+      "reason_sha256": "6ff1b8051b2a36d5f9afc1f3c664e685a7d32a1f7fb998dedafe20c56c4e0130",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "37bbcd908974b3086c11f6e5608c132d0d60c729b93d2295eb830545b8eb1bed",
+      "text_sha256": "a534a51919ed648aac6eb6b62a79194979064c69581a0d5baae911dc2edd9a66",
+      "reason_sha256": "c01edbe9c4decb8e026db9e95139833d5b0cfcc3fcdafc7b959601dd8193a2c2",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "944165477ed78078ddd888461a4342b2453207024248e7a540e7a0fd471ce24f",
+      "text_sha256": "e568942be6f5f35f3cdd9e479530830683eee5022ff312077e310e5894901c39",
+      "reason_sha256": "30889abbca0e7fd3a5cafa4f93e8ab7def517f0077dfe9a1f2ba282b083be847",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "6d06350de949c81750b638cd9a28a8e392626b5035f36c49d42aa8ecdd807ab8",
+      "text_sha256": "a64a5401782a154b530296dbb31e6e27c59fed9a82d4be4293b2447d9e7ac4b8",
+      "reason_sha256": "4efa22c9671c654cd736e5133a2c40d9e25bfb52f1a20c28096a9f8108886a06",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "5ee5aca33357fd72d344baecb8ffdb4f8557776e824033f0c9dfedafbdf99b96",
+      "text_sha256": "4e4de773f6219a83c47b0b37abbf869c5fac998d9f97611c47ed09882de487ab",
+      "reason_sha256": "907eb4cc5b0f761578fcae4ed09931f5349e9e001e5af10577b3059f60c8df31",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "e30c0b85167e47daa48326f23f93c8652ca7c24060befb6c73af316b5985dc97",
+      "text_sha256": "41104d3bb837bd11bab7fefbd6286c60c6bd4255e5397bf49fb0b6330f20e68e",
+      "reason_sha256": "5047ac3cb09028e03805517c2ff3156e695d87f59e17928f17b640bed0791f4d",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "cbe3b361200418c5fa57db7bb105792cc713ea866be3d5278a2698306ae953fc",
+      "text_sha256": "67aa7a0894a5890e842081a7f988949a35476b2fe6c538b0b115cbdd1e4e267f",
+      "reason_sha256": "07548d11ebd625f404a0e89a761e4501562c7e77a50137d21aa455b9a0f6c8a6",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "00e225ba0bc365e70880fc5a1855b95ca2768c2a626c789b632a78bd5310258d",
+      "text_sha256": "1c930433b0206dd9688f3bda512db20be3ccdc6ddce1d3406c2114616186c34f",
+      "reason_sha256": "94f3703d77c3043496f70ffc5b9f24894d90bfc26f59d0405a54ecea3c3fe10c",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "dd2a2f00b5125d030e74a3b883bfb2bb16979de6b53128af7d5c7c3a06d13306",
+      "text_sha256": "bcb6ea965c82fe7f242650a902c4bd2ef62ae5ed48b0a223d6fe691fd9265109",
+      "reason_sha256": "16b8bda5f2b2f1f28e23a7ca342369a7e24d433bb783784aa639f32b75a2933e",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "f6a2d21b2270a55c6d4c444b46f4a961042c86aa1e1b935ef987f39ca0e3dff9",
+      "text_sha256": "e5b19c7e0168a8630c2c3e865b869318c7ca157d63b4409b3896709f4176894f",
+      "reason_sha256": "42e1f41ad03362ed153faced6a6f2f1ca4f950c45430c1cff1318940ae1c688d",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "4e85fdfe808b0f137188148ad580877bd01dbe68600130a63b7b83e4b5c4d689",
+      "text_sha256": "b194952e2fbffdbf086e9cf81e8732b96cdfee5c69f2e364347ca422df8207c3",
+      "reason_sha256": "dde37f9c546fc31575c4574943e00ce03d039df3b6f6695e5eb31a4bdff93dd8",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "ffee1e14530a0066b791b7b8c854446acd915dfc1ebf9dbf868174de63d9ea2a",
+      "text_sha256": "233b975b7ecebf8eef0e0a1e7328d37999f52c372fa239514dec7bae778ca69a",
+      "reason_sha256": "0febbb089c1fd239f2ffc69658854be21479abbaa00668cccd3c1abf9d5f9a13",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "65ae3e827c9092e5232f660b4706cc2ebfd6b106dc9081291e39c7ed8681420b",
+      "text_sha256": "a88e9ffff63f1d6551109cbf15f689b207825e79ff9fea5f62ca02fb5c66c427",
+      "reason_sha256": "968f2af7977c47b1094818725d93d6b9fbc2f8523f8bd9b831e0c5daadb9b160",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "82ed5d0a05005f9868ef48b5a457501644105a769070cc1f328cc55eecb5ef57",
+      "text_sha256": "508b102771e01514767c3d4b657828fd1477db9aa5194b685c91fdf39ac1a0ad",
+      "reason_sha256": "b1accadebdf911297b84b094dc7f41f29fbf1b9b2e7d2eea263610aeae29b271",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "160ae3ae42e85dc60634c31ae1fe92937d5bef3eb79805c89c30d6153ad9b1de",
+      "text_sha256": "99c282ff3e9fcfdb7274087bdf34bf525b203ef0740ed9104d0a1d63975c9082",
+      "reason_sha256": "dbdc23317b0847d512a4f3853c7b7ed6dd933985887745accfe48e83886b5e52",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "91660701df14b53b17a73f0d608c429b185936b3de08e20e594e8937309d46c1",
+      "text_sha256": "c1de6b643e387a62235b902ac0430dfd55db55660b8c7b97b7120973e276fdc3",
+      "reason_sha256": "ca87ea3f549b17c819e778a41eeef09fa7d51ab2ea8af97891f3de866d21e7d0",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "0b8754dbd819df04af6a822fcb2586e451630dc6885193c35fc95b152e269164",
+      "text_sha256": "61cbd9b5f57ee24e6e495682fca2b59f2d29bc61a0192ecf9521fd1a4dec1fc3",
+      "reason_sha256": "824188f73dac5eb1478a9e723951443561fe1e37ed4eae2ed51428c092c808c4",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "5289d86d6d6cb7e6951941f0ebb7e007b6b1e81630bb444d8d5b9af3c38ba395",
+      "text_sha256": "7c8b5e9168675a07a2b0b9d888c0c4da623b9f062b24d91fcf149dc33486595b",
+      "reason_sha256": "dd9328943d7b82e33b30a6d30b650a2b79681410b8128585b0f0fe2c57ff8959",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "50e9d5e69154d9443dd1cf070c1607517926753d9690a32c4e16d3c9d34a6238",
+      "text_sha256": "119385499c23752b43e87fb51ae67511070daf784cadc2465a8d4b2ec7ec0f76",
+      "reason_sha256": "1a09bfa47817c18deb2844743a4ed1f67fa74c0bd4a0044ddf154d5cf81e3636",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "d00b370310d5072421f9d787d50e9d86bac8350cc3e47366127cb0db43d6295f",
+      "text_sha256": "906d181a5e57e7ed37b275f333267c59bb8fed3ce8f9efe494a3a272b306f0d1",
+      "reason_sha256": "f1e2a28d3e7162cbf74b24d052b0a3bb7126dc78ed1a353348c99decdfff390e",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "a062e00e9b729ee3f6039ffef63fe305d94a51e7fe6f9062e97bad46d5e7484f",
+      "text_sha256": "51cb418fda001dbb80f8aa0b37daf60c31902bb20614ee725cdf99b93aaea381",
+      "reason_sha256": "1a3b095f8fb0cc9077b5560e11fabde8c5587bf97b6578239e8318402213355c",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "58c52aee95652d2a71b03225e49b07e014bb1a84e07e76ab6d51cf734eb17f7d",
+      "text_sha256": "e088264082f9e51481f59a56c04ef4a46dc67948cf30c4f5de0741a84e69bce4",
+      "reason_sha256": "75388121ad41ed8463682802ce9bc9ed9b8db21449c86f68ed4e0beeb37c36d7",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "93d5fd62866b6b0ec0d8e75562eeb57034426ef60f261f519a5c5f19dcfdc27f",
+      "text_sha256": "def57e06b737bb68640e38d0dc9b6481958916213775ff6b004c930ffbc70612",
+      "reason_sha256": "3cb80d3a03ae67f733b0707e53672fd6cd0fb9c57644acc91311ff0c4dcb69e8",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "71c1a0a3ecfe9bda007ce0f32f9ed52b6c0d2d94a1edf70f149d24fdf2bdc83a",
+      "text_sha256": "915f4098a3ce7c6e5a4aacb112fc64c98476beb098329f81fd2bb6e8249d4767",
+      "reason_sha256": "637baf0ca6c4873cb996559631eb81146b21a35b2d7c097af9a97e017a56cbd0",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "c17194a36738b8ef702cabb65be18472deea83a4d9094e64411306bbb111394d",
+      "text_sha256": "090a1f2b9006190882391fd21be4935d8ee37d8c2c701e46c14895ac33be9692",
+      "reason_sha256": "fb1da53f45c2af0ee64e2f4a448bf4026ef507bb5186910d324ae5efc8198f39",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "5d74a3dc75988e0b1a572c1313e82427e15ae365579b16df5ba80d7e794a3f1f",
+      "text_sha256": "adcef37fae38e12b8b7ad77394496343bb86271eab1107b3adfa0a55293afbeb",
+      "reason_sha256": "f6b8fa5a726f43d157194d805b68ebb852241ce8cf36a66dce6a6eb279b5f077",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "1d9f1265f828d993f6be85b4b066adc482d047e41dba605387002d1414f606b1",
+      "text_sha256": "9517a3d7145d9691e18cf0078e083054adbc53400e376e9fd0a4499c2200b0f9",
+      "reason_sha256": "02082da933b06a14d578f22ea70018240643513dd65a1b25cde3baf5f083a198",
+      "intensity": "low",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "38f083619e116358c5168f201ccc0b5b82eabfd9fd899110120b4131911438ff",
+      "text_sha256": "df4c13c4a2a39cab7e6d29a3c89b7013d315806f45a60ba013664c30571d91a2",
+      "reason_sha256": "da0579e1a528a9714ed5c7840ad82dc7abc0021306608c422f85fdb47f3b00bb",
+      "intensity": "high",
+      "independent_review": "照合済み"
+    },
+    {
+      "post_key": "b27db98bb76e112ba5c954ee382b833ec23c571c0e887fa0e50bc9bd372ea774",
+      "text_sha256": "93523836c8003f8be51312329fe3996bcb19739384dad41afb5926fbe9c2acf0",
+      "reason_sha256": "05ee7ddf6044fc5e5bbfb5755787408d30977a55965eb945f4f015c5b63e8a34",
+      "intensity": "medium",
+      "independent_review": "照合済み"
+    }
+  ],
+  "final_reviewer": "別担当 Claude",
+  "final_report_received_at": "2026-12-27T23:41:53.035943+00:00"
+}

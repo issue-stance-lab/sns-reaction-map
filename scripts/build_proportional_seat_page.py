@@ -6,7 +6,7 @@ import json
 import re
 from pathlib import Path
 from build_proportional_seat_staging import render
-from refresh_completion import validate
+from verified_stage import verify
 
 ROOT = Path(__file__).resolve().parents[1]
 TOPIC = 'proportional-seat-reduction-stance-v1'
@@ -50,7 +50,7 @@ def main():
     if args.output.resolve().is_relative_to((ROOT / 'docs').resolve()):
         raise SystemExit('公開ゲート未完了のためdocs/に出力できません')
     candidate = args.stage / 'cumulative-candidate.json'
-    validate(ROOT, 'proportional-seat-reduction', candidate, args.stage / 'editorial-completion.json', wave_path=args.stage / 'new-only.json')
+    verify(ROOT, 'proportional-seat-reduction', args.stage)
     result = build(json.loads(candidate.read_text(encoding='utf-8')))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(result, encoding='utf-8')
