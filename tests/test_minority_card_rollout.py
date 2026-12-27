@@ -40,7 +40,7 @@ EXPECTED = {
                                 ("平和教育の萎縮", "peace-education"), ("政治利用・基地問題", "base-politics"), ("報道・行政の伝え方", "public-response")],
 }
 # 論点名がずれていて、まだカードの名前を投票ボタンに揃えていないテーマ（揃えたら、そのテーマの行を消す。最後は空になる）
-PENDING_LABEL_FIX = {"ai-copyright", "koshitsu-tenpakai", "elderly-license-revocation", "bike-blue-ticket", "henoko-student-accident"}
+PENDING_LABEL_FIX = {"koshitsu-tenpakai", "elderly-license-revocation", "bike-blue-ticket", "henoko-student-accident"}
 PAGE_FILES = {t: f"{t}-reaction-map.html" for t in MC.THEMES}
 
 
@@ -90,8 +90,9 @@ class SharedAssetsTest(unittest.TestCase):
             self.assertEqual(MC.wire_page(page, theme), page, theme)
 
     def test_wire_page_is_idempotent_on_fresh_vote_script(self):
-        raw = ("<html><head></head><body><script>var TOPIC='x-issue-stance-v1';function showVote(issueIdx){selIssue=issueIdx;}"
-               "VoteStore.cast({topicId:TOPIC});</script></body></html>")
+        issues = ",".join("{k:'論点%d'}" % n for n in range(7))
+        raw = (f"<html><head></head><body><script>var TOPIC='x-issue-stance-v1';var VOTE_ISSUES=[{issues}];"
+               "function showVote(issueIdx){selIssue=issueIdx;}VoteStore.cast({topicId:TOPIC});</script></body></html>")
         once = MC.wire_page(raw, "ai-copyright")
         self.assertEqual(MC.wire_page(once, "ai-copyright"), once)
         self.assertEqual(once.count("dispatchEvent"), 1)
