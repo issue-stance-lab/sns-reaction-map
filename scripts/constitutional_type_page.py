@@ -296,8 +296,7 @@ def render(page: str, root: Path, mode: str = "release", as_of: str | None = Non
         raise ValueError("型のページ: 国民投票の日程の文が見つかりません")
     head, sep, tail = status_text.partition("（")
     status_text = head.rstrip("。") + "。" + schedule + sep + tail
-    desc = one(BeautifulSoup(page, "html.parser"), "meta[name=description]")["content"]
-    answer = desc.split("。")[0] + "。"
+    answer = T(one(ca, ".ca-open__answer > p"))
     if not answer.startswith("憲法改正は、国会が衆参それぞれ総議員の3分の2以上"):
         raise ValueError("型のページ: 結論の文（説明文の1文目）が変わりました")
 
