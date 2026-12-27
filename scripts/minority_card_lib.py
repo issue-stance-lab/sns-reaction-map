@@ -54,6 +54,10 @@ def script_tag(theme: str) -> str:
 def wire_page(page: str, theme: str) -> str:
     """生成済みのページ文字列に、カードの読み込みと合図を差し込んで返す。"""
     cfg = THEMES[theme]
+    if "minority-card.js" in page:  # すでに差し込み済み（生成済みのページをもう一度通した）。二重に足さない
+        if page.count(script_tag(theme)) != 1 or page.count(f"'{event_name(theme)}'") != 1 or page.count('href="minority-card.css?v=') != 1:
+            raise ValueError(f"{theme}: カードの差し込みが中途半端です")
+        return page
     found = [m for m in re.finditer(r"<script>(.*?)</script>", page, re.S) if "VoteStore.cast(" in m.group(1) and "issue-stance-v" in m.group(1)]
     if len(found) != 1:
         raise ValueError(f"{theme}: 投票スクリプトがちょうど1つ見つかりません（{len(found)}）")

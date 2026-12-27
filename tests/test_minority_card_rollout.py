@@ -81,6 +81,20 @@ class SharedAssetsTest(unittest.TestCase):
             self.assertEqual(len(ids), len(set(ids)), theme)
             self.assertLessEqual(set(ids), public, theme)
 
+    def test_wire_page_is_idempotent(self):
+        """生成済みのページをもう一度通しても、合図・CSS・スクリプトの読み込みが二重に増えない。"""
+        for theme in MC.ROLLED_OUT:
+            page = (ROOT / "docs" / PAGE_FILES[theme]).read_text(encoding="utf-8")
+            self.assertEqual(MC.wire_page(page, theme), page, theme)
+
+    def test_wire_page_is_idempotent_on_fresh_vote_script(self):
+        raw = ("<html><head></head><body><script>var TOPIC='x-issue-stance-v1';function showVote(issueIdx){selIssue=issueIdx;}"
+               "VoteStore.cast({topicId:TOPIC});</script></body></html>")
+        once = MC.wire_page(raw, "ai-copyright")
+        self.assertEqual(MC.wire_page(once, "ai-copyright"), once)
+        self.assertEqual(once.count("dispatchEvent"), 1)
+        self.assertEqual(once.count("minority-card.css"), 1)
+
     def test_wire_page_refuses_when_vote_script_changes(self):
         with self.assertRaises(ValueError):
             MC.wire_page("<html><head></head><body><script>var x=1;</script></body></html>", "ai-copyright")
