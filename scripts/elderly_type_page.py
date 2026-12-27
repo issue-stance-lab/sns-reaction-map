@@ -593,4 +593,10 @@ def _assemble(page: str, main_inner: str, root: Path) -> str:
     # X投稿は開いたときに読み込む（他テーマと同じ部品）
     from bukatsu_redesign.x_embeds import add_x_embeds  # noqa: PLC0415
 
-    return add_x_embeds(out)
+    try:
+        from . import minority_card_lib as MC  # noqa: PLC0415
+    except ImportError:
+        import minority_card_lib as MC  # type: ignore[no-redef]  # noqa: PLC0415
+
+    # 投票後のカード「投稿で語られた割合」（読むだけ。scripts/minority_card_lib.py）
+    return MC.wire_page(add_x_embeds(out), TOPIC)

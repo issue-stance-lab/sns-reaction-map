@@ -31,6 +31,9 @@ EXPECTED = {
                                  ("国民投票・広告", "referendum"), ("政党・発議手続き", "procedure"), ("情報・議論の質", "deliberation")],
     "bukatsu-chiiki": [("費用・家庭負担", "hiyo"), ("受け皿・指導者", "ukezara"), ("教員の働き方", "kyoin"), ("教育的意義・機会", "kyoiku"),
                        ("地域格差", "kakusa"), ("制度・移行プロセス", "seido"), ("その他・わからない", "sonota")],
+    "elderly-license-revocation": [("義務化・事故防止", "safety"), ("地方の足・移動権", "mobility-rights"), ("適性検査強化", "assessment"),
+                                   ("代替交通の整備が先", "alternative-transport"), ("自主返納・支援充実", "voluntary-return"),
+                                   ("その他・わからない", "other")],
 }
 PAGE_FILES = {t: f"{t}-reaction-map.html" for t in MC.THEMES}
 
