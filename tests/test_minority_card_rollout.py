@@ -34,6 +34,8 @@ EXPECTED = {
     "elderly-license-revocation": [("義務化・事故防止", "safety"), ("地方の足・移動権", "mobility-rights"), ("適性検査強化", "assessment"),
                                    ("代替交通の整備が先", "alternative-transport"), ("自主返納・支援充実", "voluntary-return"),
                                    ("その他・わからない", "other")],
+    "bike-blue-ticket": [("取締り強化", "enforcement-support"), ("インフラ整備が先", "infrastructure-first"), ("車道走行への不安", "road-safety"),
+                         ("免許制が必要", "license-requirement"), ("ルールが曖昧", "rule-ambiguity"), ("その他・わからない", "other")],
 }
 PAGE_FILES = {t: f"{t}-reaction-map.html" for t in MC.THEMES}
 
