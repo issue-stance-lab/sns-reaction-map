@@ -17,7 +17,7 @@ import re
 JS_VERSION = "1"
 CSS_VERSION = "1"
 # 反映済みのテーマ（1テーマずつ広げる。大澤さん承認 2026-12-27）。新しいテーマを足すときはここに足し、そのテーマの生成器から wire_page を呼ぶ
-ROLLED_OUT = ("ai-copyright", "koshitsu-tenpakai")
+ROLLED_OUT = ("ai-copyright", "koshitsu-tenpakai", "constitutional-amendment")
 
 # テーマ名 → 設定。ids は「投票画面の論点の並び（VOTE_ISSUES）」と同じ順の、公開JSON（docs/data/themes/<json>.json）の論点ID。
 # anchor は投票スクリプトの結果表示関数の中で、論点の番号が決まる位置（ここの直後に合図を足す。ちょうど1か所に当たること）
