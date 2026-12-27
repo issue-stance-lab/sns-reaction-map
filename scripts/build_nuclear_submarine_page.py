@@ -11,8 +11,12 @@ import tempfile
 import collections
 from pathlib import Path
 
-from build_nuclear_submarine_staging import render
-from refresh_completion import validate
+try:
+    from .build_nuclear_submarine_staging import render
+    from .refresh_completion import validate
+except ImportError:
+    from build_nuclear_submarine_staging import render
+    from refresh_completion import validate
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = 'https://sns-reaction-map.jp/nuclear-submarine-reaction-map.html'
@@ -20,9 +24,12 @@ TITLE = '原子力潜水艦を保有する？賛成・反対とSNSの声'
 DESCRIPTION = '原子力潜水艦の保有をめぐる政府の方針、世論調査とSNSの意見を整理します。'
 
 
-def build(rows):
+def build(rows, root=ROOT):
     page = render(rows)
-    cfg = json.loads((ROOT / 'configs/nuclear-submarine-reaction-map.json').read_text(encoding='utf-8'))
+    dates = sorted({str(r.get('fetched_at',''))[:10] for r in rows if re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(r.get('fetched_at',''))[:10])})
+    period = (dates[0] if dates[0] == dates[-1] else dates[0] + '〜' + dates[-1]) if dates else '記録なし'
+    page = page.replace('SNS反応まっぷ ／ 2026年12月27日確認', 'SNS反応まっぷ ／ 取得期間 ' + period)
+    cfg = json.loads((root / 'configs/nuclear-submarine-reaction-map.json').read_text(encoding='utf-8'))
     issue_counts = collections.Counter(r['classification']['issue'] for r in rows
                                        if r['classification']['relevant'] and r['classification']['opinion'])
     cards = []
@@ -57,7 +64,7 @@ def build(rows):
     ga = '''<script>(function(){if(location.hostname!=="sns-reaction-map.jp")return;window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments)};var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-K10S4YCZFH";document.head.appendChild(s);gtag("js",new Date());gtag("config","G-K10S4YCZFH");})();</script>'''
     page = page.replace('</head>', ga + '</head>')
     note = (f'<!-- RESEARCH_CONDITIONS_START --><p class="note">'
-            f'Yahooリアルタイム検索で取得した公開投稿{len(rows)}件。取得期間: 2026-12-27。'
+            f'Yahooリアルタイム検索で取得した公開投稿{len(rows)}件。取得期間: {period}。'
             '社会全体の世論調査ではありません。</p><!-- RESEARCH_CONDITIONS_END -->')
     page = page.replace('<main class="wrap wide">', '<main class="wrap wide">' + note)
     page = page.replace('<section class="sec"><h2><small>SNSの分かれ方</small>',

@@ -1,0 +1,25 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+from scripts.refresh_adapters import nuclear_submarine as adapter
+from scripts.build_nuclear_submarine_page import build
+
+ROOT = Path(__file__).resolve().parents[1]
+class NuclearAdapterTest(unittest.TestCase):
+    def test_vote_changes_are_rejected(self):
+        with self.assertRaises(ValueError):adapter.vote_fingerprint('<div data-fv-topic="nuclear-submarine-stance-v1"><button data-fv-choice="0"></button></div>')
+    def test_candidate_requires_verification_and_preserves_vote(self):
+        rows=[{'tweet_id':'1','text':'private','fetched_at':'2026-12-27T00:00:00Z','classification':{'relevant':True,'opinion':True,'is_opinion':True,'stance':'賛成','issue':'その他'}}]
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);stage=root/'stage';stage.mkdir();(root/'docs').mkdir();(root/'configs').mkdir()
+            cfg=ROOT/'configs/nuclear-submarine-reaction-map.json';(root/'configs/nuclear-submarine-reaction-map.json').write_bytes(cfg.read_bytes())
+            (root/adapter.PAGE).write_text(build(rows),encoding='utf-8');(stage/'cumulative-candidate.json').write_text(json.dumps(rows,ensure_ascii=False),encoding='utf-8')
+            with patch.object(adapter.refresh_completion,'validate') as validate:
+                result=adapter.build(root,stage,'2026-12-28')
+                validate.assert_called_once()
+            self.assertIn(adapter.PAGE,result)
+            self.assertEqual(json.loads(result[Path('configs/nuclear-submarine-reaction-map.json')].read_text())['issue_counts']['denominator_exceptions']['map']['difference'],1)
+
+if __name__=='__main__':unittest.main()
