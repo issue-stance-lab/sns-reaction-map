@@ -40,7 +40,7 @@ EXPECTED = {
                                 ("平和教育の萎縮", "peace-education"), ("政治利用・基地問題", "base-politics"), ("報道・行政の伝え方", "public-response")],
 }
 # 論点名がずれていて、まだカードの名前を投票ボタンに揃えていないテーマ（揃えたら、そのテーマの行を消す。最後は空になる）
-PENDING_LABEL_FIX = {"elderly-license-revocation", "bike-blue-ticket", "henoko-student-accident"}
+PENDING_LABEL_FIX = {"bike-blue-ticket", "henoko-student-accident"}
 PAGE_FILES = {t: f"{t}-reaction-map.html" for t in MC.THEMES}
 
 
