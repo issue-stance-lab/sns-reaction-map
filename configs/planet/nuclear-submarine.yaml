@@ -1,0 +1,50 @@
+theme_id: nuclear-submarine
+title: 原子力潜水艦の保有
+question: 原子力潜水艦の保有をどう考えるか
+source_label: Yahoo!リアルタイム検索
+reread_registry: true
+stances:
+  - key: 賛成
+    label: 賛成
+    id: nuclear-submarine-support
+    color: '#2F8F83'
+    pattern: plain
+  - key: 反対
+    label: 反対
+    id: nuclear-submarine-oppose
+    color: '#B45B43'
+    pattern: diagonal
+  - key: 条件付き・慎重
+    label: 条件付き・慎重
+    id: nuclear-submarine-conditional
+    color: '#7199AA'
+    pattern: dots
+  - key: 中立・情報
+    label: 中立・情報
+    id: nuclear-submarine-neutral
+    color: '#8B9199'
+    pattern: mesh
+issues:
+  - key: 抑止・安全保障
+    id: nuclear-submarine-security
+    icon: ''
+  - key: 原子力の安全・法制度
+    id: nuclear-submarine-safety
+    icon: ''
+  - key: 費用・優先順位
+    id: nuclear-submarine-cost
+    icon: ''
+  - key: 技術・運用・人員
+    id: nuclear-submarine-operations
+    icon: ''
+  - key: 核兵器・国際関係
+    id: nuclear-submarine-international
+    icon: ''
+  - key: 検討の進め方
+    id: nuclear-submarine-process
+    icon: ''
+  - key: その他
+    id: nuclear-submarine-other
+    icon: ''
+# 今回の検査用ページは論点別件数のみで、理由の小分類を表示しない。
+sub_issues: {}
