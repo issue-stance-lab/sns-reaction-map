@@ -52,7 +52,7 @@ def theme_block(source, published, next_date):
     match = re.search(pattern, source, flags=re.M | re.S)
     if not match:
         raise ValueError('原潜の台帳項目がありません')
-    block = match.group(2)
+    block = match.group(2).replace('    page_update_mode: migration', '    page_update_mode: adapter')
     for field in ('published_at','updated_at','collect_at','refresh_at'):
         block = re.sub(rf'^    {field}:.*\n', '', block, flags=re.M)
     block += (f'    published_at: {published}\n    updated_at: {published}\n'

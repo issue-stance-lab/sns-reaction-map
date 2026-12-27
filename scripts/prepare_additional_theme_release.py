@@ -36,7 +36,7 @@ def build(theme, publication_date, output):
     match = re.search(rf'(^  {re.escape(theme)}:\n)(.*?)(?=^  \S|\Z)', text, re.M|re.S)
     if not match:
         raise ValueError('テーマの台帳項目がありません')
-    block = match.group(2)
+    block = match.group(2).replace('    page_update_mode: migration', '    page_update_mode: adapter')
     for field in ('published_at', 'updated_at', 'collect_at', 'refresh_at'):
         block = re.sub(rf'^    {field}:.*\n', '', block, flags=re.M)
     block += (f'    published_at: {published}\n    updated_at: {published}\n'
