@@ -6,7 +6,7 @@ import html
 import json
 from collections import Counter
 from pathlib import Path
-from refresh_completion import validate
+from verified_stage import verify
 ROOT = Path(__file__).resolve().parents[1]
 
 def render(rows):
@@ -38,7 +38,7 @@ def main():
     if args.output.resolve().is_relative_to((ROOT / 'docs').resolve()):
         raise SystemExit('公開用ページの準備・検査が未完了のためdocs/には出力できません')
     candidate = args.stage / 'cumulative-candidate.json'
-    validate(ROOT, 'defense-funding', candidate, args.stage / 'editorial-completion.json', wave_path=args.stage / 'new-only.json')
+    verify(ROOT, 'defense-funding', args.stage)
     page = render(json.loads(candidate.read_text(encoding='utf-8')))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(page, encoding='utf-8')
