@@ -166,6 +166,7 @@ def build_claim_verification(theme_id: str) -> dict[str, Any]:
             raise RegistryError(f"{theme_id}: 独立照合の成果物が揃っていません")
         if all(present):
             return _verified_pending_claims(theme_id, review_path, receipt_path)
+        return {"status": "not_started", "checked_on": None, "reviewer_type": None, "claims": []}
     if source is None:
         return {"status": "not_started", "checked_on": None, "reviewer_type": None, "claims": []}
 
