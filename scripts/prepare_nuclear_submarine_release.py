@@ -82,7 +82,7 @@ def main():
     draft_page=out/'nuclear-submarine-draft.html'
     subprocess.run([sys.executable,str(ROOT/'scripts/build_nuclear_submarine_page.py'),
                     '--stage',str(a.stage),'--output',str(draft_page)],check=True,cwd=ROOT)
-    page=builder.apply_seo(draft_page.read_text(encoding='utf-8'),draft,site)
+    page=builder.enrich(builder.apply_seo(draft_page.read_text(encoding='utf-8'),draft,site))
     (out/'nuclear-submarine-reaction-map.html').write_text(page,encoding='utf-8')
     print(f'非公開候補: {out} / 公開日 {published} / 次回収集 {next_date}')
     print('本番反映・SEO最終検査・投票先のデプロイは行っていません。')

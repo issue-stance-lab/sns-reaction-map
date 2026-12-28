@@ -2,6 +2,9 @@
 from __future__ import annotations
 import json
 import re
+import subprocess
+import sys
+import collections
 from pathlib import Path
 from scripts import build_nuclear_submarine_page, refresh_completion
 
@@ -28,8 +31,8 @@ def build(root: Path, stage: Path, current_date: str) -> dict[Path, Path]:
     theme = next((entry for entry in seo['themes'] if entry.get('id') == TOPIC), None)
     if theme is None:
         raise ValueError('公開SEO設定と公開日が未確定です')
-    first = build_nuclear_submarine_page.apply_seo(build_nuclear_submarine_page.build(rows, root=root), theme, seo)
-    second = build_nuclear_submarine_page.apply_seo(build_nuclear_submarine_page.build(rows, root=root), theme, seo)
+    first = build_nuclear_submarine_page.enrich(build_nuclear_submarine_page.apply_seo(build_nuclear_submarine_page.build(rows, root=root), theme, seo), root)
+    second = build_nuclear_submarine_page.enrich(build_nuclear_submarine_page.apply_seo(build_nuclear_submarine_page.build(rows, root=root), theme, seo), root)
     if first != second:
         raise ValueError('同一入力からのページ生成結果が一致しません')
     if vote_fingerprint(before) != vote_fingerprint(first):
@@ -45,3 +48,18 @@ def build(root: Path, stage: Path, current_date: str) -> dict[Path, Path]:
     staged_config = stage / 'reaction-map-config.json'
     staged_config.write_text(json.dumps(cfg, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
     return {PAGE: target, config_path: staged_config}
+
+
+def finalize(root: Path, current_date: str) -> None:
+    """公開JSONの件数を反映し、立場別合計と非公開原本の一致を確かめる。"""
+    public=json.loads((root/'data/public/themes/nuclear-submarine.json').read_text(encoding='utf-8'))
+    rows=json.loads((root/'social-samples/nuclear-submarine_hermes_arena_classified.json').read_text(encoding='utf-8'))
+    opinions=[r for r in rows if r['classification'].get('is_relevant') and r['classification'].get('is_opinion')]
+    actual=collections.Counter(r['classification']['stance'] for r in opinions)
+    published=collections.Counter()
+    for issue in public['issues']:
+        for stance in issue['stances']:
+            published[stance['label']]+=stance['count']
+    if public['collected_count']!=len(rows) or public['opinion_count']!=len(opinions) or actual!=published:
+        raise ValueError('公開JSONと本文確認済み原本の合計が一致しません')
+    subprocess.run([sys.executable,str(root/'scripts/sync_issue_counts.py'),'nuclear-submarine'],cwd=root,check=True)

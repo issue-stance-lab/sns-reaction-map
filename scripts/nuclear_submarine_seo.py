@@ -41,10 +41,10 @@ def apply(page, theme, site):
              'author':entity,'publisher':entity}
     payload=json.dumps(article,ensure_ascii=False).replace('<','\\u003c')
     page=page.replace('</head>','<script type="application/ld+json">'+payload+'</script></head>',1)
-    trust=(f'<section class="sec"><h2>このページについて</h2><p>{esc(org["name"])}が公開投稿を調査しました。'
+    trust=(f'<!-- ARTICLE_TRUST_START --><section class="sec"><h2>このページについて</h2><p>{esc(org["name"])}が公開投稿を調査しました。'
            'SNSの意見は社会全体の世論調査ではなく、検索条件によって集まる内容が変わります。</p>'
            f'<p>公開日 <time datetime="{esc(theme["datePublished"])}">{esc(theme["datePublished"])}</time> '
            f'更新日 <time datetime="{esc(theme["dateModified"])}">{esc(theme["dateModified"])}</time></p>'
-           '<p><a href="about.html#corrections">訂正について</a></p></section>')
+           '<p><a href="about.html#corrections">訂正について</a></p></section><!-- ARTICLE_TRUST_END -->')
     if '</main>' not in page: raise ValueError('本文の終端がありません')
     return page.replace('</main>',trust+'</main>',1)
