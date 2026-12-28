@@ -2,6 +2,7 @@
 """公開日を受け取り、比例定数・防衛費の非公開の日時入り候補を作る。"""
 from __future__ import annotations
 import argparse
+from datetime import date
 import importlib
 import json
 import re
@@ -11,6 +12,8 @@ from pathlib import Path
 from nuclear_submarine_seo import apply
 from prepare_nuclear_submarine_release import count_new_opinions, dates
 from verified_stage import verify
+from refresh_topic import _avoid_collect_at_collision
+from additional_theme_page import enrich
 from seo.generate_seo_assets import page_entries, sitemap_xml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +31,7 @@ def build(theme, publication_date, output):
     original = staging / theme / 'completion'
     verify(ROOT, theme, stage)
     published, next_date = dates(publication_date, count_new_opinions(original))
+    next_date = _avoid_collect_at_collision(ROOT, theme, date.fromisoformat(next_date)).isoformat()
     site = json.loads((ROOT/'configs/theme-seo.json').read_text(encoding='utf-8'))
     draft = json.loads((ROOT/'configs/release-drafts'/f'{theme}-seo.json').read_text(encoding='utf-8'))
     draft.update(datePublished=published, dateModified=published)
@@ -45,6 +49,8 @@ def build(theme, publication_date, output):
     page = importlib.import_module(MODULES[theme]).build(json.loads((stage/'cumulative-candidate.json').read_text(encoding='utf-8')))
     # SEO生成器がメタデータをまとめて差し替える位置を設ける。
     page = apply(page, draft, site)
+    if (ROOT / 'configs/classroom' / f'{theme}.json').is_file():
+        page = enrich(page, theme)
     cases = json.loads((ROOT/'configs/site-cases.json').read_text(encoding='utf-8'))
     case = json.loads((ROOT/'configs/release-drafts'/f'{theme}-case.json').read_text(encoding='utf-8'))
     cases['cases'] = [x for x in cases['cases'] if x.get('id') != theme] + [case]

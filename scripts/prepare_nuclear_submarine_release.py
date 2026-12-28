@@ -67,6 +67,8 @@ def main():
     p.add_argument('--origin-stage',type=Path,default=ROOT/'.staging/nuclear-submarine/completion',help='初回の収集と確認記録')
     p.add_argument('--output',required=True,type=Path,help='非公開の候補ディレクトリ')
     a=p.parse_args(); new_opinions=count_new_opinions(a.origin_stage); published,next_date=dates(a.publication_date,new_opinions)
+    from refresh_topic import _avoid_collect_at_collision
+    next_date=_avoid_collect_at_collision(ROOT,'nuclear-submarine',datetime.date.fromisoformat(next_date)).isoformat()
     out=a.output.resolve()
     staging_root=(ROOT/'.staging').resolve()
     if out == staging_root or not out.is_relative_to(staging_root):

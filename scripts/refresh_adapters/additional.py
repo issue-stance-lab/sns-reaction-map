@@ -3,6 +3,9 @@ from __future__ import annotations
 import importlib
 import json
 import re
+import subprocess
+import sys
+import collections
 from pathlib import Path
 from scripts import refresh_completion
 from scripts.nuclear_submarine_seo import apply
@@ -27,6 +30,9 @@ def build(root:Path,stage:Path,current_date:str,topic:str):
     if not theme:raise ValueError('公開SEO設定と公開日が未確定です')
     rows=json.loads(candidate.read_text(encoding='utf-8')); module=importlib.import_module(MODULES[topic])
     first=apply(module.build(rows),theme,site);second=apply(module.build(rows),theme,site)
+    if (root/'configs/classroom'/f'{topic}.json').is_file():
+        from scripts.additional_theme_page import enrich
+        first=enrich(first,topic,root);second=enrich(second,topic,root)
     if first!=second:raise ValueError('同一入力からの生成結果が一致しません')
     if vote_fingerprint(before,topic)!=vote_fingerprint(first,topic):raise ValueError('投票先が変更されました')
     if any(before.count(x)!=first.count(x) for x in PROTECTED):raise ValueError('保護タグが変わりました')
@@ -35,3 +41,15 @@ def build(root:Path,stage:Path,current_date:str,topic:str):
     output=stage/'page-candidate.html';output.write_text(first,encoding='utf-8')
     config=stage/'reaction-map-config.json';config.write_text(json.dumps(cfg,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     return {page_path:output,config_path:config}
+
+
+def finalize(root: Path, current_date: str, topic: str) -> None:
+    public=json.loads((root/'data/public/themes'/f'{topic}.json').read_text(encoding='utf-8'))
+    rows=json.loads((root/'social-samples'/f'{topic}_hermes_arena_classified.json').read_text(encoding='utf-8'))
+    opinions=[r for r in rows if r['classification'].get('is_relevant') and r['classification'].get('is_opinion')]
+    actual=collections.Counter(r['classification']['stance'] for r in opinions);published=collections.Counter()
+    for issue in public['issues']:
+        for stance in issue['stances']:published[stance['label']]+=stance['count']
+    if public['collected_count']!=len(rows) or public['opinion_count']!=len(opinions) or actual!=published:
+        raise ValueError('公開JSONと本文確認済み原本の合計が一致しません')
+    subprocess.run([sys.executable,str(root/'scripts/sync_issue_counts.py'),topic],cwd=root,check=True)
