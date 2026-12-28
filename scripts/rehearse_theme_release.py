@@ -47,7 +47,11 @@ def run(topic, date):
     block=m.group(2).replace('published: todo','published: done');(sandbox/'THEMES.yaml').write_text(text[:m.start(2)]+block+text[m.end(2):],encoding='utf-8')
     for args in ([sys.executable,'scripts/build_public_registry.py','--topic',topic],
                  [sys.executable,'scripts/build_top_page.py','--output','docs/index.html','--as-of',date],
-                 [sys.executable,'scripts/seo/generate_seo_assets.py','--site-url','https://sns-reaction-map.jp/','--output-dir','docs']):
+                 [sys.executable,'scripts/seo/generate_seo_assets.py','--site-url','https://sns-reaction-map.jp/','--output-dir','docs'],
+                 [sys.executable,'scripts/build_data_sheet.py'],
+                 [sys.executable,'scripts/verify_theme_page.py',topic],
+                 [sys.executable,'scripts/verify_public_registry.py','--public-only'],
+                 [sys.executable,'scripts/seo/validate_theme_seo.py']):
         subprocess.run(args,cwd=sandbox,check=True)
     previous_count=sum(bool(x.get('published')) for x in parse_themes_yaml(ROOT/'THEMES.yaml').values())
     updated_count=previous_count+1
