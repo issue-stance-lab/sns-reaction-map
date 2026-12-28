@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import tempfile
 from pathlib import Path
 from sync_portal_stats import parse_themes_yaml
 
@@ -22,7 +23,7 @@ def run(topic, date):
     else:
         command=[sys.executable,'scripts/prepare_additional_theme_release.py','--theme',topic,'--publication-date',date,'--output',str(out)]
     subprocess.run(command,cwd=ROOT,check=True)
-    sandbox=out/'rehearsal';sandbox.mkdir(parents=True,exist_ok=True)
+    sandbox=Path(tempfile.mkdtemp(prefix='rehearsal-', dir=out))
     archive=subprocess.check_output(['git','archive','HEAD'],cwd=ROOT)
     with tarfile.open(fileobj=io.BytesIO(archive)) as f:f.extractall(sandbox,filter='data')
     for info in parse_themes_yaml(ROOT/'THEMES.yaml').values():
