@@ -48,6 +48,22 @@ def run(topic, date):
                  [sys.executable,'scripts/build_top_page.py','--output','docs/index.html','--as-of',date],
                  [sys.executable,'scripts/seo/generate_seo_assets.py','--site-url','https://sns-reaction-map.jp/','--output-dir','docs']):
         subprocess.run(args,cwd=sandbox,check=True)
+    previous_count=sum(bool(x.get('published')) for x in parse_themes_yaml(ROOT/'THEMES.yaml').values())
+    updated_count=previous_count+1
+    pages={p.name:p.read_text(encoding='utf-8') for p in (sandbox/'docs').glob('*-reaction-map.html') if p.name!=page}
+    rebuild_code=("import sys,importlib;from pathlib import Path;sys.path.insert(0,str(Path.cwd()/'scripts'));"
+                  "names=['ai_copyright','bike','bukatsu','constitutional','elderly','nickname','henoko','fukushuto','koshitsu','consumption_tax'];"
+                  "[importlib.import_module('scripts.'+x+'_layout').rebuild(Path.cwd(),check=False) for x in names]")
+    subprocess.run([sys.executable,'-c',rebuild_code],cwd=sandbox,check=True)
+    changed=[]
+    for name,before in pages.items():
+        after=(sandbox/'docs'/name).read_text(encoding='utf-8')
+        if before==after: continue
+        old=f'疑問から探す（全{previous_count}テーマ）';new=f'疑問から探す（全{updated_count}テーマ）'
+        if before.count(old)!=1 or before.replace(old,new)!=after:
+            raise ValueError(f'既存ページに共通リンク以外の差分があります: {name}')
+        changed.append(name)
+    print(f'既存ページの共通リンクのみ変更: {len(changed)}件')
     print(f'隔離した公開後の再現: {sandbox}')
     print('これは正式な公開ゲートの通過ではありません。本番反映・push・投票送信はしていません。')
 
