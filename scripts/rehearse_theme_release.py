@@ -44,7 +44,15 @@ def run(topic, date):
     text=(out/'THEMES.yaml').read_text(encoding='utf-8');pat=rf'(^  {re.escape(topic)}:\n)(.*?)(?=^  \S|\Z)';m=re.search(pat,text,re.M|re.S)
     if not m or 'published: todo' not in m.group(2):raise ValueError('未公開の台帳項目を確認できません')
     # 実体には触れず、この一時検査領域内にだけ公開後を模した状態を作る。
-    block=m.group(2).replace('published: todo','published: done');(sandbox/'THEMES.yaml').write_text(text[:m.start(2)]+block+text[m.end(2):],encoding='utf-8')
+    block=m.group(2).replace('published: todo','published: done');text=text[:m.start(2)]+block+text[m.end(2):]
+    for other in TOPICS:
+        if other == topic:
+            continue
+        pattern=rf'(^  {re.escape(other)}:\n)(.*?)(?=^  \S|\Z)'
+        match=re.search(pattern,text,re.M|re.S)
+        if match and 'published: todo' in match.group(2):
+            text=text[:match.start()]+text[match.end():]
+    (sandbox/'THEMES.yaml').write_text(text,encoding='utf-8')
     for args in ([sys.executable,'scripts/build_public_registry.py','--topic',topic],
                  [sys.executable,'scripts/build_top_page.py','--output','docs/index.html','--as-of',date],
                  [sys.executable,'scripts/seo/generate_seo_assets.py','--site-url','https://sns-reaction-map.jp/','--output-dir','docs'],
