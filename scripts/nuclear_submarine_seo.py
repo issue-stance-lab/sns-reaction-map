@@ -20,7 +20,7 @@ def apply(page, theme, site):
     base=site['site_url']; org=site['organization']; url=urljoin(base,theme['url']); image=urljoin(base,theme['image'])
     esc=lambda s:html.escape(s,quote=True)
     metas=(f'<title>{esc(theme["headline"])}｜SNS反応まっぷ</title>'
-           f'<meta name="description" content="{esc(theme["description"])}">'
+           f'<!-- SEO_META_START --><meta name="description" content="{esc(theme["description"])}">'
            f'<link rel="canonical" href="{esc(url)}">'
            '<meta property="og:type" content="article">'
            f'<meta property="og:title" content="{esc(theme["headline"])}">'
@@ -30,7 +30,7 @@ def apply(page, theme, site):
            f'<meta name="twitter:title" content="{esc(theme["headline"])}">'
            f'<meta name="twitter:description" content="{esc(theme["description"])}">'
            f'<meta name="twitter:image" content="{esc(image)}">'
-           '<meta name="google-adsense-account" content="ca-pub-2542211932832864">')
+           '<!-- SEO_META_END --><meta name="google-adsense-account" content="ca-pub-2542211932832864">')
     # Keep the account and operational scripts outside this block.
     page,n=re.subn(r'<meta name="description".*?</title>',lambda _:metas,page,count=1,flags=re.S)
     if n!=1: raise ValueError('SEOの出力位置がありません')
@@ -40,7 +40,7 @@ def apply(page, theme, site):
              'dateModified':theme['dateModified'],'mainEntityOfPage':{'@type':'WebPage','@id':url},
              'author':entity,'publisher':entity}
     payload=json.dumps(article,ensure_ascii=False).replace('<','\\u003c')
-    page=page.replace('</head>','<script type="application/ld+json">'+payload+'</script></head>',1)
+    page=page.replace('</head>','<!-- ARTICLE_JSON_LD_START --><script type="application/ld+json">'+payload+'</script><!-- ARTICLE_JSON_LD_END --></head>',1)
     trust=(f'<!-- ARTICLE_TRUST_START --><section class="sec"><h2>このページについて</h2><p>{esc(org["name"])}が公開投稿を調査しました。'
            'SNSの意見は社会全体の世論調査ではなく、検索条件によって集まる内容が変わります。</p>'
            f'<p>公開日 <time datetime="{esc(theme["datePublished"])}">{esc(theme["datePublished"])}</time> '
