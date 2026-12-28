@@ -115,10 +115,20 @@ def build_claim_verification(theme_id: str) -> dict[str, Any]:
         candidate = PENDING_CLAIM_AUDIT_SOURCES[theme_id]
         files = [ROOT / candidate[0], ROOT / "data" / f"{theme_id}_claim_posts.json",
                  ROOT / "data" / "verification" / f"{theme_id}-claims.json"]
-        present = [path.is_file() for path in files]
+        receipt_path = ROOT / "data" / "verification" / f"{theme_id}-claim-review.json"
+        present = [path.is_file() for path in files + [receipt_path]]
         if any(present) and not all(present):
             raise RegistryError(f"{theme_id}: 独立照合の成果物が揃っていません")
         if all(present):
+            receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+            reviewer = receipt.get("reviewer")
+            if (receipt.get("status") != "verified" or receipt.get("reviewer_type") != "ai_assisted"
+                    or not isinstance(reviewer, str) or "Claude" not in reviewer
+                    or not isinstance(receipt.get("reviewed_on"), str)):
+                raise RegistryError(f"{theme_id}: 独立照合者の確認記録が不正です")
+            digests = {str(path.relative_to(ROOT)): hashlib.sha256(path.read_bytes()).hexdigest() for path in files}
+            if receipt.get("source_sha256") != digests:
+                raise RegistryError(f"{theme_id}: 独立照合の成果物の指紋が一致しません")
             source = candidate
     if source is None:
         return {"status": "not_started", "checked_on": None, "reviewer_type": None, "claims": []}
