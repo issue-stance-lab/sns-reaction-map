@@ -87,7 +87,10 @@ def build(rows, root=ROOT):
 
 
 def enrich(page, root=ROOT):
-    from seo.apply_classroom_section import classroom_block, validate_config
+    try:
+        from .seo.apply_classroom_section import classroom_block, validate_config
+    except ImportError:
+        from seo.apply_classroom_section import classroom_block, validate_config
     config=json.loads((root/'configs/classroom/nuclear-submarine.json').read_text(encoding='utf-8'))
     taxonomy=json.loads((root/'configs/public-data-taxonomy.json').read_text(encoding='utf-8'))['themes']['nuclear-submarine']['issues']
     data={'issues':[{'id':v['id'],'label':k} for k,v in taxonomy.items()]}
