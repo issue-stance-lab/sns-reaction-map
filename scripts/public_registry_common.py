@@ -144,7 +144,8 @@ def _verified_pending_claims(theme_id: str, review_path: Path, receipt_path: Pat
         for e in evidence:
             if set(e)!={"post_key","text_sha256"}: raise RegistryError("照合の指紋が不正です")
             row=indexed.get(e["post_key"]);keys.append(e["post_key"])
-            if (not row or not row.get("classification",{}).get("is_opinion")
+            if (not row or not row.get("classification",{}).get("is_relevant")
+                or not row.get("classification",{}).get("is_opinion")
                 or hashlib.sha256(row["text"].encode()).hexdigest()!=e["text_sha256"]):
                 raise RegistryError(f"{theme_id}: 対応する意見の本文指紋が一致しません")
         if len(keys)!=len(set(keys)): raise RegistryError("同じ投稿が重複しています")
