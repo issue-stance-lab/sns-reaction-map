@@ -50,6 +50,14 @@ CLAIM_AUDIT_SOURCES = {
     "rental-restoration": ("scripts/rental_restoration_fact_checks.py", "FACT_CHECKS", "CHECKED_AT", "claim"),
 }
 
+# 独立した資料照合の成果物を受領するまで、未着手として表示する。
+# 三つの成果物が揃った場合だけ、既存の指紋・件数・出典検査へ渡す。
+PENDING_CLAIM_AUDIT_SOURCES = {
+    "nuclear-submarine": ("scripts/nuclear_submarine_fact_checks.py", "FACT_CHECKS", "CHECKED_AT", "claim"),
+    "proportional-seat-reduction": ("scripts/proportional_seat_reduction_fact_checks.py", "FACT_CHECKS", "CHECKED_AT", "claim"),
+    "defense-funding": ("scripts/defense_funding_fact_checks.py", "FACT_CHECKS", "CHECKED_AT", "claim"),
+}
+
 # 読者向けの「問い」。テーマ設定として明示し、表示名やHTML文言からは作らない。
 # 部活動の地域移行は configs/planet/bukatsu-chiiki.yaml で既に承認済みの表現を転記した
 # （課題54の地形設定そのものは公開データJSONの入力にしない）。
@@ -103,6 +111,15 @@ except ImportError:
 
 def build_claim_verification(theme_id: str) -> dict[str, Any]:
     source = CLAIM_AUDIT_SOURCES.get(theme_id)
+    if source is None and theme_id in PENDING_CLAIM_AUDIT_SOURCES:
+        candidate = PENDING_CLAIM_AUDIT_SOURCES[theme_id]
+        files = [ROOT / candidate[0], ROOT / "data" / f"{theme_id}_claim_posts.json",
+                 ROOT / "data" / "verification" / f"{theme_id}-claims.json"]
+        present = [path.is_file() for path in files]
+        if any(present) and not all(present):
+            raise RegistryError(f"{theme_id}: 独立照合の成果物が揃っていません")
+        if all(present):
+            source = candidate
     if source is None:
         return {"status": "not_started", "checked_on": None, "reviewer_type": None, "claims": []}
 
@@ -187,7 +204,7 @@ def build_claim_verification(theme_id: str) -> dict[str, Any]:
     if set(counts) != {claim["id"] for claim in claims}:
         raise RegistryError(f"{theme_id}: 検証用投稿と照合カードの主張IDが一致しません")
     # The new ledger records an AI source review; do not present it as a human review.
-    reviewer_type = "ai_assisted" if theme_id in {"henoko-student-accident", "bukatsu-chiiki", "school-nickname-ban", "ai-copyright", "rental-restoration"} else "editorial_review"
+    reviewer_type = "ai_assisted" if theme_id in {"henoko-student-accident", "bukatsu-chiiki", "school-nickname-ban", "ai-copyright", "rental-restoration", *PENDING_CLAIM_AUDIT_SOURCES} else "editorial_review"
     return {"status": "complete", "checked_on": checked_on, "reviewer_type": reviewer_type, "claims": claims}
 
 
