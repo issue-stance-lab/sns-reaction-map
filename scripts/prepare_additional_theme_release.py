@@ -20,15 +20,15 @@ ROOT = Path(__file__).resolve().parents[1]
 MODULES = {'proportional-seat-reduction': 'build_proportional_seat_page',
            'defense-funding': 'build_defense_funding_page'}
 
-def build(theme, publication_date, output):
+def build(theme, publication_date, output, stage=None, original=None):
     if theme not in MODULES:
         raise ValueError('対象テーマが違います')
     output = output.resolve()
     staging = (ROOT / '.staging').resolve()
     if output == staging or not output.is_relative_to(staging):
         raise ValueError('出力先は非公開の .staging 配下に限ります')
-    stage = staging / theme / 'intensity-wave-v2'
-    original = staging / theme / 'completion'
+    stage = stage or staging / theme / 'intensity-wave-v2'
+    original = original or staging / theme / 'completion'
     verify(ROOT, theme, stage)
     published, next_date = dates(publication_date, count_new_opinions(original))
     next_date = _avoid_collect_at_collision(ROOT, theme, date.fromisoformat(next_date)).isoformat()
@@ -79,5 +79,7 @@ if __name__ == '__main__':
     parser.add_argument('--theme', choices=MODULES, required=True)
     parser.add_argument('--publication-date', required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--stage', type=Path)
+    parser.add_argument('--origin-stage', type=Path)
     args=parser.parse_args()
-    build(args.theme,args.publication_date,args.output)
+    build(args.theme,args.publication_date,args.output,args.stage,args.origin_stage)
