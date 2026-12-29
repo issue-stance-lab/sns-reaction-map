@@ -836,7 +836,10 @@ class AnomalyTests(unittest.TestCase):
     def test_ledger_ahead_of_the_page_is_an_anomaly(self):
         """台帳だけ進んでページが変わっていないのは、公開し忘れの疑い。"""
         theme = next(t for t in collect.collect_themes(TODAY) if t["html"] and t["updated_at"])
-        found = actions.anomalies(self._data(themes=[dict(theme, updated_at=dt.date(2027, 1, 1))]))
+        # 台帳の日付は「いま」から十分先にする。固定の日付だと、CI（履歴が浅い取り出しでは、ページの最終コミット日＝最新コミットの日）で
+        # 日がたつと差が3日以内になって警告が出ず、テストが落ちる（2026-12-29 に発生）
+        ahead = max(dt.date.today(), TODAY) + dt.timedelta(days=30)
+        found = actions.anomalies(self._data(themes=[dict(theme, updated_at=ahead)]))
         self.assertTrue(any("変わっていません" in item["title"] for item in found))
 
 
