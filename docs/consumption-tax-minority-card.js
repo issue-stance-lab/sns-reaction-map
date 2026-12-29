@@ -4,6 +4,17 @@
 (function () {
   var DATA_URL = 'data/themes/consumption-tax-cut.json';
   var MIN_TOTAL = 300, MIN_ISSUE = 30;
+  // カードに出す論点名は、投票ボタンの名前と同じ言葉にする（公開データの名前とは少し違う）。「その他」は投稿の区分名なので公開データのまま。
+  // ページの投票スクリプトの VOTE_ISSUES と同じ。tests/test_consumption_tax_minority_card.py が突き合わせる
+  var LABELS = {
+    'consumption-tax-cut-political-trust': '公約・政治不信',
+    'consumption-tax-cut-effect': '減税の効果',
+    'consumption-tax-cut-scope': '対象範囲',
+    'consumption-tax-cut-finance-welfare': '財源・社会保障',
+    'consumption-tax-cut-alternatives': '給付との比較',
+    'consumption-tax-cut-business-burden': '事業者の負担'
+  };
+  function labelOf(i) { return LABELS[i.id] || i.label; }
   var cache = null, token = 0;
   function load() {
     if (!cache) cache = fetch(DATA_URL, { credentials: 'omit' }).then(function (r) {
@@ -47,13 +58,13 @@
       var rank = named.indexOf(me) + 1;
       host.appendChild(el('h3', '投稿で語られた割合'));
       var line = me.kind === 'other'
-        ? '「' + me.label + '」にまとめた投稿は、収集した意見' + total.toLocaleString() + '件のうち' + me.count.toLocaleString() + '件（' + pct(me.count, total) + '%）でした。'
-        : 'あなたが選んだ「' + me.label + '」は、収集した意見' + total.toLocaleString() + '件のうち' + me.count.toLocaleString() + '件（' + pct(me.count, total) + '%）で語られていました。論点' + named.length + '区分のうち、件数の多い順で' + rank + '番目です。';
+        ? '「' + labelOf(me) + '」にまとめた投稿は、収集した意見' + total.toLocaleString() + '件のうち' + me.count.toLocaleString() + '件（' + pct(me.count, total) + '%）でした。'
+        : 'あなたが選んだ「' + labelOf(me) + '」は、収集した意見' + total.toLocaleString() + '件のうち' + me.count.toLocaleString() + '件（' + pct(me.count, total) + '%）で語られていました。論点' + named.length + '区分のうち、件数の多い順で' + rank + '番目です。';
       host.appendChild(el('p', line, 'mc-lead'));
       var ul = el('ul', null, 'mc-rows');
       issues.slice().sort(function (a, b) { return (a.kind === 'other') - (b.kind === 'other') || b.count - a.count; }).forEach(function (i) {
         var li = el('li', null, i === me ? 'me' : '');
-        li.appendChild(el('span', i.label + (i === me ? '（選択）' : '')));
+        li.appendChild(el('span', labelOf(i) + (i === me ? '（選択）' : '')));
         var bar = el('span', null, 'mc-bar'), fill = el('i');
         fill.style.width = (i.count / top * 100) + '%'; // 棒の長さは最大の論点を100%にした比べ方。割合は右の数字
         bar.appendChild(fill); li.appendChild(bar);
