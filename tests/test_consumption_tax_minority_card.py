@@ -43,6 +43,17 @@ class MinorityCardTest(unittest.TestCase):
         self.assertEqual({i["id"] for i in CHOICES["issues"]}, {i["id"] for i in DATA["issues"]})
         self.assertEqual(sum(i["count"] for i in DATA["issues"]), DATA["opinion_count"])
 
+    def test_card_names_match_vote_button_names(self):
+        """カードに出す論点名は、投票ボタンの名前と同じ言葉（「その他」だけは投稿の区分名として公開データのまま）。"""
+        buttons = dict(re.findall(r"\{id:'([^']+)',slot:\d+,k:'([^']+)'", PAGE))
+        labels = dict(re.findall(r"'(consumption-tax-cut-[a-z-]+)': '([^']+)'", JS))
+        named = {i["id"] for i in DATA["issues"] if i["kind"] != "other"}
+        self.assertEqual(set(labels), named)
+        for issue_id, label in labels.items():
+            self.assertEqual(label, buttons[issue_id], issue_id)
+        self.assertIn("labelOf(me)", JS)
+        self.assertNotIn("me.label", JS)
+
     def test_loaded_by_generator_once_before_vote_script(self):
         tag = f'<script src="consumption-tax-minority-card.js?v={type_page.MINORITY_CARD_VERSION}"></script>'
         self.assertEqual(PAGE.count(tag), 1)

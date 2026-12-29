@@ -31,7 +31,7 @@ TOPIC = "consumption-tax-cut"
 PAGE_NAME = "consumption-tax-cut-reaction-map.html"
 CSS_VERSION = "2"  # consumption-tax-type.css の版（変えたら上げる）
 SITE_TYPE_VERSION = "1"  # 共有の site-type.css の版（免許返納と同じ。このページの都合で上げない）
-MINORITY_CARD_VERSION = "1"  # consumption-tax-minority-card.js の版
+MINORITY_CARD_VERSION = "2"  # consumption-tax-minority-card.js の版
 MARKER = 'name="consumption-tax-type"'
 ST = ["減税推進", "条件付き賛成・政府案に不満", "減税反対・慎重", "中立・情報"]
 SHORT = ["推進", "条件付き", "反対・慎重", "中立・情報"]
