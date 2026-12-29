@@ -44,6 +44,9 @@ TOPIC_CARD_LINKS = {
     "koshitsu-tenpakai": "koshitsu-tenpakai-reaction-map.html",
     "consumption-tax-cut": "consumption-tax-cut-reaction-map.html",
     "rental-restoration": "rental-restoration-reaction-map.html",
+    "nuclear-submarine": "nuclear-submarine-reaction-map.html",
+    "proportional-seat-reduction": "proportional-seat-reduction-reaction-map.html",
+    "defense-funding": "defense-funding-reaction-map.html",
 }
 
 

@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "topic": "nuclear-submarine",
+  "checked_on": "2026-12-28",
+  "reviewer_type": "ai_assisted",
+  "claims": [
+    {
+      "claim": {
+        "id": "three-docs",
+        "claim": "安保3文書は原子力潜水艦の導入を検討し、2027年度（令和9年度）中をめどに結論を得ると書いた",
+        "finding": "国家安全保障戦略と国家防衛戦略に「動力として原子力を使用する潜水艦（原子力動力潜水艦）の導入について検討の上、令和９年度中を目途に結論を得る」とある。導入を決めたとは書かれていない。",
+        "issue_ids": [
+          "nuclear-submarine-process"
+        ],
+        "matched_post_count": 4,
+        "sources": [
+          {
+            "name": "内閣官房「国家安全保障戦略」令和8年12月18日閣議決定（PDF）",
+            "url": "https://www.cas.go.jp/jp/siryou/anzenhoshou/261218/kokka_anzenhoshou_senryaku.pdf"
+          },
+          {
+            "name": "内閣官房「国家防衛戦略」令和8年12月18日閣議決定（PDF）",
+            "url": "https://www.cas.go.jp/jp/siryou/anzenhoshou/261218/kokka_bouei_senryaku.pdf"
+          },
+          {
+            "name": "内閣官房「国家安全保障戦略について」（3文書の掲載ページ）",
+            "url": "https://www.cas.go.jp/jp/siryou/anzenhoshou/261218/index.html"
+          }
+        ],
+        "verdict": "fact"
+      },
+      "evidence": [
+        {
+          "post_key": "4cb4f9edd8318f39a45467e9c5dfd5079ecd1dbf2eae7b1ad4cc719d9895bbb9",
+          "text_sha256": "5407f2070b425ad984f9e9505420bf484b0cf6fe25d0eff2de47e91fa18aca9f"
+        },
+        {
+          "post_key": "5a992081d4f4b207bdd3f18bcb7261989516c0fcecbf9bb9490400a29fe8ac67",
+          "text_sha256": "a52436a17588adaecde6e28914b8b26e1bc5baa4d198de341ce34cbb3d4dcb37"
+        },
+        {
+          "post_key": "caad41e74f919625c1bf7c565129172cc50dd449698683a1ec0a4e434e5eaf98",
+          "text_sha256": "ef40e6bebb374edcb2e423f683064a722c82b722c641b650579ec787677cacfd"
+        },
+        {
+          "post_key": "bf325d0dab4ca81b0fc827e5c1d132d63c8dedcd88b96d050420ebc260ec70d5",
+          "text_sha256": "712017d38d01a3c6cc1e2ad70d1ac1f890daae144e7ac7117f34e21870744b0d"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "id": "atomic-basic-law",
+        "claim": "原子力基本法は平和利用に限るので、原潜の保有は同法に背く、または改正が必要だ",
+        "finding": "原子力基本法第2条は「原子力利用は、平和の目的に限り」と定める。政府は2025年11月28日の答弁書で、制定時の説明（軍事的利用は絶対禁止する意思）を承知していると述べ、船舶の推進力として原子力利用が一般化した状況は想像の域を出ないという1965年の答弁の認識に変更はないとした。ただし、原潜の保有が同法に違反する、あるいは改正が必要だと政府が結論づけた資料は確認できず、第2条2項には「我が国の安全保障に資することを目的として」という文言もある。条文と従来の説明は投稿と重なるが、「背く」「改正が必要」と言い切る部分までは資料から言えない。",
+        "issue_ids": [
+          "nuclear-submarine-safety"
+        ],
+        "matched_post_count": 3,
+        "sources": [
+          {
+            "name": "e-Gov法令検索 原子力基本法（API・第2条）",
+            "url": "https://laws.e-gov.go.jp/api/2/law_data/330AC1000000186?response_format=json"
+          },
+          {
+            "name": "参議院 質問第四六号に対する答弁書（令和7年11月28日）",
+            "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/219/touh/t219046.htm"
+          }
+        ],
+        "verdict": "gap"
+      },
+      "evidence": [
+        {
+          "post_key": "4864f3c97482a5f7ed323e56eff5fa7eb7f5db9dd5b58a007ed40ab3bbc0d031",
+          "text_sha256": "fdcc447a553372c270bc6df949c754aabe929771e86a2d3c8cd75bcaf7d7f4c1"
+        },
+        {
+          "post_key": "c0d2a7c47425301a53924cafd8b35bb7125fca27f7a152e2a039b554d5b4306f",
+          "text_sha256": "b64fb34309c6d4f0a612c941dfc145af5c0b1bd43d9e8ca95769c9086839e8f7"
+        },
+        {
+          "post_key": "db0a106890a69617e8d7d9ee2fbd1b0ebd765a924141fcad9562ef8c817e39ea",
+          "text_sha256": "8aa3a95bfddc3ef5cae1da76ab5bc2a672d9aebc1cc3141ca4f79c5c19c5aab0"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "id": "cost-1chou",
+        "claim": "原潜は1隻1兆円で、運用に最低3隻（3兆円以上）が要る",
+        "finding": "政府の計画文書（国家安全保障戦略・国家防衛戦略・防衛力整備計画）には、原潜1隻の建造費や必要隻数の数字はない。「1隻1兆円」は報道（現代ビジネス、2026-11-27の記事題名）が「とされる」と伝える水準で、防衛省・政府の公式試算は見つけられなかった。誤りとも正しいとも判定できない。",
+        "issue_ids": [
+          "nuclear-submarine-cost"
+        ],
+        "matched_post_count": 5,
+        "sources": [
+          {
+            "name": "現代ビジネス「横須賀・呉・佐世保が「原潜の町」になる日…1隻1兆円の計画に防衛省内から上がる「疑問の声」とは」2026-11-27（報道・題名のみ確認、公式数字ではない）",
+            "url": "https://gendai.media/articles/-/173360"
+          },
+          {
+            "name": "内閣官房「国家安全保障戦略」令和8年12月18日閣議決定（PDF）",
+            "url": "https://www.cas.go.jp/jp/siryou/anzenhoshou/261218/kokka_anzenhoshou_senryaku.pdf"
+          }
+        ],
+        "verdict": "miss"
+      },
+      "evidence": [
+        {
+          "post_key": "4cf5339830ad58a5ae1b65f3e56a9c1929b7609d95d1997228a48537c2f46f57",
+          "text_sha256": "1617e691fdc3dcb5c0976948252a0bd474f4507bc77ddc07c7bdb2995d651338"
+        },
+        {
+          "post_key": "804ebfc41468a7c9208643fcb17281ebd8b04823b58bbee15ed9794d0bcb4ceb",
+          "text_sha256": "31a2d5301b4bcd180bf7d5697898be05a09ccd38fbccd78316ee866fe7261c9e"
+        },
+        {
+          "post_key": "1b79ca013b22bdd7b779afeec8e41fe754cbbce6240946d712124e0e45b10011",
+          "text_sha256": "53a120c1279df4f4066ea1b2a76c01c7e92c413c8dc609ea8e4d2a6adaeb9d37"
+        },
+        {
+          "post_key": "bf325d0dab4ca81b0fc827e5c1d132d63c8dedcd88b96d050420ebc260ec70d5",
+          "text_sha256": "712017d38d01a3c6cc1e2ad70d1ac1f890daae144e7ac7117f34e21870744b0d"
+        },
+        {
+          "post_key": "9bf6bebb1b44fd8f519de65a2d044bfa1190635e7be5ef15e96f3a6c0ff1a931",
+          "text_sha256": "a59adf164617912f9944bb5e7c22970fe8a44eb6d8098da3b98d60920662b3df"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "id": "korea-australia",
+        "claim": "韓国や豪州もすでに原潜を持つ（持つ）ので、日本も持つべきだ",
+        "finding": "小泉防衛相の国会答弁（答弁書に引用）は「韓国やオーストラリアについては、これからアメリカの協力の下で原子力潜水艦を保有をしていく」で、すでに保有しているとは言っていない。韓国は2027年度予算案で原潜建造の予算を初めて計上した報道がある。「持つ予定・準備中」は資料どおりだが、「すでに持つ」は合わない。",
+        "issue_ids": [
+          "nuclear-submarine-international"
+        ],
+        "matched_post_count": 1,
+        "sources": [
+          {
+            "name": "参議院 質問第四六号に対する答弁書（令和7年11月28日）",
+            "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/219/touh/t219046.htm"
+          },
+          {
+            "name": "Asia Economy「[2027 Budget Plan] Defense Budget Surpasses 70 Trillion Won... Nuclear Submarine Funded for the First Time」",
+            "url": "https://view.asiae.co.kr/en/article/2026090108365114955"
+          }
+        ],
+        "verdict": "gap"
+      },
+      "evidence": [
+        {
+          "post_key": "2ea3128896f8a6823f406ae4e4fbc74fe70868779d7325f7ef7c94890ec76c83",
+          "text_sha256": "cf06d1af5fad52302deb2f8af21e58392702cde2c04e2709d30f21a9dc4f4bcb"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "id": "korea-70cho",
+        "claim": "韓国は国防費が初めて70兆ウォンを超え、原潜の費用まで計上した",
+        "finding": "韓国の2027年度国防予算案が70兆ウォンを超え、原子力潜水艦の建造費が初めて反映されたと報じられている（ウォン高等を理由に国会で一部減額された報道もある）。確認できたのは韓国メディアの報道で、韓国政府の原資料は開けていない。",
+        "issue_ids": [
+          "nuclear-submarine-international"
+        ],
+        "matched_post_count": 1,
+        "sources": [
+          {
+            "name": "Asia Economy「[2027 Budget Plan] Defense Budget Surpasses 70 Trillion Won... Nuclear Submarine Funded for the First Time」",
+            "url": "https://view.asiae.co.kr/en/article/2026090108365114955"
+          }
+        ],
+        "verdict": "fact"
+      },
+      "evidence": [
+        {
+          "post_key": "b1460c05259c5d4a6d559adf311f81a442c41c4e09991dcb13125382b569f1c8",
+          "text_sha256": "85cb10d2e8db45521807793c75095e3c6a871d29e929da3af71d936840d64e66"
+        }
+      ]
+    },
+    {
+      "claim": {
+        "id": "sub-not-nuke",
+        "claim": "原子力潜水艦は動力が原子力の潜水艦で、3文書でも核兵器の保有とは別に書かれている",
+        "finding": "3文書は「動力として原子力を使用する潜水艦」の導入を検討すると書き、同じ戦略で「非核三原則を政策上の方針として堅持する」と述べる。原潜の検討は動力の話として書かれており、核兵器の保有とは別に扱われている。非核三原則との関係を政府がどう整理するかは、この主張には含めておらず、今回の資料では確認していない。",
+        "issue_ids": [
+          "nuclear-submarine-international"
+        ],
+        "matched_post_count": 2,
+        "sources": [
+          {
+            "name": "内閣官房「国家安全保障戦略」令和8年12月18日閣議決定（PDF）",
+            "url": "https://www.cas.go.jp/jp/siryou/anzenhoshou/261218/kokka_anzenhoshou_senryaku.pdf"
+          },
+          {
+            "name": "内閣官房「国家防衛戦略」令和8年12月18日閣議決定（PDF）",
+            "url": "https://www.cas.go.jp/jp/siryou/anzenhoshou/261218/kokka_bouei_senryaku.pdf"
+          }
+        ],
+        "verdict": "fact"
+      },
+      "evidence": [
+        {
+          "post_key": "009ed70fe5ead0a4959c17710044a5009f234fe447be357013f64de02de30def",
+          "text_sha256": "343cd26008973558c06aa1bc2fbb2bde44d57d38d04541c7cb56bb1df4471170"
+        },
+        {
+          "post_key": "3f0dc08d483232b2e1fa6c7fbe3558dadac9c9af4c1229f01b3c0c89292cfafe",
+          "text_sha256": "5a1b49db5ff0920fc05b87564d61e55bf3ba1772d1ae20c20acdb8869c63463b"
+        }
+      ]
+    }
+  ]
+}

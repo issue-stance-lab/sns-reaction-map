@@ -1,0 +1,846 @@
+{
+  "claim_verification": {
+    "checked_on": "2026-12-28",
+    "claims": [
+      {
+        "claim": "安保3文書は原子力潜水艦の導入を検討し、2027年度（令和9年度）中をめどに結論を得ると書いた",
+        "finding": "国家安全保障戦略と国家防衛戦略に「動力として原子力を使用する潜水艦（原子力動力潜水艦）の導入について検討の上、令和９年度中を目途に結論を得る」とある。導入を決めたとは書かれていない。",
+        "id": "three-docs",
+        "issue_ids": [
+          "nuclear-submarine-process"
+        ],
+        "matched_post_count": 4,
+        "sources": [
+          {
+            "name": "内閣官房「国家安全保障戦略」令和8年12月18日閣議決定（PDF）",
+            "url": "https://www.cas.go.jp/jp/siryou/anzenhoshou/261218/kokka_anzenhoshou_senryaku.pdf"
+          },
+          {
+            "name": "内閣官房「国家防衛戦略」令和8年12月18日閣議決定（PDF）",
+            "url": "https://www.cas.go.jp/jp/siryou/anzenhoshou/261218/kokka_bouei_senryaku.pdf"
+          },
+          {
+            "name": "内閣官房「国家安全保障戦略について」（3文書の掲載ページ）",
+            "url": "https://www.cas.go.jp/jp/siryou/anzenhoshou/261218/index.html"
+          }
+        ],
+        "verdict": "fact"
+      },
+      {
+        "claim": "原子力基本法は平和利用に限るので、原潜の保有は同法に背く、または改正が必要だ",
+        "finding": "原子力基本法第2条は「原子力利用は、平和の目的に限り」と定める。政府は2025年11月28日の答弁書で、制定時の説明（軍事的利用は絶対禁止する意思）を承知していると述べ、船舶の推進力として原子力利用が一般化した状況は想像の域を出ないという1965年の答弁の認識に変更はないとした。ただし、原潜の保有が同法に違反する、あるいは改正が必要だと政府が結論づけた資料は確認できず、第2条2項には「我が国の安全保障に資することを目的として」という文言もある。条文と従来の説明は投稿と重なるが、「背く」「改正が必要」と言い切る部分までは資料から言えない。",
+        "id": "atomic-basic-law",
+        "issue_ids": [
+          "nuclear-submarine-safety"
+        ],
+        "matched_post_count": 3,
+        "sources": [
+          {
+            "name": "e-Gov法令検索 原子力基本法（API・第2条）",
+            "url": "https://laws.e-gov.go.jp/api/2/law_data/330AC1000000186?response_format=json"
+          },
+          {
+            "name": "参議院 質問第四六号に対する答弁書（令和7年11月28日）",
+            "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/219/touh/t219046.htm"
+          }
+        ],
+        "verdict": "gap"
+      },
+      {
+        "claim": "原潜は1隻1兆円で、運用に最低3隻（3兆円以上）が要る",
+        "finding": "政府の計画文書（国家安全保障戦略・国家防衛戦略・防衛力整備計画）には、原潜1隻の建造費や必要隻数の数字はない。「1隻1兆円」は報道（現代ビジネス、2026-11-27の記事題名）が「とされる」と伝える水準で、防衛省・政府の公式試算は見つけられなかった。誤りとも正しいとも判定できない。",
+        "id": "cost-1chou",
+        "issue_ids": [
+          "nuclear-submarine-cost"
+        ],
+        "matched_post_count": 5,
+        "sources": [
+          {
+            "name": "現代ビジネス「横須賀・呉・佐世保が「原潜の町」になる日…1隻1兆円の計画に防衛省内から上がる「疑問の声」とは」2026-11-27（報道・題名のみ確認、公式数字ではない）",
+            "url": "https://gendai.media/articles/-/173360"
+          },
+          {
+            "name": "内閣官房「国家安全保障戦略」令和8年12月18日閣議決定（PDF）",
+            "url": "https://www.cas.go.jp/jp/siryou/anzenhoshou/261218/kokka_anzenhoshou_senryaku.pdf"
+          }
+        ],
+        "verdict": "miss"
+      },
+      {
+        "claim": "韓国や豪州もすでに原潜を持つ（持つ）ので、日本も持つべきだ",
+        "finding": "小泉防衛相の国会答弁（答弁書に引用）は「韓国やオーストラリアについては、これからアメリカの協力の下で原子力潜水艦を保有をしていく」で、すでに保有しているとは言っていない。韓国は2027年度予算案で原潜建造の予算を初めて計上した報道がある。「持つ予定・準備中」は資料どおりだが、「すでに持つ」は合わない。",
+        "id": "korea-australia",
+        "issue_ids": [
+          "nuclear-submarine-international"
+        ],
+        "matched_post_count": 1,
+        "sources": [
+          {
+            "name": "参議院 質問第四六号に対する答弁書（令和7年11月28日）",
+            "url": "https://www.sangiin.go.jp/japanese/joho1/kousei/syuisyo/219/touh/t219046.htm"
+          },
+          {
+            "name": "Asia Economy「[2027 Budget Plan] Defense Budget Surpasses 70 Trillion Won... Nuclear Submarine Funded for the First Time」",
+            "url": "https://view.asiae.co.kr/en/article/2026090108365114955"
+          }
+        ],
+        "verdict": "gap"
+      },
+      {
+        "claim": "韓国は国防費が初めて70兆ウォンを超え、原潜の費用まで計上した",
+        "finding": "韓国の2027年度国防予算案が70兆ウォンを超え、原子力潜水艦の建造費が初めて反映されたと報じられている（ウォン高等を理由に国会で一部減額された報道もある）。確認できたのは韓国メディアの報道で、韓国政府の原資料は開けていない。",
+        "id": "korea-70cho",
+        "issue_ids": [
+          "nuclear-submarine-international"
+        ],
+        "matched_post_count": 1,
+        "sources": [
+          {
+            "name": "Asia Economy「[2027 Budget Plan] Defense Budget Surpasses 70 Trillion Won... Nuclear Submarine Funded for the First Time」",
+            "url": "https://view.asiae.co.kr/en/article/2026090108365114955"
+          }
+        ],
+        "verdict": "fact"
+      },
+      {
+        "claim": "原子力潜水艦は動力が原子力の潜水艦で、3文書でも核兵器の保有とは別に書かれている",
+        "finding": "3文書は「動力として原子力を使用する潜水艦」の導入を検討すると書き、同じ戦略で「非核三原則を政策上の方針として堅持する」と述べる。原潜の検討は動力の話として書かれており、核兵器の保有とは別に扱われている。非核三原則との関係を政府がどう整理するかは、この主張には含めておらず、今回の資料では確認していない。",
+        "id": "sub-not-nuke",
+        "issue_ids": [
+          "nuclear-submarine-international"
+        ],
+        "matched_post_count": 2,
+        "sources": [
+          {
+            "name": "内閣官房「国家安全保障戦略」令和8年12月18日閣議決定（PDF）",
+            "url": "https://www.cas.go.jp/jp/siryou/anzenhoshou/261218/kokka_anzenhoshou_senryaku.pdf"
+          },
+          {
+            "name": "内閣官房「国家防衛戦略」令和8年12月18日閣議決定（PDF）",
+            "url": "https://www.cas.go.jp/jp/siryou/anzenhoshou/261218/kokka_bouei_senryaku.pdf"
+          }
+        ],
+        "verdict": "fact"
+      }
+    ],
+    "reviewer_type": "ai_assisted",
+    "status": "complete"
+  },
+  "collected_count": 294,
+  "collection_period": {
+    "end": null,
+    "start": "2026-12-27",
+    "status": "start_only"
+  },
+  "data_version": "v1-a859f7ef65d7e640",
+  "editorial_summary": {
+    "checked_on": null,
+    "findings": [],
+    "reviewer_type": null,
+    "status": "not_started"
+  },
+  "issue_assigned_count": 166,
+  "issues": [
+    {
+      "count": 41,
+      "id": "nuclear-submarine-security",
+      "intensities": [
+        {
+          "count": 8,
+          "id": "low"
+        },
+        {
+          "count": 26,
+          "id": "medium"
+        },
+        {
+          "count": 7,
+          "id": "high"
+        }
+      ],
+      "kind": "named",
+      "label": "抑止・安全保障",
+      "stances": [
+        {
+          "count": 20,
+          "id": "nuclear-submarine-support",
+          "intensities": [
+            {
+              "count": 2,
+              "id": "low"
+            },
+            {
+              "count": 12,
+              "id": "medium"
+            },
+            {
+              "count": 6,
+              "id": "high"
+            }
+          ],
+          "label": "賛成"
+        },
+        {
+          "count": 14,
+          "id": "nuclear-submarine-oppose",
+          "intensities": [
+            {
+              "count": 3,
+              "id": "low"
+            },
+            {
+              "count": 10,
+              "id": "medium"
+            },
+            {
+              "count": 1,
+              "id": "high"
+            }
+          ],
+          "label": "反対"
+        },
+        {
+          "count": 7,
+          "id": "nuclear-submarine-conditional",
+          "intensities": [
+            {
+              "count": 3,
+              "id": "low"
+            },
+            {
+              "count": 4,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "条件付き・慎重"
+        },
+        {
+          "count": 0,
+          "id": "nuclear-submarine-neutral",
+          "intensities": [
+            {
+              "count": 0,
+              "id": "low"
+            },
+            {
+              "count": 0,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "中立・情報"
+        }
+      ]
+    },
+    {
+      "count": 15,
+      "id": "nuclear-submarine-safety",
+      "intensities": [
+        {
+          "count": 7,
+          "id": "low"
+        },
+        {
+          "count": 6,
+          "id": "medium"
+        },
+        {
+          "count": 2,
+          "id": "high"
+        }
+      ],
+      "kind": "named",
+      "label": "原子力の安全・法制度",
+      "stances": [
+        {
+          "count": 0,
+          "id": "nuclear-submarine-support",
+          "intensities": [
+            {
+              "count": 0,
+              "id": "low"
+            },
+            {
+              "count": 0,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "賛成"
+        },
+        {
+          "count": 9,
+          "id": "nuclear-submarine-oppose",
+          "intensities": [
+            {
+              "count": 3,
+              "id": "low"
+            },
+            {
+              "count": 4,
+              "id": "medium"
+            },
+            {
+              "count": 2,
+              "id": "high"
+            }
+          ],
+          "label": "反対"
+        },
+        {
+          "count": 6,
+          "id": "nuclear-submarine-conditional",
+          "intensities": [
+            {
+              "count": 4,
+              "id": "low"
+            },
+            {
+              "count": 2,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "条件付き・慎重"
+        },
+        {
+          "count": 0,
+          "id": "nuclear-submarine-neutral",
+          "intensities": [
+            {
+              "count": 0,
+              "id": "low"
+            },
+            {
+              "count": 0,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "中立・情報"
+        }
+      ]
+    },
+    {
+      "count": 43,
+      "id": "nuclear-submarine-cost",
+      "intensities": [
+        {
+          "count": 12,
+          "id": "low"
+        },
+        {
+          "count": 16,
+          "id": "medium"
+        },
+        {
+          "count": 15,
+          "id": "high"
+        }
+      ],
+      "kind": "named",
+      "label": "費用・優先順位",
+      "stances": [
+        {
+          "count": 2,
+          "id": "nuclear-submarine-support",
+          "intensities": [
+            {
+              "count": 0,
+              "id": "low"
+            },
+            {
+              "count": 2,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "賛成"
+        },
+        {
+          "count": 32,
+          "id": "nuclear-submarine-oppose",
+          "intensities": [
+            {
+              "count": 6,
+              "id": "low"
+            },
+            {
+              "count": 11,
+              "id": "medium"
+            },
+            {
+              "count": 15,
+              "id": "high"
+            }
+          ],
+          "label": "反対"
+        },
+        {
+          "count": 9,
+          "id": "nuclear-submarine-conditional",
+          "intensities": [
+            {
+              "count": 6,
+              "id": "low"
+            },
+            {
+              "count": 3,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "条件付き・慎重"
+        },
+        {
+          "count": 0,
+          "id": "nuclear-submarine-neutral",
+          "intensities": [
+            {
+              "count": 0,
+              "id": "low"
+            },
+            {
+              "count": 0,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "中立・情報"
+        }
+      ]
+    },
+    {
+      "count": 25,
+      "id": "nuclear-submarine-operations",
+      "intensities": [
+        {
+          "count": 12,
+          "id": "low"
+        },
+        {
+          "count": 11,
+          "id": "medium"
+        },
+        {
+          "count": 2,
+          "id": "high"
+        }
+      ],
+      "kind": "named",
+      "label": "技術・運用・人員",
+      "stances": [
+        {
+          "count": 3,
+          "id": "nuclear-submarine-support",
+          "intensities": [
+            {
+              "count": 2,
+              "id": "low"
+            },
+            {
+              "count": 1,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "賛成"
+        },
+        {
+          "count": 10,
+          "id": "nuclear-submarine-oppose",
+          "intensities": [
+            {
+              "count": 2,
+              "id": "low"
+            },
+            {
+              "count": 8,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "反対"
+        },
+        {
+          "count": 11,
+          "id": "nuclear-submarine-conditional",
+          "intensities": [
+            {
+              "count": 7,
+              "id": "low"
+            },
+            {
+              "count": 2,
+              "id": "medium"
+            },
+            {
+              "count": 2,
+              "id": "high"
+            }
+          ],
+          "label": "条件付き・慎重"
+        },
+        {
+          "count": 1,
+          "id": "nuclear-submarine-neutral",
+          "intensities": [
+            {
+              "count": 1,
+              "id": "low"
+            },
+            {
+              "count": 0,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "中立・情報"
+        }
+      ]
+    },
+    {
+      "count": 20,
+      "id": "nuclear-submarine-international",
+      "intensities": [
+        {
+          "count": 3,
+          "id": "low"
+        },
+        {
+          "count": 13,
+          "id": "medium"
+        },
+        {
+          "count": 4,
+          "id": "high"
+        }
+      ],
+      "kind": "named",
+      "label": "核兵器・国際関係",
+      "stances": [
+        {
+          "count": 9,
+          "id": "nuclear-submarine-support",
+          "intensities": [
+            {
+              "count": 0,
+              "id": "low"
+            },
+            {
+              "count": 7,
+              "id": "medium"
+            },
+            {
+              "count": 2,
+              "id": "high"
+            }
+          ],
+          "label": "賛成"
+        },
+        {
+          "count": 5,
+          "id": "nuclear-submarine-oppose",
+          "intensities": [
+            {
+              "count": 0,
+              "id": "low"
+            },
+            {
+              "count": 4,
+              "id": "medium"
+            },
+            {
+              "count": 1,
+              "id": "high"
+            }
+          ],
+          "label": "反対"
+        },
+        {
+          "count": 6,
+          "id": "nuclear-submarine-conditional",
+          "intensities": [
+            {
+              "count": 3,
+              "id": "low"
+            },
+            {
+              "count": 2,
+              "id": "medium"
+            },
+            {
+              "count": 1,
+              "id": "high"
+            }
+          ],
+          "label": "条件付き・慎重"
+        },
+        {
+          "count": 0,
+          "id": "nuclear-submarine-neutral",
+          "intensities": [
+            {
+              "count": 0,
+              "id": "low"
+            },
+            {
+              "count": 0,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "中立・情報"
+        }
+      ]
+    },
+    {
+      "count": 12,
+      "id": "nuclear-submarine-process",
+      "intensities": [
+        {
+          "count": 5,
+          "id": "low"
+        },
+        {
+          "count": 6,
+          "id": "medium"
+        },
+        {
+          "count": 1,
+          "id": "high"
+        }
+      ],
+      "kind": "named",
+      "label": "検討の進め方",
+      "stances": [
+        {
+          "count": 0,
+          "id": "nuclear-submarine-support",
+          "intensities": [
+            {
+              "count": 0,
+              "id": "low"
+            },
+            {
+              "count": 0,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "賛成"
+        },
+        {
+          "count": 2,
+          "id": "nuclear-submarine-oppose",
+          "intensities": [
+            {
+              "count": 0,
+              "id": "low"
+            },
+            {
+              "count": 1,
+              "id": "medium"
+            },
+            {
+              "count": 1,
+              "id": "high"
+            }
+          ],
+          "label": "反対"
+        },
+        {
+          "count": 9,
+          "id": "nuclear-submarine-conditional",
+          "intensities": [
+            {
+              "count": 5,
+              "id": "low"
+            },
+            {
+              "count": 4,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "条件付き・慎重"
+        },
+        {
+          "count": 1,
+          "id": "nuclear-submarine-neutral",
+          "intensities": [
+            {
+              "count": 0,
+              "id": "low"
+            },
+            {
+              "count": 1,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "中立・情報"
+        }
+      ]
+    },
+    {
+      "count": 10,
+      "id": "nuclear-submarine-other",
+      "intensities": [
+        {
+          "count": 2,
+          "id": "low"
+        },
+        {
+          "count": 4,
+          "id": "medium"
+        },
+        {
+          "count": 4,
+          "id": "high"
+        }
+      ],
+      "kind": "other",
+      "label": "その他",
+      "stances": [
+        {
+          "count": 5,
+          "id": "nuclear-submarine-support",
+          "intensities": [
+            {
+              "count": 1,
+              "id": "low"
+            },
+            {
+              "count": 4,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "賛成"
+        },
+        {
+          "count": 4,
+          "id": "nuclear-submarine-oppose",
+          "intensities": [
+            {
+              "count": 0,
+              "id": "low"
+            },
+            {
+              "count": 0,
+              "id": "medium"
+            },
+            {
+              "count": 4,
+              "id": "high"
+            }
+          ],
+          "label": "反対"
+        },
+        {
+          "count": 0,
+          "id": "nuclear-submarine-conditional",
+          "intensities": [
+            {
+              "count": 0,
+              "id": "low"
+            },
+            {
+              "count": 0,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "条件付き・慎重"
+        },
+        {
+          "count": 1,
+          "id": "nuclear-submarine-neutral",
+          "intensities": [
+            {
+              "count": 1,
+              "id": "low"
+            },
+            {
+              "count": 0,
+              "id": "medium"
+            },
+            {
+              "count": 0,
+              "id": "high"
+            }
+          ],
+          "label": "中立・情報"
+        }
+      ]
+    }
+  ],
+  "ocean_layer": {
+    "checked_on": null,
+    "reviewer_type": null,
+    "status": "not_started",
+    "sunk_continents": [],
+    "veins": []
+  },
+  "opinion_count": 166,
+  "page_path": "nuclear-submarine-reaction-map.html",
+  "question": "日本は原子力潜水艦を保有すべきか",
+  "schema_version": "1.0",
+  "source_sha256": "a859f7ef65d7e640dc695992683fc732d2b781d09f04aeaea7488e73a3e9efa8",
+  "theme_id": "nuclear-submarine",
+  "title": "原子力潜水艦の保有",
+  "updated_on": "2026-12-29"
+}

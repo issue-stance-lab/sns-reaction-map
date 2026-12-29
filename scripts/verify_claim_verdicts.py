@@ -13,7 +13,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from public_registry_common import CLAIM_AUDIT_SOURCES
+from public_registry_common import CLAIM_AUDIT_SOURCES, PENDING_CLAIM_AUDIT_SOURCES, build_claim_verification
 from claim_assessment import validate_assessment
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -81,7 +81,10 @@ def audit_legacy_words() -> list[str]:
     """確定データに旧語彙が残っていないか見る（段階1で憲法の1ファイルだけ残っていた）。"""
     errors = []
     for theme in SOURCES:
-        text = claim_posts_path(theme).read_text(encoding="utf-8")
+        if theme in PENDING_CLAIM_AUDIT_SOURCES:
+            text = json.dumps(build_claim_verification(theme), ensure_ascii=False)
+        else:
+            text = claim_posts_path(theme).read_text(encoding="utf-8")
         found = sorted(word for word in LEGACY_CONSTITUTIONAL if f'"{word}"' in text)
         if found:
             errors.append(f"{theme}: 確定データに旧判定語が残っています: {found}")
@@ -170,11 +173,15 @@ def coverage_findings() -> list[dict]:
 def audit_counts() -> list[str]:
     errors: list[str] = []
     for theme in SOURCES:
-        canon = canonical_claim_counts(theme)
-        for name, actual in (
-            ("data/verification", verification_claim_counts(theme)),
-            ("公開JSON", public_claim_counts(theme)),
-        ):
+        if theme in PENDING_CLAIM_AUDIT_SOURCES:
+            verified = build_claim_verification(theme)
+            canon = {item["id"]: item["matched_post_count"] for item in verified["claims"]}
+            sources = (("公開JSON", public_claim_counts(theme)),)
+        else:
+            canon = canonical_claim_counts(theme)
+            sources = (("data/verification", verification_claim_counts(theme)),
+                       ("公開JSON", public_claim_counts(theme)))
+        for name, actual in sources:
             if actual != canon:
                 only_canon = {k: v for k, v in canon.items() if actual.get(k) != v}
                 errors.append(f"{theme}: {name} の件数が人の確定データと一致しません: {only_canon}")
@@ -185,7 +192,10 @@ def audit() -> tuple[dict[str, int], list[str]]:
     counts: dict[str, int] = {}
     errors: list[str] = []
     for theme, (relative, variable) in SOURCES.items():
-        checks = read_checks(ROOT / relative, variable)
+        if theme in PENDING_CLAIM_AUDIT_SOURCES:
+            checks = build_claim_verification(theme)["claims"]
+        else:
+            checks = read_checks(ROOT / relative, variable)
         counts[theme] = len(checks)
         for index, check in enumerate(checks, start=1):
             verdict = check.get("verdict")

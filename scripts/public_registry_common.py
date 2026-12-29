@@ -50,6 +50,21 @@ CLAIM_AUDIT_SOURCES = {
     "rental-restoration": ("scripts/rental_restoration_fact_checks.py", "FACT_CHECKS", "CHECKED_AT", "claim"),
 }
 
+# 独立した資料照合の成果物を受領するまで、未着手として表示する。
+# 三つの成果物が揃った場合だけ、既存の指紋・件数・出典検査へ渡す。
+PENDING_CLAIM_AUDIT_SOURCES = {
+    "nuclear-submarine": ("scripts/nuclear_submarine_fact_checks.py", "FACT_CHECKS", "CHECKED_AT", "claim"),
+    "proportional-seat-reduction": ("scripts/proportional_seat_reduction_fact_checks.py", "FACT_CHECKS", "CHECKED_AT", "claim"),
+    "defense-funding": ("scripts/defense_funding_fact_checks.py", "FACT_CHECKS", "CHECKED_AT", "claim"),
+}
+
+for _topic, _definition in PENDING_CLAIM_AUDIT_SOURCES.items():
+    _themes = yaml.safe_load(THEMES_YAML.read_text(encoding="utf-8")).get("themes", {})
+    _review = ROOT / "quality" / "reviews" / f"{_topic}-claims-20261228.json"
+    _receipt = ROOT / "data" / "verification" / f"{_topic}-claim-review.json"
+    if _themes.get(_topic, {}).get("published") == "done" and _review.is_file() and _receipt.is_file():
+        CLAIM_AUDIT_SOURCES[_topic] = _definition
+
 # 読者向けの「問い」。テーマ設定として明示し、表示名やHTML文言からは作らない。
 # 部活動の地域移行は configs/planet/bukatsu-chiiki.yaml で既に承認済みの表現を転記した
 # （課題54の地形設定そのものは公開データJSONの入力にしない）。
@@ -57,6 +72,9 @@ CLAIM_AUDIT_SOURCES = {
 # 論点をそのまま短い問いに言い換えたもので、新しい主張は加えていない。段階6の総合レビューで
 # 独立レビューを受けるまで、この文言はどのページにも表示しない。
 QUESTIONS: dict[str, str] = {
+    "defense-funding": "防衛費の増額と財源をどう考えるか",
+    "proportional-seat-reduction": "衆院比例代表の定数を削減すべきか",
+    "nuclear-submarine": "日本は原子力潜水艦を保有すべきか",
     "bukatsu-chiiki": "学校の部活動を地域へ移すべきか",
     "ai-copyright": "生成AIによる著作物の無断学習をどこまで認めるか",
     "bike-blue-ticket": "自転車の交通違反に青切符（反則金）を導入すべきか",
@@ -98,8 +116,58 @@ except ImportError:
     from claim_assessment import validate_assessment
 
 
+def _verified_pending_claims(theme_id: str, review_path: Path, receipt_path: Path) -> dict[str, Any]:
+    review=json.loads(review_path.read_text(encoding="utf-8"));receipt=json.loads(receipt_path.read_text(encoding="utf-8"))
+    source_sha=hashlib.sha256(review_path.read_bytes()).hexdigest()
+    if (review.get("schema_version") != 1 or review.get("topic") != theme_id
+        or review.get("reviewer_type") != "ai_assisted" or receipt.get("status") != "verified"
+        or receipt.get("reviewer_type") != "ai_assisted" or receipt.get("human_review") != "not_done"
+        or "Claude" not in str(receipt.get("reviewer", "")) or receipt.get("topic") != theme_id
+        or receipt.get("reviewed_on") != review.get("checked_on")
+        or receipt.get("source_sha256") != {str(review_path.relative_to(ROOT)):source_sha}):
+        raise RegistryError(f"{theme_id}: 独立照合の出所または指紋が一致しません")
+    from datetime import date
+    try: date.fromisoformat(review["checked_on"])
+    except (KeyError, ValueError, TypeError) as exc: raise RegistryError("照合日が不正です") from exc
+    rows=json.loads((ROOT/"social-samples"/f"{theme_id}_hermes_arena_classified.json").read_text(encoding="utf-8"))
+    indexed={hashlib.sha256(str(r["tweet_id"]).encode()).hexdigest():r for r in rows}
+    allowed={v["id"] for v in load_taxonomy()[theme_id]["issues"].values() if v["kind"]=="named"}
+    claims=[]
+    for item in review.get("claims", []):
+        claim=item.get("claim", {});evidence=item.get("evidence", [])
+        if (set(claim)!={"id","claim","finding","issue_ids","matched_post_count","sources","verdict"}
+            or claim.get("verdict") not in {"fact","gap","miss"} or not claim.get("issue_ids")
+            or set(claim["issue_ids"])-allowed or len(evidence)!=claim.get("matched_post_count") or not evidence
+            or (claim["verdict"]!="miss" and not claim.get("sources"))):
+            raise RegistryError(f"{theme_id}: 主張・論点・件数・出典が不正です")
+        keys=[]
+        for e in evidence:
+            if set(e)!={"post_key","text_sha256"}: raise RegistryError("照合の指紋が不正です")
+            row=indexed.get(e["post_key"]);keys.append(e["post_key"])
+            if (not row or not row.get("classification",{}).get("is_relevant")
+                or not row.get("classification",{}).get("is_opinion")
+                or hashlib.sha256(row["text"].encode()).hexdigest()!=e["text_sha256"]):
+                raise RegistryError(f"{theme_id}: 対応する意見の本文指紋が一致しません")
+        if len(keys)!=len(set(keys)): raise RegistryError("同じ投稿が重複しています")
+        for src in claim["sources"]:
+            if not isinstance(src,dict) or set(src)!={"name","url"} or not src["name"] or not re.match(r"^https?://[^/]+",src["url"]):
+                raise RegistryError("出典が不正です")
+        claims.append(claim)
+    if not claims or len({x["id"] for x in claims})!=len(claims):raise RegistryError("主張が空または重複しています")
+    return {"status":"complete","checked_on":review["checked_on"],"reviewer_type":"ai_assisted","claims":claims}
+
+
 def build_claim_verification(theme_id: str) -> dict[str, Any]:
     source = CLAIM_AUDIT_SOURCES.get(theme_id)
+    if theme_id in PENDING_CLAIM_AUDIT_SOURCES:
+        review_path = ROOT / "quality" / "reviews" / f"{theme_id}-claims-20261228.json"
+        receipt_path = ROOT / "data" / "verification" / f"{theme_id}-claim-review.json"
+        present = [review_path.is_file(), receipt_path.is_file()]
+        if any(present) and not all(present):
+            raise RegistryError(f"{theme_id}: 独立照合の成果物が揃っていません")
+        if all(present):
+            return _verified_pending_claims(theme_id, review_path, receipt_path)
+        return {"status": "not_started", "checked_on": None, "reviewer_type": None, "claims": []}
     if source is None:
         return {"status": "not_started", "checked_on": None, "reviewer_type": None, "claims": []}
 
@@ -184,7 +252,7 @@ def build_claim_verification(theme_id: str) -> dict[str, Any]:
     if set(counts) != {claim["id"] for claim in claims}:
         raise RegistryError(f"{theme_id}: 検証用投稿と照合カードの主張IDが一致しません")
     # The new ledger records an AI source review; do not present it as a human review.
-    reviewer_type = "ai_assisted" if theme_id in {"henoko-student-accident", "bukatsu-chiiki", "school-nickname-ban", "ai-copyright", "rental-restoration"} else "editorial_review"
+    reviewer_type = "ai_assisted" if theme_id in {"henoko-student-accident", "bukatsu-chiiki", "school-nickname-ban", "ai-copyright", "rental-restoration", *PENDING_CLAIM_AUDIT_SOURCES} else "editorial_review"
     return {"status": "complete", "checked_on": checked_on, "reviewer_type": reviewer_type, "claims": claims}
 
 

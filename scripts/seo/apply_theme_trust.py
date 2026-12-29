@@ -322,10 +322,16 @@ def apply_theme(source: str, theme: dict[str, Any], config: dict[str, Any]) -> s
     else:
         updated = updated.replace(SEO_END, f"{SEO_END}\n{jsonld}", 1)
 
-    headline = html.escape(theme["headline"])
-    updated, h1_count = re.subn(r"(<h1[^>]*>).*?(</h1>)", rf"\1{headline}\2", updated, count=1, flags=re.DOTALL)
-    if h1_count != 1:
-        raise ValueError(f'{theme["id"]}: unable to update H1')
+    if theme["id"] in {"nuclear-submarine", "proportional-seat-reduction", "defense-funding"}:
+        match = re.search(r"<h1[^>]*>(.*?)</h1>", updated, flags=re.DOTALL)
+        visible = html.unescape(re.sub(r"<[^>]+>", "", match.group(1))).strip() if match else ""
+        if visible != theme.get("display_headline", theme["headline"]):
+            raise ValueError(f'{theme["id"]}: H1 と表示見出しが一致しません')
+    else:
+        headline = html.escape(theme["headline"])
+        updated, h1_count = re.subn(r"(<h1[^>]*>).*?(</h1>)", rf"\1{headline}\2", updated, count=1, flags=re.DOTALL)
+        if h1_count != 1:
+            raise ValueError(f'{theme["id"]}: unable to update H1')
 
     trust = trust_block(theme, config["organization"])
     if TRUST_START in updated:
