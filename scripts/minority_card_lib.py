@@ -44,30 +44,54 @@ def event_name(theme: str) -> str:
     return f"{theme}-vote:result"
 
 
-def script_tag(theme: str) -> str:
+# カードに出す論点名を、投票ボタンの名前に揃えるテーマ（公開データの論点名と言葉がずれているテーマだけ。1テーマずつ足す）
+# 「その他」は投稿の区分の名前なので、投票ボタンの「その他・わからない」ではなく公開データの「その他」のまま出す
+LABELED: tuple[str, ...] = ("ai-copyright", "koshitsu-tenpakai", "elderly-license-revocation", "bike-blue-ticket", "henoko-student-accident")
+
+
+def vote_labels(vote_js: str) -> list[str]:
+    """投票スクリプトの論点ボタンの表示名を、並びのまま返す（3つの書き方がある）。"""
+    block = re.search(r"var VOTE_ISSUES=\[(.*?)\];", vote_js, re.S) or re.search(r"var ISSUES=\[(.*?)\];", vote_js, re.S)
+    if block:
+        return re.findall(r"\{k:'([^']+)'", block.group(1))
+    block = re.search(r"const issues=\[(.*?)\];", vote_js, re.S)
+    return re.findall(r'"k": "([^"]+)"', block.group(1)) if block else []
+
+
+def script_tag(theme: str, labels: list[str] | None = None) -> str:
     cfg = THEMES[theme]
     ids = ",".join(f"{theme}-{i}" for i in cfg["ids"])
-    return (f'<script src="minority-card.js?v={JS_VERSION}" data-json="data/themes/{theme}.json" '
-            f'data-event="{event_name(theme)}" data-ids="{ids}"></script>')
+    attrs = f'data-json="data/themes/{theme}.json" data-event="{event_name(theme)}" data-ids="{ids}"'
+    if theme in LABELED:
+        if not labels or len(labels) != len(cfg["ids"]) or any("|" in x for x in labels):
+            raise ValueError(f"{theme}: 投票ボタンの名前が読めません")
+        # 「その他」は空にして、公開データの名前のまま出す
+        attrs += ' data-labels="' + "|".join("" if x.startswith("その他") else x for x in labels) + '"'
+    return f'<script src="minority-card.js?v={JS_VERSION}" {attrs}></script>'
+
+
+def _find_vote_script(page: str, theme: str) -> re.Match:
+    found = [m for m in re.finditer(r"<script>(.*?)</script>", page, re.S) if "VoteStore.cast(" in m.group(1) and "issue-stance-v" in m.group(1)]
+    if len(found) != 1:
+        raise ValueError(f"{theme}: 投票スクリプトがちょうど1つ見つかりません（{len(found)}）")
+    return found[0]
 
 
 def wire_page(page: str, theme: str) -> str:
     """生成済みのページ文字列に、カードの読み込みと合図を差し込んで返す。"""
     cfg = THEMES[theme]
+    m = _find_vote_script(page, theme)
+    vote_js = m.group(1)
+    tag = script_tag(theme, vote_labels(vote_js))
     if "minority-card.js" in page:  # すでに差し込み済み（生成済みのページをもう一度通した）。二重に足さない
-        if page.count(script_tag(theme)) != 1 or page.count(f"'{event_name(theme)}'") != 1 or page.count('href="minority-card.css?v=') != 1:
+        if page.count(tag) != 1 or page.count(f"'{event_name(theme)}'") != 1 or page.count('href="minority-card.css?v=') != 1:
             raise ValueError(f"{theme}: カードの差し込みが中途半端です")
         return page
-    found = [m for m in re.finditer(r"<script>(.*?)</script>", page, re.S) if "VoteStore.cast(" in m.group(1) and "issue-stance-v" in m.group(1)]
-    if len(found) != 1:
-        raise ValueError(f"{theme}: 投票スクリプトがちょうど1つ見つかりません（{len(found)}）")
-    m = found[0]
-    vote_js = m.group(1)
     if vote_js.count(cfg["anchor"]) != 1:
         raise ValueError(f"{theme}: 投票の結果表示の位置が見つかりません（{cfg['anchor']}）")
     signal = f"document.dispatchEvent(new CustomEvent('{event_name(theme)}',{{detail:{{issueIdx:{cfg['index']}}}}}));"
     new_js = vote_js.replace(cfg["anchor"], cfg["anchor"] + signal, 1)
-    block = f"{script_tag(theme)}\n<script>{new_js}</script>"
+    block = f"{tag}\n<script>{new_js}</script>"
     page = page[: m.start()] + block + page[m.end():]
     link = f'<link rel="stylesheet" href="minority-card.css?v={CSS_VERSION}"/>\n'
     if "</head>" not in page:

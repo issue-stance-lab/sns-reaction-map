@@ -10,6 +10,10 @@
   var MIN_TOTAL = 300, MIN_ISSUE = 30;
   // 投票の論点の並び（ページの VOTE_ISSUES）→ 公開JSONの論点ID。そのページ自身の区分を使う
   var VOTE_TO_ID = TAG.getAttribute('data-ids').split(',');
+  // 表示する論点名：data-labels があるテーマは、投票ボタンの名前（空のものは公開データの名前のまま）
+  var LABELS = {};
+  (TAG.getAttribute('data-labels') || '').split('|').forEach(function (l, k) { if (l && VOTE_TO_ID[k]) LABELS[VOTE_TO_ID[k]] = l; });
+  function labelOf(i) { return LABELS[i.id] || i.label; }
   var cache = null, token = 0;
   function load() {
     if (!cache) cache = fetch(DATA_URL, { credentials: 'omit' }).then(function (r) {
@@ -54,13 +58,13 @@
       var rank = named.indexOf(me) + 1;
       host.appendChild(el('h3', '投稿で語られた割合'));
       var line = me.kind === 'other'
-        ? '「' + me.label + '」にまとめた投稿は、収集した意見' + total.toLocaleString() + '件のうち' + me.count.toLocaleString() + '件（' + pct(me.count, total) + '%）でした。'
-        : 'あなたが選んだ「' + me.label + '」は、収集した意見' + total.toLocaleString() + '件のうち' + me.count.toLocaleString() + '件（' + pct(me.count, total) + '%）で語られていました。論点' + named.length + '区分のうち、件数の多い順で' + rank + '番目です。';
+        ? '「' + labelOf(me) + '」にまとめた投稿は、収集した意見' + total.toLocaleString() + '件のうち' + me.count.toLocaleString() + '件（' + pct(me.count, total) + '%）でした。'
+        : 'あなたが選んだ「' + labelOf(me) + '」は、収集した意見' + total.toLocaleString() + '件のうち' + me.count.toLocaleString() + '件（' + pct(me.count, total) + '%）で語られていました。論点' + named.length + '区分のうち、件数の多い順で' + rank + '番目です。';
       host.appendChild(el('p', line, 'mc-lead'));
       var ul = el('ul', null, 'mc-rows');
       issues.filter(function (i) { return i === me || i.count > 0; }).sort(function (a, b) { return (a.kind === 'other') - (b.kind === 'other') || b.count - a.count; }).forEach(function (i) {
         var li = el('li', null, i === me ? 'me' : '');
-        li.appendChild(el('span', i.label + (i === me ? '（選択）' : '')));
+        li.appendChild(el('span', labelOf(i) + (i === me ? '（選択）' : '')));
         var bar = el('span', null, 'mc-bar'), fill = el('i');
         fill.style.width = (i.count / top * 100) + '%'; // 棒の長さは最大の論点を100%にした比べ方。割合は右の数字
         bar.appendChild(fill); li.appendChild(bar);
