@@ -14,6 +14,7 @@ from prepare_nuclear_submarine_release import count_new_opinions, dates
 from verified_stage import verify
 from refresh_topic import _avoid_collect_at_collision
 from additional_theme_page import enrich
+from new_theme_type_page import to_type_page
 from seo.generate_seo_assets import page_entries, sitemap_xml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +52,7 @@ def build(theme, publication_date, output, stage=None, original=None):
     page = apply(page, draft, site)
     if (ROOT / 'configs/classroom' / f'{theme}.json').is_file():
         page = enrich(page, theme)
+        page = to_type_page(page, theme, ROOT, json.loads((stage/'cumulative-candidate.json').read_text(encoding='utf-8')))  # 型の並びに組み直す（2026-12-30）
     cases = json.loads((ROOT/'configs/site-cases.json').read_text(encoding='utf-8'))
     case = json.loads((ROOT/'configs/release-drafts'/f'{theme}-case.json').read_text(encoding='utf-8'))
     cases['cases'] = [x for x in cases['cases'] if x.get('id') != theme] + [case]

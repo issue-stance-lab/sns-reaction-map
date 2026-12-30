@@ -16,11 +16,13 @@ try:
     from .refresh_completion import validate
     from .nuclear_submarine_seo import apply as apply_seo
     from .sync_issue_counts import _ensure_style
+    from .new_theme_type_page import to_type_page
 except ImportError:
     from build_nuclear_submarine_staging import render
     from refresh_completion import validate
     from nuclear_submarine_seo import apply as apply_seo
     from sync_issue_counts import _ensure_style
+    from new_theme_type_page import to_type_page
 
 ROOT = Path(__file__).resolve().parents[1]
 URL = 'https://sns-reaction-map.jp/nuclear-submarine-reaction-map.html'
@@ -143,6 +145,7 @@ def main():
         if theme is None:
             raise ValueError('公開SEO設定と公開日が未確定です')
         page = enrich(apply_seo(page, theme, seo))
+        page = to_type_page(page, 'nuclear-submarine', ROOT, json.loads(candidate.read_text(encoding='utf-8')))  # 型の並びに組み直す（2026-12-30）
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(page, encoding='utf-8')
     print('生成:', args.output)

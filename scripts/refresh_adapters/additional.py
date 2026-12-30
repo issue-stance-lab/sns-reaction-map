@@ -33,6 +33,8 @@ def build(root:Path,stage:Path,current_date:str,topic:str):
     if (root/'configs/classroom'/f'{topic}.json').is_file():
         from scripts.additional_theme_page import enrich
         first=enrich(first,topic,root);second=enrich(second,topic,root)
+    from scripts.new_theme_type_page import to_type_page  # 型の並びに組み直す（2026-12-30）
+    first=to_type_page(first,topic,root,rows);second=to_type_page(second,topic,root,rows)
     if first!=second:raise ValueError('同一入力からの生成結果が一致しません')
     if vote_fingerprint(before,topic)!=vote_fingerprint(first,topic):raise ValueError('投票先が変更されました')
     if any(before.count(x)!=first.count(x) for x in PROTECTED):raise ValueError('保護タグが変わりました')
