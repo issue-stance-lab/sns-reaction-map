@@ -1,0 +1,34 @@
+{
+  "note": "2026-12-29に公開した新3テーマ（原子力潜水艦・衆院比例定数削減・防衛費の財源）の冒頭〜結論を、既存テーマの「型」（docs/site-type.css）の並びにそろえる設定。scripts/new_theme_type_page.py が読む。数字・分類・投票・本文の事実はここに書かない（ページと公開データから読む）。ここに書くのは、見せ方の言葉だけ。",
+  "few": 15,
+  "_few": "この件数に満たない論点は、割合を出さない（賃貸の退去費用ページと同じ基準）。",
+  "themes": {
+    "nuclear-submarine": {
+      "short": "原子力潜水艦",
+      "category": "安全保障・防衛",
+      "chip": "導入は検討段階",
+      "chip_pending": true,
+      "stance_short": ["賛成", "反対", "条件付き", "中立"],
+      "related": ["defense-funding-reaction-map.html", "constitutional-amendment-reaction-map.html"],
+      "next_heading": "次は、何を確かめますか？"
+    },
+    "proportional-seat-reduction": {
+      "short": "衆院の比例定数",
+      "category": "政治・選挙制度",
+      "chip": "法律が成立",
+      "chip_pending": false,
+      "stance_short": ["賛成", "反対", "条件付き", "中立"],
+      "related": ["fukushuto-reaction-map.html", "constitutional-amendment-reaction-map.html"],
+      "next_heading": "次は、何を確かめますか？"
+    },
+    "defense-funding": {
+      "short": "防衛費の財源",
+      "category": "税・財政",
+      "chip": "5年間の計画は決定済み",
+      "chip_pending": false,
+      "stance_short": ["増額不要", "税負担容認", "増税以外", "条件付き"],
+      "related": ["consumption-tax-cut-reaction-map.html", "nuclear-submarine-reaction-map.html"],
+      "next_heading": "次は、何を確かめますか？"
+    }
+  }
+}
