@@ -220,7 +220,7 @@ python3 scripts/build_admin_dashboard.py
 
 | 台帳 | 更新するタイミング |
 |---|---|
-| `THEMES.yaml` | データ更新の直後（`DATA_REFRESH.md`）。工程の状態だけを書く欄で、経緯は `themes/{テーマ名}.md` へ（`python3 scripts/verify_themes_yaml.py` で検査） |
+| `THEMES.yaml` | データ更新の直後（`DATA_REFRESH.md`）。ページ本文や導線を直したときは対象テーマの `page_updated_at` にその日付を記録し、`python3 scripts/sync_portal_stats.py` でトップとSEO設定を同期してからページとサイトマップを再生成する。経緯は `themes/{テーマ名}.md` へ（`python3 scripts/verify_themes_yaml.py` で検査） |
 | `themes/{テーマ名}.md` | テーマの更新・調査の直後。そのテーマの経緯はここが唯一の置き場 |
 | `content/x/posts.md` | X投稿の直後 |
 | `GROWTH.yaml` `recurring.*.last_run` | その定例作業をやった直後。**実際に運用が動いた日**を書く（ループが動いた日ではない） |

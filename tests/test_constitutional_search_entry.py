@@ -62,7 +62,8 @@ class ConstitutionalSearchEntryTest(unittest.TestCase):
     def test_article_metadata_matches_visible_heading(self) -> None:
         article = json.loads(self.soup.select_one('script[type="application/ld+json"]').string)
         self.assertIn("何が変わる", article["headline"])
-        self.assertEqual(article["dateModified"], json.loads((ROOT / "data/public/themes/constitutional-amendment.json").read_text())["updated_on"])
+        from scripts.theme_page_dates import page_date
+        self.assertEqual(article["dateModified"], page_date(ROOT, "constitutional-amendment"))
 
     def test_faq_uses_progressive_disclosure(self) -> None:
         questions = self.soup.select("#constitutional-faq details")

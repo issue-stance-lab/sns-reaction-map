@@ -614,6 +614,10 @@ def render(page: str, root: Path, mode: str = "release", as_of: str | None = Non
             rel_pages.append(a["href"])
     if not rel_pages:
         raise ValueError("型のページ: 入力のページに関連テーマがありません")
+    for topic in ("nuclear-submarine", "proportional-seat-reduction", "defense-funding"):
+        page_rel = topic + "-reaction-map.html"
+        if page_rel not in rel_pages:
+            rel_pages.append(page_rel)
     nexts = ""
     for page_rel in rel_pages:
         indexable(page_rel)

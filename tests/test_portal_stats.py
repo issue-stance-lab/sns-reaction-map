@@ -16,6 +16,23 @@ from scripts.verify_top_page import verify_top_page
 
 
 class PortalStatsTest(unittest.TestCase):
+    def test_page_update_date_is_used_for_top_and_seo(self):
+        from scripts.sync_portal_stats import sync_seo_dates
+        themes = parse_themes_yaml()
+        themes['nuclear-submarine']['page_updated_at'] = '2027-02-01'
+        themes['nuclear-submarine']['collect_delta'] = '5'
+        stats = compute_stats(themes, ROOT, today=date(2026, 12, 30))
+        self.assertEqual(stats['last_updated'], date(2027, 2, 1))
+        self.assertIsNone(stats['latest_themes'][0][2])
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'configs').mkdir()
+            path = root / 'configs/theme-seo.json'
+            path.write_text(json.dumps({'themes': [{'id': 'nuclear-submarine', 'dateModified': '2026-12-29'}]}))
+            self.assertTrue(sync_seo_dates(themes, root))
+            self.assertEqual(json.loads(path.read_text())['themes'][0]['dateModified'], '2027-02-01')
+            self.assertFalse(sync_seo_dates(themes, root))
+
     def test_blank_yaml_scalar_does_not_consume_next_field(self):
         with tempfile.TemporaryDirectory() as directory:
             registry = Path(directory) / "THEMES.yaml"

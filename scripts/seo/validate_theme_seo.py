@@ -241,6 +241,10 @@ def main() -> int:
         ):
             registry_value = registry_theme.get(registry_key)
             registry_date = registry_value.isoformat() if hasattr(registry_value, "isoformat") else str(registry_value)
+            if config_key == "dateModified" and registry_theme.get("page_updated_at"):
+                page_value = registry_theme["page_updated_at"]
+                page_date = page_value.isoformat() if hasattr(page_value, "isoformat") else str(page_value)
+                registry_date = max(date.fromisoformat(registry_date), date.fromisoformat(page_date)).isoformat()
             if registry_date != theme[config_key]:
                 errors.append(
                     f"{path.name}: {config_key} does not match THEMES.yaml {registry_key}"

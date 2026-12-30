@@ -19,7 +19,11 @@ THEMES = ("nuclear-submarine", "proportional-seat-reduction", "defense-funding")
 
 
 def before(t):
-    return (ROOT / f"tests/fixtures/new-theme-type/{t}-before.html").read_text(encoding="utf-8")
+    raw = (ROOT / f"tests/fixtures/new-theme-type/{t}-before.html").read_text(encoding="utf-8")
+    from scripts.theme_page_dates import page_date
+    current = page_date(ROOT, t)
+    raw = re.sub(r'("dateModified": ")\d{4}-\d{2}-\d{2}("\s*)', rf'\g<1>{current}\2', raw)
+    return re.sub(r'(更新日 <time datetime=")\d{4}-\d{2}-\d{2}(">)\d{4}-\d{2}-\d{2}(</time>)', rf'\g<1>{current}\g<2>{current}\g<3>', raw)
 
 
 def live(t):

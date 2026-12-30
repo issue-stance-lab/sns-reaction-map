@@ -189,6 +189,10 @@ def to_type_page(page: str, theme: str, root: Path = ROOT, rows: list | None = N
     method = ('<section class="sec" id="method"><h2><small>調査方法</small>数字を見るときの注意</h2>' + cond.replace('<p class="research-conditions note">', '<p class="note">')
               + f'<section class="stats" id="caution" aria-label="この数え方で言えること">{paras}</section>' + trust + "</section>\n")
     classroom = _between(page, "<!-- CLASSROOM_START -->", "<!-- CLASSROOM_END -->") + "\n"
+    from scripts.new_theme_claims import render as render_claims
+    claims = render_claims(root, theme)
+    reading_cfg = json.loads((root / "configs/new-theme-reading.json").read_text(encoding="utf-8"))[theme]
+    reading = '<section class="sec" id="reading"><h2><small>読み方</small>論点と数字をどう見る？</h2>' + "".join('<article class="card"><h3>' + E(h) + '</h3>' + "".join("<p>" + E(p) + "</p>" for p in paragraphs) + "</article>" for h, *paragraphs in reading_cfg) + "</section>\n"
 
     # ---------------- 次に読む ----------------
     idx = L.index_soup()
@@ -198,7 +202,7 @@ def to_type_page(page: str, theme: str, root: Path = ROOT, rows: list | None = N
         entry = idx.select_one(f'#entries a[href="{page_rel}"]')
         if entry is None:
             raise ValueError(f"型のページ: トップの疑問一覧に無いテーマです {page_rel}")
-        nexts += f'<a class="card related-card" href="{page_rel}"><h3>{E(T(entry.select_one("h3")))}</h3></a>'
+        nexts += f'<a class="card related-card" data-related-theme href="{page_rel}"><h3>{E(T(entry.select_one("h3")))}</h3></a>'
     n_entries = len(idx.select('#entries a[href$="reaction-map.html"]'))
     nxt = ('<section class="sec" id="next"><h2><small>次に読む</small>' + E(cfg["next_heading"]) + '</h2>'
            f'<div id="related-topics"><h3 class="sub-h">ほかのテーマ</h3><div class="cards c3">{nexts}</div></div>'
@@ -206,7 +210,7 @@ def to_type_page(page: str, theme: str, root: Path = ROOT, rows: list | None = N
 
     rail = L.rail([("split", "分かれ方"), ("vote", "投票"), ("context", "分かっていること"), ("issues", "論点"), ("method", "調査方法"), ("next", "次に読む")])
     main_inner = (first + '<div class="fold1">\n' + split + vote + "</div>\n" + rail + '<div class="col">\n'
-                  + context + issues_sec + counts_fold + classroom + method + nxt + "</div>\n")
+                  + context + issues_sec + counts_fold + reading + claims + classroom + method + nxt + "</div>\n")
 
     # ---------------- head・ヘッダー・フッター ----------------
     head = re.search(r"<head>(.*?)</head>", page, re.S)[1]
@@ -220,7 +224,7 @@ def to_type_page(page: str, theme: str, root: Path = ROOT, rows: list | None = N
     donor = BeautifulSoup((root / "docs/rental-restoration-reaction-map.html").read_text(encoding="utf-8"), "html.parser")
     header, footer = str(donor.select_one("body > header")), str(donor.select_one("body > footer"))
     body = (f'<body class="new-theme-type">\n{header}\n<div class="st st-page">\n<main class="wrap wide" id="top">\n{main_inner}</main>\n</div>\n{footer}\n'
-            f"<script>{redo}</script>\n<script src=\"share-x-btn.js\"></script>\n")
+            f"<script>{redo}</script>\n<script>document.addEventListener('click',function(e){{var a=e.target.closest('a[data-related-theme]');if(a&&typeof window.gtag==='function')window.gtag('event','related_theme_click',{{link_url:a.href}});}});</script>\n<script src=\"share-x-btn.js\"></script>\n")
     return f'<!doctype html>\n<html lang="ja" class="st-root">\n<head>{head}</head>\n{body}</body>\n</html>\n'
 
 

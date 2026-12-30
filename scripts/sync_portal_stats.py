@@ -62,6 +62,7 @@ def parse_themes_yaml(path: Path = THEMES_YAML) -> dict[str, dict[str, Any]]:
             "collect_mode": _scalar(block, "collect_mode") or "scheduled",
             "published_at": _scalar(block, "published_at"),
             "updated_at": _scalar(block, "updated_at"),
+            "page_updated_at": _scalar(block, "page_updated_at"),
             "refresh_at": _scalar(block, "refresh_at"),
             "pending_wave": _scalar(block, "pending_wave"),
             "collect_delta": _scalar(block, "collect_delta"),
@@ -148,6 +149,7 @@ def compute_stats(
     opinion_counts: dict[str, int] = {}
     issue_counts: dict[str, int] = {}
     updated_dates: list[date] = []
+    theme_updated_dates: dict[str, date] = {}
     refresh_dates: list[date] = []
     refresh_at_missing: list[str] = []
     collect_dates: dict[str, date] = {}
@@ -185,7 +187,11 @@ def compute_stats(
                 )
             opinion_counts[name] = entry["opinion_count"]
             issue_counts[name] = entry["named_issue_count"]
-        updated_dates.append(_parse_iso_date(theme.get("updated_at"), theme=name, field="updated_at"))
+        data_date = _parse_iso_date(theme.get("updated_at"), theme=name, field="updated_at")
+        page_value = theme.get("page_updated_at")
+        page_date = _parse_iso_date(page_value, theme=name, field="page_updated_at") if page_value else data_date
+        theme_updated_dates[name] = max(data_date, page_date)
+        updated_dates.append(theme_updated_dates[name])
         refresh_at = theme.get("refresh_at")
         if refresh_at:
             refresh_dates.append(_parse_iso_date(refresh_at, theme=name, field="refresh_at"))
@@ -228,10 +234,9 @@ def compute_stats(
             for name, theme in published.items()
         },
         "latest_themes": [
-            (name, theme.get("title"), theme.get("collect_delta"))
+            (name, theme.get("title"), theme.get("collect_delta") if str(theme.get("updated_at")) == theme_updated_dates[name].isoformat() else None)
             for name, theme in published.items()
-            if _parse_iso_date(theme.get("updated_at"), theme=str(theme.get("title")), field="updated_at")
-            == max(updated_dates)
+            if theme_updated_dates[name] == max(updated_dates)
         ],
         "sample_counts": counts,
         "opinion_counts": opinion_counts if catalog is not None else None,
@@ -390,6 +395,27 @@ def update_html(html: str, stats: dict[str, Any]) -> str:
     return html
 
 
+def sync_seo_dates(themes: dict[str, dict[str, Any]], root: Path, *, dry_run: bool = False) -> bool:
+    """検索表示の日付も同じテーマ台帳から作る。"""
+    path = root / "configs/theme-seo.json"
+    original = path.read_text(encoding="utf-8")
+    data = json.loads(original)
+    changed = False
+    for entry in data["themes"]:
+        name = entry["id"]
+        theme = themes[name]
+        data_date = _parse_iso_date(theme.get("updated_at"), theme=name, field="updated_at")
+        page_value = theme.get("page_updated_at")
+        page_date = _parse_iso_date(page_value, theme=name, field="page_updated_at") if page_value else data_date
+        value = max(data_date, page_date).isoformat()
+        if entry["dateModified"] != value:
+            entry["dateModified"] = value
+            changed = True
+    if changed and not dry_run:
+        path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return changed
+
+
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     dry_run = "--dry-run" in argv
@@ -398,11 +424,14 @@ def main(argv: list[str] | None = None) -> int:
         stats = compute_stats(themes)
         html_original = INDEX_HTML.read_text(encoding="utf-8")
         html_new = update_html(html_original, stats)
+        seo_changed = sync_seo_dates(themes, ROOT, dry_run=dry_run)
     except (OSError, PortalStatsError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
 
     print("=== sync_portal_stats ===")
+    if seo_changed:
+        print("  SEO更新日: " + ("変更予定" if dry_run else "更新しました"))
     print(f"  分類済み投稿: {stats['total_posts']:,}件")
     print(f"  公開テーマ:   {stats['theme_count']}テーマ")
     print(f"  投票受付中:   {stats['voting_count']}テーマ")

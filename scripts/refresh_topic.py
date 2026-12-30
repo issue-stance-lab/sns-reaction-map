@@ -813,6 +813,13 @@ def owner_confirmed_sample_period(theme: dict[str, Any], current_date: str) -> s
 def update_seo_date(path: Path, topic: str, current_date: str) -> None:
     config = json.loads(path.read_text(encoding="utf-8"))
     theme = next(item for item in config["themes"] if item["id"] == topic)
+    registry = path.parent.parent / "THEMES.yaml"
+    if registry.exists():
+        fields = parse_themes_yaml(registry)[topic]
+        page_date = fields.get("page_updated_at")
+        if page_date:
+            from datetime import date
+            current_date = max(date.fromisoformat(current_date), date.fromisoformat(page_date)).isoformat()
     theme["dateModified"] = current_date
     write_json(path, config)
 

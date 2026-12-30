@@ -213,7 +213,7 @@ class TypePageTests(unittest.TestCase):
             self.assertNotIn('content="noindex', text, href)
             self.assertNotIn('http-equiv="refresh"', text, href)
         links = [a["href"] for a in nxt.select("a[href]")]
-        self.assertEqual(len(nxt.select("#related-topics .related-card")), 5)
+        self.assertEqual(len(nxt.select("#related-topics .related-card")), 8)
         self.assertTrue(any(h.endswith("#entries") for h in links))
 
     def test_removed_items_stay_removed_and_duplicates_are_not_shown(self):

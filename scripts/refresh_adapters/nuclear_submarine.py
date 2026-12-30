@@ -33,6 +33,9 @@ def build(root: Path, stage: Path, current_date: str) -> dict[Path, Path]:
         raise ValueError('公開SEO設定と公開日が未確定です')
     first = build_nuclear_submarine_page.enrich(build_nuclear_submarine_page.apply_seo(build_nuclear_submarine_page.build(rows, root=root), theme, seo), root)
     second = build_nuclear_submarine_page.enrich(build_nuclear_submarine_page.apply_seo(build_nuclear_submarine_page.build(rows, root=root), theme, seo), root)
+    from scripts.new_theme_type_page import to_type_page
+    first = to_type_page(first, TOPIC, root, rows)
+    second = to_type_page(second, TOPIC, root, rows)
     if first != second:
         raise ValueError('同一入力からのページ生成結果が一致しません')
     if vote_fingerprint(before) != vote_fingerprint(first):

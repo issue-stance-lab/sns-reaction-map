@@ -861,6 +861,12 @@ def render_index(articles: list[Article], themes: dict[str, ThemeData], site: di
 <h1>記事一覧</h1>
 <p class="list-intro">検索される疑問に1ページずつ答える記事です。制度の答えは国や自治体の資料で確かめ、SNSで意見が分かれている点は、集めた投稿の件数とあわせて書いています。</p>
 {"".join(sections)}
+<section><h2>テーマページを探す</h2><ul class="article-list">
+<li><a data-article-link="theme" href="../rental-restoration-reaction-map.html">賃貸の退去費用</a></li>
+<li><a data-article-link="theme" href="../nuclear-submarine-reaction-map.html">原子力潜水艦</a></li>
+<li><a data-article-link="theme" href="../proportional-seat-reduction-reaction-map.html">衆院比例定数の削減</a></li>
+<li><a data-article-link="theme" href="../defense-funding-reaction-map.html">防衛費増額の財源</a></li>
+</ul></section>
 {footer_html()}
 </main>
 {CLICK_SCRIPT}

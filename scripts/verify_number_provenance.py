@@ -77,6 +77,9 @@ except ImportError:  # python3 scripts/verify_number_provenance.py
 # `from scripts.bukatsu_connected import ...`という絶対importを使うため、リポジトリ直下も
 # sys.pathに要る（scripts/自体は下のsys.path.insertか、直接実行時のsys.path[0]で足りている前提）。
 COUNT_PROVENANCE_MODULES = {
+    "nuclear-submarine": "scripts.new_theme_count_provenance",
+    "proportional-seat-reduction": "scripts.new_theme_count_provenance",
+    "defense-funding": "scripts.new_theme_count_provenance",
     "consumption-tax-cut": "consumption_tax_count_provenance",
     "bukatsu-chiiki": "scripts.bukatsu_count_provenance",
     "ai-copyright": "ai_copyright_count_provenance",

@@ -201,7 +201,7 @@ def verify_top_page(
         f"収集した投稿   {stats['total_posts']:,}   ← sample_file の実レコード合計（{stats['theme_count']}テーマ）",
         f"分析対象の意見 {stats['total_opinions']:,}   ← 課題57 公開データcatalog（data/public/catalog.json）",
         f"公開テーマ数      {stats['theme_count']}   ← THEMES.yaml published:done",
-        f"最終更新    {stats['last_updated'].isoformat()}  ← THEMES.yaml updated_at 最大",
+        f"最終更新    {stats['last_updated'].isoformat()}  ← THEMES.yaml の収集日とページ更新日の最大",
         f"次回更新    {stats['next_update'].isoformat() if stats['next_update'] else '未定'}  ← THEMES.yaml refresh_at の今日以降の最小",
         "",
         "=== 置換の空振り検査 ===",
