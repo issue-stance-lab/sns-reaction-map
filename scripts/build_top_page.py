@@ -407,6 +407,9 @@ def render_topics(cfg: dict[str, Any], themes: dict[str, dict[str, Any]], stats:
 
 def render_atlas(cfg: dict[str, Any], themes: dict[str, dict[str, Any]]) -> str:
     sec = cfg["atlas_section"]
+    n_rows = str(len(sec["rows"]))  # 見出しの件数は行数（公開テーマ数）に連動させる
+    atlas_summary = sec["summary"].replace("{n}", n_rows)
+    atlas_title = sec["title"].replace("{n}", n_rows)
     legend = "".join(f'<span class="{e(item["key"])}"><i></i>{e(item["label"])}</span>' for item in sec["legend"])
     rows = []
     for tid, row in sec["rows"].items():
@@ -418,9 +421,9 @@ def render_atlas(cfg: dict[str, Any], themes: dict[str, dict[str, Any]]) -> str:
         )
     return (
         '<details class="fold reveal" id="atlas"><summary>'
-        f'<span class="fold-title">{e(sec["summary"])}</span><span class="fold-hint">開く</span></summary>'
+        f'<span class="fold-title">{e(atlas_summary)}</span><span class="fold-hint">開く</span></summary>'
         '<section class="topic-atlas" aria-labelledby="topic-atlas-title">'
-        f'<h2 id="topic-atlas-title">{e(sec["title"])}</h2><p>{e(sec["lead"])}</p>'
+        f'<h2 id="topic-atlas-title">{e(atlas_title)}</h2><p>{e(sec["lead"])}</p>'
         f'<div class="topic-atlas-legend" aria-label="論点の立場">{legend}</div>'
         f'<div class="topic-atlas-rows">{"".join(rows)}</div>'
         f'<a class="topic-atlas-more" href="#topics">{e(sec["more_label"])}</a></section></details>\n'

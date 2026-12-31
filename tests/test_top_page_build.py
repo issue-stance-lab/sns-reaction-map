@@ -83,7 +83,7 @@ class TopPageBuildTest(unittest.TestCase):
             'id="topic-atlas-overview"',
             'id="topic-atlas-title"',
             "topic-atlas-rows",
-            "11テーマの論点アトラス",
+            "14テーマの論点アトラス",
             "home-story.css",
             'id="hero-map"',
             "世論調査ではありません",
